@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://moinfo444.github.io/eltawfer-ai-pro/sitemap.xml

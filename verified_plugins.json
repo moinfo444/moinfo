@@ -1,0 +1,222 @@
+[
+  {
+    "name": "Model Context Protocol (MCP) Servers",
+    "repo": "https://github.com/modelcontextprotocol/servers",
+    "category": "software",
+    "domain_label": "برمجيات وتطوير تطبيقات",
+    "status": "مجاني ومفتوح المصدر ومختبر رسمياً",
+    "safety_note": "مستودع رسمي من منظومة MCP.",
+    "install_cmd": "npx -y @modelcontextprotocol/server-filesystem .",
+    "run_instruction": "Connect MCP servers in Claude Code / Gemini CLI settings.",
+    "favorite": true
+  },
+  {
+    "name": "Claude Code",
+    "repo": "https://github.com/anthropics/claude-code",
+    "category": "software",
+    "domain_label": "برمجيات وتطوير تطبيقات",
+    "status": "مفتوح المصدر ومختبر رسمياً",
+    "safety_note": "أداة برمجة وكيلة من Anthropic.",
+    "install_cmd": "npm install -g @anthropic-ai/claude-code",
+    "run_instruction": "Install skill into ~/.claude/skills/",
+    "favorite": true
+  },
+  {
+    "name": "Anthropic Official Skills",
+    "repo": "https://github.com/anthropics/skills",
+    "category": "graphics",
+    "domain_label": "جرافيك وتصميم وطباعة",
+    "status": "مجاني ومفتوح المصدر ومختبر رسمياً",
+    "safety_note": "مهارات رسمية معيارية.",
+    "install_cmd": "git clone https://github.com/anthropics/skills.git ~/.claude/skills/official-skills",
+    "run_instruction": "Load SKILL.md guidelines for 300 DPI print layout.",
+    "favorite": true
+  },
+  {
+    "name": "Rembg Local Background Remover",
+    "repo": "https://github.com/danielgatis/rembg",
+    "category": "graphics",
+    "domain_label": "جرافيك وتصميم وطباعة",
+    "status": "مجاني ومفتوح المصدر",
+    "safety_note": "أداة محلية لعزل الخلفيات.",
+    "install_cmd": "pip install \"rembg[cli]\"",
+    "run_instruction": "Run rembg i input.png output.png",
+    "favorite": false
+  },
+  {
+    "name": "OpenCode",
+    "repo": "https://github.com/sst/opencode",
+    "category": "webdev",
+    "domain_label": "عمل صفحات إنترنت وتطوير ويب",
+    "status": "مجاني ومفتوح المصدر",
+    "safety_note": "بيئة تطوير وكيلة.",
+    "install_cmd": "npm install -g opencode-ai",
+    "run_instruction": "Sync skill into ~/.config/opencode/skills/",
+    "favorite": false
+  },
+  {
+    "name": "FFmpeg",
+    "repo": "https://github.com/FFmpeg/FFmpeg",
+    "category": "video",
+    "domain_label": "إنتاج فيديو وصناعة محتوى",
+    "status": "مجاني ومفتوح المصدر",
+    "safety_note": "معيار عالمي لمعالجة الفيديو.",
+    "install_cmd": "winget install Gyan.FFmpeg",
+    "run_instruction": "Generate ffmpeg CLI commands.",
+    "favorite": false
+  },
+  {
+    "name": "Manim",
+    "repo": "https://github.com/ManimCommunity/manim",
+    "category": "motion",
+    "domain_label": "موشن جرافيك وأنيميشن",
+    "status": "مجاني ومفتوح المصدر",
+    "safety_note": "مكتبة بايثون للرسوم المتحركة.",
+    "install_cmd": "pip install manim",
+    "run_instruction": "Write Python Manim Scene class.",
+    "favorite": false
+  },
+  {
+    "name": "LangChain",
+    "repo": "https://github.com/langchain-ai/langchain",
+    "category": "automation",
+    "domain_label": "أتمتة ووكلاء",
+    "status": "مجاني ومفتوح المصدر",
+    "safety_note": "إطار بناء تطبيقات LLM.",
+    "install_cmd": "pip install langchain",
+    "run_instruction": "Build modular agent chains.",
+    "favorite": false
+  },
+  {
+    "name": "n8n Workflow Automation",
+    "repo": "https://github.com/n8n-io/n8n",
+    "category": "automation",
+    "domain_label": "أتمتة ووكلاء",
+    "status": "مجاني ومفتوح المصدر",
+    "safety_note": "منصة أتمتة Workflows مفتوحة المصدر بديل Zapier.",
+    "install_cmd": "npx n8n",
+    "run_instruction": "Build visual workflows connecting AI models, APIs, and services.",
+    "favorite": true
+  },
+  {
+    "name": "Activepieces",
+    "repo": "https://github.com/activepieces/activepieces",
+    "category": "automation",
+    "domain_label": "أتمتة ووكلاء",
+    "status": "مجاني ومفتوح المصدر",
+    "safety_note": "بديل مفتوح المصدر لـ Zapier و Make.",
+    "install_cmd": "docker run -p 8080:80 activepieces/activepieces",
+    "run_instruction": "Self-host automation platform with 200+ integrations.",
+    "favorite": false
+  },
+  {
+    "name": "FlowiseAI",
+    "repo": "https://github.com/FlowiseAI/Flowise",
+    "category": "automation",
+    "domain_label": "أتمتة ووكلاء",
+    "status": "مجاني ومفتوح المصدر",
+    "safety_note": "بناء وكلاء LLM بواجهة سحب وإفلات.",
+    "install_cmd": "npx flowise start",
+    "run_instruction": "Build LLM flows visually using drag & drop interface.",
+    "favorite": false
+  },
+  {
+    "name": "Langflow",
+    "repo": "https://github.com/langflow-ai/langflow",
+    "category": "automation",
+    "domain_label": "أتمتة ووكلاء",
+    "status": "مجاني ومفتوح المصدر",
+    "safety_note": "منصة أتمتة LangChain بصرية.",
+    "install_cmd": "pip install langflow && langflow run",
+    "run_instruction": "Build and experiment with LLM pipelines visually.",
+    "favorite": false
+  },
+  {
+    "name": "Dify",
+    "repo": "https://github.com/langgenius/dify",
+    "category": "automation",
+    "domain_label": "أتمتة ووكلاء",
+    "status": "مجاني ومفتوح المصدر",
+    "safety_note": "منصة LLM التطبيقية مفتوحة المصدر.",
+    "install_cmd": "git clone https://github.com/langgenius/dify && cd dify/docker && docker compose up -d",
+    "run_instruction": "Build production-grade LLM apps and agents.",
+    "favorite": false
+  },
+  {
+    "name": "product-marketing-context",
+    "repo": "https://github.com/coreyhaines31/marketingskills/tree/main/skills/product-marketing-context",
+    "category": "marketing",
+    "domain_label": "تسويق وSEO",
+    "status": "مفتوح المصدر (MIT) — راجع المستودع قبل التثبيت",
+    "safety_note": "الأساس: يحفظ تعريف المنتج والجمهور والرسالة لباقي المهارات",
+    "install_cmd": "npx skills add https://github.com/coreyhaines31/marketingskills --skill product-marketing-context",
+    "run_instruction": "Read the product marketing context file first, then follow the skill.",
+    "favorite": true
+  },
+  {
+    "name": "seo-audit",
+    "repo": "https://github.com/coreyhaines31/marketingskills/tree/main/skills/seo-audit",
+    "category": "marketing",
+    "domain_label": "تسويق وSEO",
+    "status": "مفتوح المصدر (MIT) — راجع المستودع قبل التثبيت",
+    "safety_note": "فحص سيو شامل للموقع وترتيب الإصلاحات",
+    "install_cmd": "npx skills add https://github.com/coreyhaines31/marketingskills --skill seo-audit",
+    "run_instruction": "Read the product marketing context file first, then follow the skill.",
+    "favorite": false
+  },
+  {
+    "name": "copywriting",
+    "repo": "https://github.com/coreyhaines31/marketingskills/tree/main/skills/copywriting",
+    "category": "marketing",
+    "domain_label": "تسويق وSEO",
+    "status": "مفتوح المصدر (MIT) — راجع المستودع قبل التثبيت",
+    "safety_note": "كتابة وتحسين نصوص الصفحات الإعلانية",
+    "install_cmd": "npx skills add https://github.com/coreyhaines31/marketingskills --skill copywriting",
+    "run_instruction": "Read the product marketing context file first, then follow the skill.",
+    "favorite": false
+  },
+  {
+    "name": "content-strategy",
+    "repo": "https://github.com/coreyhaines31/marketingskills/tree/main/skills/content-strategy",
+    "category": "marketing",
+    "domain_label": "تسويق وSEO",
+    "status": "مفتوح المصدر (MIT) — راجع المستودع قبل التثبيت",
+    "safety_note": "خطة محتوى ومواضيع وتقويم نشر",
+    "install_cmd": "npx skills add https://github.com/coreyhaines31/marketingskills --skill content-strategy",
+    "run_instruction": "Read the product marketing context file first, then follow the skill.",
+    "favorite": false
+  },
+  {
+    "name": "page-cro",
+    "repo": "https://github.com/coreyhaines31/marketingskills/tree/main/skills/page-cro",
+    "category": "marketing",
+    "domain_label": "تسويق وSEO",
+    "status": "مفتوح المصدر (MIT) — راجع المستودع قبل التثبيت",
+    "safety_note": "رفع نسبة التحويل في صفحات الموقع",
+    "install_cmd": "npx skills add https://github.com/coreyhaines31/marketingskills --skill page-cro",
+    "run_instruction": "Read the product marketing context file first, then follow the skill.",
+    "favorite": false
+  },
+  {
+    "name": "marketing-psychology",
+    "repo": "https://github.com/coreyhaines31/marketingskills/tree/main/skills/marketing-psychology",
+    "category": "marketing",
+    "domain_label": "تسويق وSEO",
+    "status": "مفتوح المصدر (MIT) — راجع المستودع قبل التثبيت",
+    "safety_note": "تطبيق علم النفس السلوكي في الرسائل التسويقية",
+    "install_cmd": "npx skills add https://github.com/coreyhaines31/marketingskills --skill marketing-psychology",
+    "run_instruction": "Read the product marketing context file first, then follow the skill.",
+    "favorite": false
+  },
+  {
+    "name": "Lighthouse",
+    "repo": "https://github.com/GoogleChrome/lighthouse",
+    "category": "marketing",
+    "domain_label": "تسويق وSEO",
+    "status": "مفتوح المصدر",
+    "safety_note": "فحص سرعة الموقع وSEO وإمكانية الوصول.",
+    "install_cmd": "npm install -g lighthouse",
+    "run_instruction": "lighthouse https://example.com --view",
+    "favorite": false
+  }
+]

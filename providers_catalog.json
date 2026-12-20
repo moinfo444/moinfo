@@ -1,0 +1,179 @@
+{
+  "version": 1,
+  "providers": {
+    "poe": {
+      "title": "Poe (Quora)",
+      "url": "https://poe.com/",
+      "type": "text",
+      "icon": "💬"
+    },
+    "you": {
+      "title": "You.com AI",
+      "url": "https://you.com/",
+      "type": "text",
+      "icon": "🔎"
+    },
+    "phind": {
+      "title": "Phind",
+      "url": "https://www.phind.com/",
+      "type": "text",
+      "icon": "🧑‍💻"
+    },
+    "blackbox": {
+      "title": "Blackbox AI",
+      "url": "https://www.blackbox.ai/",
+      "type": "text",
+      "icon": "⬛"
+    },
+    "v0": {
+      "title": "v0 by Vercel",
+      "url": "https://v0.dev/",
+      "type": "text",
+      "icon": "▲"
+    },
+    "bolt": {
+      "title": "Bolt.new",
+      "url": "https://bolt.new/",
+      "type": "text",
+      "icon": "⚡"
+    },
+    "lovable": {
+      "title": "Lovable",
+      "url": "https://lovable.dev/",
+      "type": "text",
+      "icon": "💜"
+    },
+    "replit": {
+      "title": "Replit AI",
+      "url": "https://replit.com/ai",
+      "type": "text",
+      "icon": "🧩"
+    },
+    "cursor": {
+      "title": "Cursor",
+      "url": "https://www.cursor.com/",
+      "type": "text",
+      "icon": "🖱️"
+    },
+    "windsurf": {
+      "title": "Windsurf",
+      "url": "https://windsurf.com/",
+      "type": "text",
+      "icon": "🌊"
+    },
+    "gamma": {
+      "title": "Gamma",
+      "url": "https://gamma.app/",
+      "type": "text",
+      "icon": "📊"
+    },
+    "canva": {
+      "title": "Canva AI",
+      "url": "https://www.canva.com/ai/",
+      "type": "image",
+      "icon": "🎨"
+    },
+    "notionai": {
+      "title": "Notion AI",
+      "url": "https://www.notion.so/product/ai",
+      "type": "text",
+      "icon": "📝"
+    },
+    "jasper": {
+      "title": "Jasper",
+      "url": "https://www.jasper.ai/",
+      "type": "text",
+      "icon": "✍️"
+    },
+    "writesonic": {
+      "title": "Writesonic",
+      "url": "https://writesonic.com/",
+      "type": "text",
+      "icon": "📝"
+    },
+    "copyai": {
+      "title": "Copy.ai",
+      "url": "https://www.copy.ai/",
+      "type": "text",
+      "icon": "📄"
+    },
+    "character": {
+      "title": "Character.AI",
+      "url": "https://character.ai/",
+      "type": "text",
+      "icon": "🎭"
+    },
+    "pi": {
+      "title": "Pi AI",
+      "url": "https://pi.ai/",
+      "type": "text",
+      "icon": "🥧"
+    },
+    "cohere": {
+      "title": "Cohere",
+      "url": "https://coral.cohere.com/",
+      "type": "text",
+      "icon": "🧠"
+    },
+    "groq": {
+      "title": "Groq",
+      "url": "https://groq.com/",
+      "type": "text",
+      "icon": "🚀"
+    },
+    "ollama": {
+      "title": "Ollama",
+      "url": "https://ollama.com/",
+      "type": "text",
+      "icon": "🦙"
+    },
+    "lmstudio": {
+      "title": "LM Studio",
+      "url": "https://lmstudio.ai/",
+      "type": "text",
+      "icon": "🖥️"
+    },
+    "jan": {
+      "title": "Jan AI",
+      "url": "https://jan.ai/",
+      "type": "text",
+      "icon": "🪟"
+    },
+    "perplexitylabs": {
+      "title": "Perplexity Labs",
+      "url": "https://labs.perplexity.ai/",
+      "type": "text",
+      "icon": "🧪"
+    },
+    "capcut": {
+      "title": "CapCut AI",
+      "url": "https://www.capcut.com/",
+      "type": "video",
+      "icon": "✂️"
+    },
+    "descript": {
+      "title": "Descript",
+      "url": "https://www.descript.com/",
+      "type": "audio",
+      "icon": "🎙️"
+    },
+    "speechify": {
+      "title": "Speechify",
+      "url": "https://speechify.com/",
+      "type": "audio",
+      "icon": "🔊"
+    },
+    "spline": {
+      "title": "Spline AI",
+      "url": "https://spline.design/ai",
+      "type": "3d",
+      "icon": "🧊"
+    },
+    "masterpiece": {
+      "title": "Masterpiece X",
+      "url": "https://www.masterpiecex.com/",
+      "type": "3d",
+      "icon": "🎮"
+    }
+  }
+}

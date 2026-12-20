@@ -1,0 +1,11 @@
+{
+  "name": "moinfo-ai-pro",
+  "version": "2.9.2",
+  "private": true,
+  "type": "commonjs",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test && node --test backend/tests/*.test.js",
+    "test:ui": "node --check app.js && node --check backend/server.js && node --check backend/local-agent/browser-controller.js && node --check backend/local-agent-client.js"
+  }
+}
