@@ -8,7 +8,7 @@
 
 <meta charset="UTF-8">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; frame-src 'self' blob:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; object-src 'none'; base-uri 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; frame-src 'self' blob:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; object-src 'none'; base-uri 'self'; form-action 'self';">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>منصة moinfo للذكاء الاصطناعي والأتمتة | برنامج محمد للبرمجيات</title>
 
@@ -1131,8 +1131,25 @@ html.in-frame .device-switch,html.in-frame .device-stage,html.in-frame #pwaInsta
             <button type="button" class="btn-soft" id="vcLoadGoogleBtn">⌘ شركة البرمجة (تنسيق جوجل)</button>
             <button type="button" class="btn-soft" id="vcLoadAdobeBtn">◈ شركة الجرافيك والمونتاج (تنسيق أدوبي)</button>
             <button type="button" class="btn-soft" id="vcLoadAcctBtn">💰 شركة المحاسبة و ERP (الدول العربية)</button>
-            <a class="btn-soft" id="vcOpenFullLink" href="./virtual-company/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">↗ فتح في صفحة كاملة</a>
+            <button type="button" class="btn-soft" id="vcLoadEcomBtn">🛒 التجارة الإلكترونية</button>
+            <button type="button" class="btn-soft" id="vcLoadClinicsBtn">🏥 العيادات الطبية</button>
+            <button type="button" class="btn-soft" id="vcLoadReBtn">🏘️ العقارات وإدارة الأملاك</button>
+            <a class="btn-soft" id="vcOpenFullLink" href="./virtual-company/index.html" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">↗ فتح في صفحة كاملة</a>
           </div>
+        </div>
+      </div>
+      <div class="card" id="vcErrorBox" hidden style="padding:20px;margin-bottom:12px;border:1px solid #ef4444;border-radius:16px;">
+        <h4 style="margin:0 0 8px;color:#fca5a5;">⚠️ تعذّر العثور على مجلد الشركات الافتراضية (404)</h4>
+        <p class="muted-sm" style="margin:0 0 10px;">المسار المطلوب غير موجود على GitHub Pages: <code id="vcMissingUrl">./virtual-company/index.html</code></p>
+        <ol style="margin:0 0 12px;padding-inline-start:20px;font-size:13px;line-height:1.8;">
+          <li>ارفع محتويات ملف ZIP كاملة (وليس <code>index.html</code> وحده) إلى جذر مستودع GitHub مع الإبقاء على مجلد <code>virtual-company/</code> بنفس الاسم الصغير (lowercase) وملف <code>.nojekyll</code>.</li>
+          <li>تأكد من عدم وجود مجلد إضافي يغلّف الملفات مثل <code>moinfo-v2.9.4/virtual-company/</code>.</li>
+          <li>انتظر دقيقة لنشر GitHub Pages ثم اضغط تحديثاً قسرياً (<code>Ctrl+Shift+R</code>).</li>
+        </ol>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <button type="button" class="btn-soft" id="vcRetryBtn">🔄 إعادة المحاولة</button>
+          <button type="button" class="btn-soft" id="vcLocalPickBtn">📂 فتح ملف virtual-company-v4.html من جهازك الآن</button>
+          <input type="file" id="vcLocalFile" accept=".html,.htm" hidden>
         </div>
       </div>
       <div class="card" style="padding:0;overflow:hidden;border-radius:16px;">
@@ -5010,29 +5027,108 @@ document.addEventListener("DOMContentLoaded", () => {
   'use strict';
   const frame = document.getElementById('vcFrame');
   const fullLink = document.getElementById('vcOpenFullLink');
+  const errBox = document.getElementById('vcErrorBox');
+  const missingUrlEl = document.getElementById('vcMissingUrl');
+  const retryBtn = document.getElementById('vcRetryBtn');
+  const localPickBtn = document.getElementById('vcLocalPickBtn');
+  const localFile = document.getElementById('vcLocalFile');
   if (!frame) return;
+
+  const ALLOWED_HASHES = ['general', 'google', 'adobe', 'accounting', 'ecommerce', 'clinics', 'realestate'];
   let loadedHash = null;
-  function loadVC(hash) {
-    const targetHash = (hash === 'google' || hash === 'adobe' || hash === 'accounting' || hash === 'general') ? hash : 'general';
-    const src = './virtual-company/index.html#' + targetHash;
-    if (fullLink) fullLink.href = './virtual-company/#' + targetHash;
-    if (loadedHash !== targetHash || frame.getAttribute('src') === 'about:blank') {
-      loadedHash = targetHash;
-      frame.setAttribute('src', src);
+  let lastBlobUrl = null;
+  let usingLocalBlob = false;
+
+  function resolveBaseVCUrl() {
+    try {
+      const p = location.pathname || '/';
+      const base = (p.endsWith('/') || /\.html?$/i.test(p))
+        ? new URL('.', location.href)
+        : new URL(location.href.split('#')[0].split('?')[0] + '/');
+      return new URL('virtual-company/index.html', base).href;
+    } catch (_) {
+      return './virtual-company/index.html';
     }
   }
+
+  function showError(urlStr) {
+    if (missingUrlEl) missingUrlEl.textContent = urlStr;
+    if (errBox) errBox.hidden = false;
+  }
+  function hideError() {
+    if (errBox) errBox.hidden = true;
+  }
+
+  async function checkAndLoad(hash, force) {
+    const targetHash = ALLOWED_HASHES.includes(hash) ? hash : 'general';
+    if (usingLocalBlob && lastBlobUrl && !force) {
+      loadedHash = targetHash;
+      frame.setAttribute('src', lastBlobUrl + '#' + targetHash);
+      return;
+    }
+    const baseUrl = resolveBaseVCUrl();
+    const src = baseUrl + '#' + targetHash;
+    if (fullLink) fullLink.href = src;
+    if (!force && loadedHash === targetHash && frame.getAttribute('src') !== 'about:blank') return;
+
+    if (/^https?:$/i.test(location.protocol)) {
+      try {
+        const res = await fetch(baseUrl, { method: 'HEAD', cache: 'no-store' });
+        if (!res.ok) {
+          showError(baseUrl);
+          frame.setAttribute('src', 'about:blank');
+          return;
+        }
+        hideError();
+      } catch (_) {
+        // السماح بالتحميل المباشر عند تعذر فحص HEAD (مثل قيود بعض الخوادم)
+      }
+    } else {
+      hideError();
+    }
+    usingLocalBlob = false;
+    loadedHash = targetHash;
+    frame.setAttribute('src', src);
+  }
+
+  function loadVC(hash) { return checkAndLoad(hash, false); }
+
   const tabBtn = document.querySelector('[data-tab="virtualCompanyTab"]');
   if (tabBtn) tabBtn.addEventListener('click', function () {
     if (frame.getAttribute('src') === 'about:blank') loadVC('general');
   });
-  const bGen = document.getElementById('vcLoadGeneralBtn');
-  const bGoo = document.getElementById('vcLoadGoogleBtn');
-  const bAdo = document.getElementById('vcLoadAdobeBtn');
-  if (bGen) bGen.addEventListener('click', function () { loadVC('general'); });
-  if (bGoo) bGoo.addEventListener('click', function () { loadVC('google'); });
-  if (bAdo) bAdo.addEventListener('click', function () { loadVC('adobe'); });
-  const bAcc = document.getElementById('vcLoadAcctBtn');
-  if (bAcc) bAcc.addEventListener('click', function () { loadVC('accounting'); });
+
+  const btnMap = [
+    ['vcLoadGeneralBtn', 'general'],
+    ['vcLoadGoogleBtn', 'google'],
+    ['vcLoadAdobeBtn', 'adobe'],
+    ['vcLoadAcctBtn', 'accounting'],
+    ['vcLoadEcomBtn', 'ecommerce'],
+    ['vcLoadClinicsBtn', 'clinics'],
+    ['vcLoadReBtn', 'realestate']
+  ];
+  btnMap.forEach(function (pair) {
+    const el = document.getElementById(pair[0]);
+    if (el) el.addEventListener('click', function () { loadVC(pair[1]); });
+  });
+
+  if (retryBtn) retryBtn.addEventListener('click', function () {
+    checkAndLoad(loadedHash || 'general', true);
+  });
+  if (localPickBtn && localFile) {
+    localPickBtn.addEventListener('click', function () { localFile.click(); });
+    localFile.addEventListener('change', function (ev) {
+      const f = ev.target.files && ev.target.files[0];
+      if (!f) return;
+      if (f.size > 5 * 1024 * 1024) { ev.target.value = ''; return; }
+      if (lastBlobUrl) { try { URL.revokeObjectURL(lastBlobUrl); } catch (_) {} }
+      lastBlobUrl = URL.createObjectURL(new Blob([f], { type: 'text/html;charset=utf-8' }));
+      usingLocalBlob = true;
+      hideError();
+      frame.setAttribute('src', lastBlobUrl + '#' + (loadedHash || 'general'));
+      ev.target.value = '';
+    });
+  }
 })();
 </script>
 </body>

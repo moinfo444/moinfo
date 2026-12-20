@@ -618,7 +618,7 @@ function importPlugins(ev) {
 
 function renderProviders() {
   const TYPE_TAG_CLASS = { text: "txt", image: "img", video: "vid", audio: "aud", "3d": "thr", aws: "aws" };
-  const TYPE_LABELS = { text: "?? ????", image: "?? ???", video: "?? ?????", audio: "?? ???", "3d": "?? 3D", aws: "?? AWS" };
+  const TYPE_LABELS = { text: "📝 نصوص", image: "🖼️ صور", video: "🎬 فيديو", audio: "🎵 صوت", "3d": "🧊 3D", aws: "☁️ AWS" };
   const search = ((($("providerSearch")||{}).value) || "").trim().toLowerCase();
 
   const matches = (k, p) => {
@@ -642,7 +642,7 @@ function renderProviders() {
         selectedProviderKey = card.dataset.pkey;
         try { localStorage.setItem(STORAGE_KEYS.selectedProvider, selectedProviderKey); } catch {}
         renderProviders();
-        toast(`?? ??????: ${PROVIDERS[selectedProviderKey].title}`);
+        toast(`تم اختيار: ${PROVIDERS[selectedProviderKey].title}`);
       });
     });
     grid.querySelectorAll("[data-open]").forEach(btn => {
@@ -668,7 +668,7 @@ function renderProviders() {
       const grid = $("providerGrid" + plan.charAt(0).toUpperCase() + plan.slice(1));
       const list = entries.filter(([k]) => getProviderPlan(k) === plan);
       if (wrap) wrap.hidden = providerPlanFilter !== "all" && providerPlanFilter !== plan;
-      if (grid) { grid.innerHTML = list.length ? list.map(cardHtml).join("") : '<div class="muted-sm">?? ???? ????? ?????? ?? ??? ?????.</div>'; wire(grid); }
+      if (grid) { grid.innerHTML = list.length ? list.map(cardHtml).join("") : '<div class="muted-sm">لا توجد منصات مطابقة في هذه الفئة.</div>'; wire(grid); }
     });
     if (legacy) legacy.hidden = true;
     return;
@@ -676,7 +676,7 @@ function renderProviders() {
 
   if (legacy) {
     legacy.hidden = false;
-    if (!entries.length) legacy.innerHTML = '<div class="muted-sm">?? ???? ????? ??????.</div>';
+    if (!entries.length) legacy.innerHTML = '<div class="muted-sm">لا توجد منصات مطابقة.</div>';
     else { legacy.innerHTML = entries.map(cardHtml).join(""); wire(legacy); }
   }
 }
