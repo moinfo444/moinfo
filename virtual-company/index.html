@@ -1746,6 +1746,35 @@ async function ask(system,msgs,e){
     throw new Error(res.error||'استجابة فارغة من الخادم الوسيط.');
   }
   const errs=[];
+  // Local Ollama / VPS / Hybrid routing (no API key required for local Ollama)
+  let hs={};
+  try{ hs=JSON.parse(localStorage.getItem('aicos_hermes_state_v1')||'{}')||{}; }catch{}
+  const runMode=hs.runMode||hs.mode||'hybrid';
+  const localEp=String(hs.endpoint||'http://127.0.0.1:11434/v1').replace(/\/+$/,'');
+  const localModel=String(hs.localModel||hs.model||'qwen2.5:7b').trim();
+  const hermesCtx=(typeof window.buildHermesContext==='function')?window.buildHermesContext():'';
+  const sysWithHermes=hermesCtx?(hermesCtx+'\n'+system):system;
+  const callLocalOllama=async()=>{
+    const r=await fetch(localEp+'/chat/completions',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:localModel,messages:[{role:'system',content:sysWithHermes}].concat(msgs.map(x=>({role:x.r==='u'?'user':'assistant',content:x.t})))})
+    });
+    if(!r.ok) throw new Error('HTTP '+r.status+' من '+localEp);
+    const d=await r.json();
+    const out=d?.choices?.[0]?.message?.content||'';
+    if(!out.trim()) throw new Error('رد فارغ من '+localModel);
+    return out;
+  };
+  if(runMode==='free_local'||runMode==='cloud_vps'||runMode==='hybrid'){
+    try{ return await callLocalOllama(); }
+    catch(er){
+      errs.push('• Ollama/VPS ('+localModel+'): '+String(er.message||er));
+      if(runMode==='free_local'||runMode==='cloud_vps'){
+        throw new Error('تعذر الاتصال بالخادم المحلي/VPS على '+localEp+'\nتأكد أن Ollama يعمل وأن OLLAMA_ORIGINS="*" مفعّل ثم أعد تشغيل Ollama.\nالتفاصيل: '+er.message);
+      }
+    }
+  }
   const oa=(url,key,model)=>post(url,{
     method:'POST',
     headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},

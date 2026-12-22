@@ -387,3 +387,11 @@ test('تحديث v2.9.24: معالج التثبيت السهل (التالي ←
   assert.match(decodedVc, /hermesHubDlg/);
   assert.match(decodedVc, /vcInstallerWizardLink/);
 });
+
+test('تحديث v2.9.26: ربط الدردشة ask() مباشرة بـ Ollama المحلي دون اشتراط مفتاح API', () => {
+  const vc = fs.readFileSync(path.join(root, 'virtual-company/index.html'), 'utf8');
+  assert.match(vc, /callLocalOllama/);
+  assert.match(vc, /aicos_hermes_state_v1/);
+  assert.match(vc, /localEp\+'\/chat\/completions'/);
+  assert.match(vc, /hs\.localModel\|\|hs\.model\|\|'qwen2\.5:7b'/);
+});
