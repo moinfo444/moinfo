@@ -2491,8 +2491,7 @@ function planWord(plan){
  def.groups.forEach(g=>{html+='<h2>'+esc(g.title)+'</h2><ul>'+planSelections(plan,g).map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>'});
  html+='<h2>ملاحظات</h2><p>'+esc(plan.notes).replace(/\n/g,"<br>")+'</p>';
  if(plan.evidence&&plan.evidence.length)html+='<h2>الشواهد</h2>'+plan.evidence.slice(0,10).map((s,i)=>'<figure><img src="'+s+'"><figcaption>شاهد '+(i+1)+'</figcaption></figure>').join("");
- html+='<table style="margin-top:18px">'+[plan.teacherSign,plan.centerSign,plan.managerSign].map((v,i)=>row(def.signs[i],v)).join("")+'</table>
-</body></html>';
+ html+='<table style="margin-top:18px">'+[plan.teacherSign,plan.centerSign,plan.managerSign].map((v,i)=>row(def.signs[i],v)).join("")+'</table></body></html>';
  const blob=new Blob(["\ufeff",html],{type:"application/msword"}),a=h("a",{href:URL.createObjectURL(blob),download:(plan.title||def.label)+" - "+(plan.student||"طالب")+".doc"});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
 }
 function openPlanModal(plan){

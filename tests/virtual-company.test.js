@@ -407,3 +407,15 @@ test('تحديث v2.9.27: إصلاح عرض السيرة الذاتية (cvEmbed
   const decodedCv = Buffer.from(mCv[1].trim(), 'base64').toString('utf8');
   assert.match(decodedCv, /cvAtsMatchSection/);
 });
+
+test('تحديث v2.9.28: بنية JavaScript صالحة داخل cv-studio/index.html (إصلاح السطر المكسور)', () => {
+  const cv = fs.readFileSync(path.join(root, 'cv-studio/index.html'), 'utf8');
+  const scripts = [...cv.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)];
+  scripts.forEach((m, idx) => {
+    const tag = m[0].slice(0, m[0].indexOf('>') + 1);
+    if (/application\/ld\+json/i.test(tag)) return;
+    const code = m[1].trim();
+    if (!code) return;
+    assert.doesNotThrow(() => new Function(code), 'Syntax error in cv-studio script #' + idx);
+  });
+});
