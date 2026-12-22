@@ -1223,85 +1223,179 @@ html.in-frame .device-switch,html.in-frame .device-stage,html.in-frame #pwaInsta
       <div class="card" style="padding:14px 16px;margin-bottom:12px;border:1px solid rgba(16,185,129,.35);">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
           <div>
-            <h3 style="margin:0 0 4px;">🔑 مختبر API المجانية والطرق مفتوحة المصدر</h3>
-            <p class="muted-sm" style="margin:0;">🔒 تُحفظ المفاتيح محلياً على جهازك فقط ولا تُرفع إلى GitHub Pages أو النسخ الاحتياطي، وتُرسل مباشرةً إلى مزوّد API الذي تختاره عند تنفيذ الطلب. (قد تتغير شروط الباقات المجانية لدى المزوّدين في أي وقت.)</p>
+            <h3 style="margin:0 0 4px;">🔑 مختبر API — ربط وتشغيل الذكاء الاصطناعي في الشركات الافتراضية</h3>
+            <p class="muted-sm" style="margin:0;">🔒 تُحفظ المفاتيح محلياً على جهازك فقط ولا تُرفع إلى GitHub Pages أو النسخ الاحتياطي، وتُرسل مباشرةً إلى مزوّد API الذي تختاره.</p>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:6px;">
-            <a class="btn-soft" href="https://github.com/topics/free-api" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">🐙 GitHub: free-api</a>
-            <a class="btn-soft" href="https://github.com/nejib1/Free-LLM" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">🤖 Free-LLM</a>
-            <a class="btn-soft" href="https://github.com/OuterSpacee/free-ai-apis" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">📋 free-ai-apis</a>
-            <a class="btn-soft" href="https://github.com/public-api-lists/public-api-lists" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">🌐 public-api-lists</a>
-            <a class="btn-soft" href="https://github.com/hanzohanzhe/Grandet" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">⚡ Grandet</a>
+            <button type="button" class="btn-soft fa-mode-tab is-active" data-fa-mode="beginner" style="font-weight:700;">🟢 للمبتدئين (الربط السريع)</button>
+            <button type="button" class="btn-soft fa-mode-tab" data-fa-mode="developer">🛠️ للمطورين (أدوات متقدمة)</button>
           </div>
         </div>
       </div>
 
-      <div class="card" style="padding:16px;margin-bottom:12px;">
-        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px;"><h4 style="margin:0;">🚀 بوابات استخراج مفاتيح API مجانية رسمية (الطبقة المجانية)</h4><div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;"><input id="faSearchInput" type="search" placeholder="ابحث عن مزوّد أو أداة..." style="padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:12.5px;min-width:190px;"><button type="button" class="btn-soft fa-filter-btn" data-fa-cat="all">الكل</button><button type="button" class="btn-soft fa-filter-btn" data-fa-cat="official">رسمي</button><button type="button" class="btn-soft fa-filter-btn" data-fa-cat="github">GitHub</button><button type="button" class="btn-soft fa-filter-btn" data-fa-cat="local">محلي</button></div></div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;">
-          <a class="btn-soft" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" style="text-decoration:none;justify-content:flex-start;text-align:start;padding:10px 12px;">✨ Google AI Studio (Gemini)</a>
-          <a class="btn-soft" href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer" style="text-decoration:none;justify-content:flex-start;text-align:start;padding:10px 12px;">⚡ Groq Cloud (Llama / Qwen)</a>
-          <a class="btn-soft" href="https://openrouter.ai/keys" target="_blank" rel="noopener noreferrer" style="text-decoration:none;justify-content:flex-start;text-align:start;padding:10px 12px;">🔀 OpenRouter (نماذج :free)</a>
-          <a class="btn-soft" href="https://huggingface.co/settings/tokens" target="_blank" rel="noopener noreferrer" style="text-decoration:none;justify-content:flex-start;text-align:start;padding:10px 12px;">🤗 Hugging Face Tokens</a>
-          <a class="btn-soft" href="https://dash.cloudflare.com/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;justify-content:flex-start;text-align:start;padding:10px 12px;">☁️ Cloudflare Workers AI</a>
-          <a class="btn-soft" href="https://console.mistral.ai/api-keys" target="_blank" rel="noopener noreferrer" style="text-decoration:none;justify-content:flex-start;text-align:start;padding:10px 12px;">🌬️ Mistral AI (تجريبي)</a>
-          <a class="btn-soft" href="https://dashboard.cohere.com/api-keys" target="_blank" rel="noopener noreferrer" style="text-decoration:none;justify-content:flex-start;text-align:start;padding:10px 12px;">🧠 Cohere Trial Key</a>
-          <a class="btn-soft" href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener noreferrer" style="text-decoration:none;justify-content:flex-start;text-align:start;padding:10px 12px;">🔎 DeepSeek Platform</a>
+      <!-- شريط حالة الربط العلوي -->
+      <div id="faStatusBar" class="card" style="padding:12px 16px;margin-bottom:12px;border:1px solid rgba(245,158,11,.4);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+        <div>
+          <div id="faStatusTitle" style="font-weight:700;font-size:13.5px;">⚪ غير مربوط حالياً — الشركات الافتراضية تعمل بالوضع التجريبي</div>
+          <div id="faStatusSub" class="muted-sm" style="margin-top:2px;">اختر مزوّداً مجانياً وألصق مفتاحك لتفعيل الذكاء الاصطناعي داخل الشركات الافتراضية.</div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <a id="faGoVcBtn" class="btn-primary" href="./virtual-company/index.html" style="display:none;text-decoration:none;padding:7px 12px;font-size:12.5px;">🏢 الانتقال إلى الشركات الافتراضية</a>
+          <button type="button" class="btn-soft" id="faQuickClearBtn" style="display:none;padding:7px 12px;font-size:12.5px;">🗑️ مسح المفتاح</button>
         </div>
       </div>
 
-      <div class="card" style="padding:16px;margin-bottom:12px;">
-        <h4 style="margin:0 0 8px;">🧪 مولّد كود الاستدعاء ومختبر API المحلي (Client-Side)</h4>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:10px;">
-          <label style="display:flex;flex-direction:column;gap:4px;font-size:13px;">المزوّد
-            <select id="faProvider" style="padding:9px 10px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);">
-              <option value="gemini">Gemini (Google AI Studio)</option>
-              <option value="groq">Groq (Llama 3.3 70B)</option>
-              <option value="openrouter">OpenRouter (:free)</option>
-              <option value="deepseek">DeepSeek</option>
-              <option value="openai">OpenAI Compatible</option>
-              <option value="ollama">Ollama محلي (بدون مفتاح — localhost:11434)</option>
-            </select>
-          </label>
-          <label style="display:flex;flex-direction:column;gap:4px;font-size:13px;">اسم النموذج
-            <input id="faModel" type="text" value="gemini-3.5-flash-lite" style="padding:9px 10px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);direction:ltr;">
-          </label>
-          <label style="display:flex;flex-direction:column;gap:4px;font-size:13px;">مفتاح API المحلي (جلسة فقط)
-            <input id="faKey" type="password" autocomplete="off" placeholder="ضع مفتاحك الشخصي هنا أو اتركه فارغاً مع Ollama" style="padding:9px 10px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);direction:ltr;">
-          </label>
+      <!-- تبويب 1: للمبتدئين (الربط السريع في 3 خطوات) -->
+      <div id="faBeginnerPanel">
+        <div class="card" style="padding:16px;margin-bottom:12px;">
+          <h4 style="margin:0 0 6px;">ربط سريع في 3 خطوات</h4>
+          <p class="muted-sm" style="margin:0 0 12px;">يعمل المفتاح مباشرة من متصفحك مع الشركات الافتراضية دون أي كود أو رفع على GitHub.</p>
+
+          <!-- الخطوة 1 -->
+          <div style="padding:12px;border:1px solid var(--border);border-radius:12px;margin-bottom:12px;background:rgba(255,255,255,.02);">
+            <div style="font-weight:700;margin-bottom:8px;">1️⃣ اختر المزوّد الأسهل واحصل على مفتاح مجاني</div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;margin-bottom:10px;">
+              <button type="button" class="btn-soft fa-b-prov" data-bprov="gemini" style="justify-content:flex-start;text-align:start;padding:10px 12px;border-color:rgba(139,92,246,.65);">✨ <b>Google AI Studio (Gemini)</b> — الأسهل للبداية</button>
+              <button type="button" class="btn-soft fa-b-prov" data-bprov="groq" style="justify-content:flex-start;text-align:start;padding:10px 12px;">⚡ <b>Groq Cloud (Llama / Qwen)</b> — سريع جداً</button>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:9px 11px;border:1px dashed var(--border);border-radius:10px;font-size:12.5px;">
+              <span id="faBeginSteps">الخطوات: سجّل الدخول بحساب Google ← اضغط <b>Create API Key</b> ← انسخ المفتاح.</span>
+              <a id="faBeginGetKeyLink" class="btn-soft" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" style="text-decoration:none;padding:6px 10px;">1. احصل على مفتاح مجاني ↗</a>
+            </div>
+          </div>
+
+          <!-- الخطوة 2 -->
+          <div style="padding:12px;border:1px solid var(--border);border-radius:12px;margin-bottom:12px;background:rgba(255,255,255,.02);">
+            <div style="font-weight:700;margin-bottom:8px;">2️⃣ الصق المفتاح واختر النموذج الموثوق</div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-bottom:10px;">
+              <label style="display:flex;flex-direction:column;gap:4px;font-size:13px;">مفتاح API الشخصي
+                <div style="display:flex;gap:6px;align-items:stretch;">
+                  <input id="faBeginKey" type="password" autocomplete="off" placeholder="AIza... أو gsk_..." style="flex:1;padding:9px 10px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);direction:ltr;">
+                  <button type="button" class="btn-soft" id="faPasteKeyBtn" title="لصق من الحافظة" style="padding:0 10px;">📋 لصق</button>
+                  <button type="button" class="btn-soft" id="faToggleKeyBtn" title="إظهار أو إخفاء" style="padding:0 10px;">👁️</button>
+                </div>
+              </label>
+              <label style="display:flex;flex-direction:column;gap:4px;font-size:13px;">اسم النموذج (قائمة جاهزة ومجرّبة)
+                <select id="faBeginModel" style="padding:9px 10px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);direction:ltr;">
+                  <option value="gemini-2.5-flash">gemini-2.5-flash (موصى به)</option>
+                  <option value="gemini-2.5-pro">gemini-2.5-pro (أعلى دقة)</option>
+                  <option value="gemini-2.0-flash">gemini-2.0-flash (بديل مستقر)</option>
+                </select>
+              </label>
+            </div>
+            <label style="display:flex;align-items:flex-start;gap:8px;font-size:12.5px;cursor:pointer;padding:8px 10px;border-radius:10px;border:1px solid var(--border);">
+              <input id="faRememberKey" type="checkbox" checked style="margin-top:3px;width:16px;height:16px;">
+              <span><b>تذكّر المفتاح دائماً في هذا المتصفح</b> (يُحفظ محلياً في <code>localStorage</code> ويعمل في الشركات الافتراضية حتى بعد إغلاق الصفحة، دون رفعه إلى GitHub). إذا ألغيت التحديد يُحفظ للجلسة الحالية فقط ويُمسح عند إغلاق التبويب.</span>
+            </label>
+          </div>
+
+          <!-- الخطوة 3 -->
+          <div style="padding:12px;border:1px solid var(--border);border-radius:12px;background:rgba(255,255,255,.02);">
+            <div style="font-weight:700;margin-bottom:8px;">3️⃣ اختبار الاتصال والتفعيل الفوري</div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+              <button type="button" class="btn-primary" id="faVerifyAndActivateBtn" style="padding:11px 18px;font-size:14px;font-weight:700;">✅ فحص وتفعيل في الشركات الافتراضية</button>
+            </div>
+            <div id="faBeginFeedback" class="muted-sm" style="margin-top:8px;font-size:13px;"></div>
+          </div>
+
+          <p class="muted-sm" style="margin:12px 0 0;color:#fbbf24;">⚠️ لا تشارك مفتاحك مع أحد، ولا تُدخل بيانات مالية أو شخصية حقيقية أثناء التجربة.</p>
         </div>
-        <label style="display:flex;flex-direction:column;gap:4px;font-size:13px;margin-bottom:10px;">نص التجربة (Prompt)
-          <textarea id="faPrompt" rows="2" style="padding:9px 11px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);resize:vertical;">اكتب قيد يومية مختصراً لعملية بيع نقدية بقيمة 1000 ريال مع ضريبة القيمة المضافة 15%.</textarea>
-        </label>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-          <button type="button" class="btn-primary" id="faTestBtn">⚡ اختبار الاستدعاء الآن</button>
-          <button type="button" class="btn-soft" id="faGenFetchBtn">📋 توليد كود fetch (JS)</button>
-          <button type="button" class="btn-soft" id="faGenPythonBtn">🐍 توليد كود Python</button>
-          <button type="button" class="btn-soft" id="faGenCurlBtn">💻 توليد أمر curl</button>
-          <button type="button" class="btn-soft" id="faApplyVcBtn">🔗 تفعيل المفتاح في الشركات الافتراضية</button>
-          <button type="button" class="btn-soft" id="faCopyOutBtn">📄 نسخ الناتج</button>
-          <button type="button" class="btn-soft" id="faClearKeyBtn">🗑️ مسح المفتاح</button>
-        </div>
-        <pre id="faOutput" dir="auto" style="margin:0;padding:12px;border-radius:12px;background:#0b1220;color:#e2e8f0;min-height:110px;max-height:320px;overflow:auto;white-space:pre-wrap;font-size:12.5px;line-height:1.65;">اختر مزوّداً ثم اضغط «توليد كود» أو «اختبار الاستدعاء الآن».</pre>
+
+        <details class="card" style="padding:12px 16px;">
+          <summary style="cursor:pointer;font-weight:700;font-size:13.5px;">⚙️ خيارات متقدمة للمطورين (مغلقة افتراضياً)</summary>
+          <div style="margin-top:10px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+            <span class="muted-sm">يضم تبويب المطورين مولّد أكواد <code>fetch (JS)</code> و<code>Python</code> و<code>curl</code>، وبقية البوابات الـ 8، وتشغيل <code>Ollama / LM Studio</code> محلياً.</span>
+            <button type="button" class="btn-soft" id="faJumpDevBtn">🛠️ فتح تبويب المطورين الكامل</button>
+          </div>
+        </details>
       </div>
 
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;">
-        <div class="card" style="padding:14px 16px;">
-          <h4 style="margin:0 0 8px;">🖥️ تشغيل مفتوح المصدر محلياً (مجاني 100% بدون مفاتيح)</h4>
-          <ul style="margin:0;padding-inline-start:18px;font-size:13px;line-height:1.85;">
-            <li><b>Ollama:</b> <a href="https://ollama.com/" target="_blank" rel="noopener noreferrer">ollama.com</a> — تشغيل محلي على <code>http://localhost:11434</code></li>
-            <li><b>LM Studio:</b> <a href="https://lmstudio.ai/" target="_blank" rel="noopener noreferrer">lmstudio.ai</a> — واجهة مرئية سهلة وخادم محلي متوافق مع OpenAI</li>
-            <li><b>Jan:</b> <a href="https://jan.ai/" target="_blank" rel="noopener noreferrer">jan.ai</a> — بديل مفتوح المصدر يعمل دون إنترنت</li>
-            <li><b>KoboldCPP:</b> <a href="https://github.com/LostRuins/koboldcpp" target="_blank" rel="noopener noreferrer">github.com/LostRuins/koboldcpp</a> — خفيف وسريع للأجهزة المتوسطة</li>
-          </ul>
+      <!-- تبويب 2: للمطورين (أدوات متقدمة) -->
+      <div id="faDeveloperPanel" style="display:none;">
+        <div class="card" style="padding:14px 16px;margin-bottom:12px;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+            <span class="muted-sm">🛠️ <b>وضع المطورين:</b> أدوات متقدمة لتوليد الأكواد وفحص البوابات المحلية. للربط السريع بدون كود انتقل إلى تبويب «للمبتدئين».</span>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              <a class="btn-soft" href="https://github.com/topics/free-api" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">🐙 GitHub: free-api</a>
+              <a class="btn-soft" href="https://github.com/nejib1/Free-LLM" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">🤖 Free-LLM</a>
+              <a class="btn-soft" href="https://github.com/OuterSpacee/free-ai-apis" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">📋 free-ai-apis</a>
+              <a class="btn-soft" href="https://github.com/public-api-lists/public-api-lists" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">🌐 public-api-lists</a>
+              <a class="btn-soft" href="https://github.com/hanzohanzhe/Grandet" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">⚡ Grandet</a>
+            </div>
+          </div>
         </div>
-        <div class="card" style="padding:14px 16px;border:1px solid rgba(239,68,68,.35);">
-          <h4 style="margin:0 0 8px;color:#f87171;">⚠️ تحذير أمني مهم حول «المفاتيح المجانية» على GitHub</h4>
-          <ul style="margin:0;padding-inline-start:18px;font-size:13px;line-height:1.85;">
-            <li>استخدم <b>المفاتيح الرسمية المجانية</b> من بوابات المزوّدين أعلاه فقط، وتجنّب إدخال مفاتيح أو بيانات محاسبية/شخصية في خوادم Proxy أو Relay مجهولة.</li>
-            <li>أدوات <i>Web-to-API</i> غير الرسمية قد تخالف شروط الخدمة وتعرّض حسابك للحظر المفاجئ أو تسريب البيانات.</li>
-            <li>لا تضع أي مفتاح حقيقي داخل ملفات الكود أو مستودع GitHub العام أبداً (لذلك تولّد الأزرار هنا <code>YOUR_API_KEY</code> كبديل آمن).</li>
-          </ul>
+
+        <div class="card" style="padding:16px;margin-bottom:12px;">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px;"><h4 style="margin:0;">🚀 بوابات استخراج مفاتيح API مجانية رسمية (الطبقة المجانية)</h4><div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;"><input id="faSearchInput" type="search" placeholder="ابحث عن مزوّد أو أداة..." style="padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:12.5px;min-width:190px;"><button type="button" class="btn-soft fa-filter-btn" data-fa-cat="all">الكل</button><button type="button" class="btn-soft fa-filter-btn" data-fa-cat="official">رسمي</button><button type="button" class="btn-soft fa-filter-btn" data-fa-cat="github">GitHub</button><button type="button" class="btn-soft fa-filter-btn" data-fa-cat="local">محلي</button></div></div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;">
+            <a class="btn-soft" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" style="text-decoration:none;justify-content:flex-start;text-align:start;padding:10px 12px;">✨ Google AI Studio (Gemini)</a>
+            <a class="btn-soft" href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer" style="text-decoration:none;justify-content:flex-start;text-align:start;padding:10px 12px;">⚡ Groq Cloud (Llama / Qwen)</a>
+            <a class="btn-soft" href="https://openrouter.ai/keys" target="_blank" rel="noopener noreferrer" style="text-decoration:none;justify-content:flex-start;text-align:start;padding:10px 12px;">🔀 OpenRouter (نماذج :free)</a>
+            <a class="btn-soft" href="https://huggingface.co/settings/tokens" target="_blank" rel="noopener noreferrer" style="text-decoration:none;justify-content:flex-start;text-align:start;padding:10px 12px;">🤗 Hugging Face Tokens</a>
+            <a class="btn-soft" href="https://dash.cloudflare.com/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;justify-content:flex-start;text-align:start;padding:10px 12px;">☁️ Cloudflare Workers AI</a>
+            <a class="btn-soft" href="https://console.mistral.ai/api-keys" target="_blank" rel="noopener noreferrer" style="text-decoration:none;justify-content:flex-start;text-align:start;padding:10px 12px;">🌬️ Mistral AI (تجريبي)</a>
+            <a class="btn-soft" href="https://dashboard.cohere.com/api-keys" target="_blank" rel="noopener noreferrer" style="text-decoration:none;justify-content:flex-start;text-align:start;padding:10px 12px;">🧠 Cohere Trial Key</a>
+            <a class="btn-soft" href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener noreferrer" style="text-decoration:none;justify-content:flex-start;text-align:start;padding:10px 12px;">🔎 DeepSeek Platform</a>
+          </div>
+        </div>
+
+        <div class="card" style="padding:16px;margin-bottom:12px;">
+          <h4 style="margin:0 0 8px;">🧪 مولّد كود الاستدعاء ومختبر API المحلي (Client-Side)</h4>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:10px;">
+            <label style="display:flex;flex-direction:column;gap:4px;font-size:13px;">المزوّد
+              <select id="faProvider" style="padding:9px 10px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);">
+                <option value="gemini">Gemini (Google AI Studio)</option>
+                <option value="groq">Groq (Llama 3.3 70B)</option>
+                <option value="openrouter">OpenRouter (:free)</option>
+                <option value="deepseek">DeepSeek</option>
+                <option value="openai">OpenAI Compatible</option>
+                <option value="ollama">Ollama محلي (بدون مفتاح — localhost:11434)</option>
+              </select>
+            </label>
+            <label style="display:flex;flex-direction:column;gap:4px;font-size:13px;">اسم النموذج
+              <input id="faModel" type="text" value="gemini-2.5-flash" style="padding:9px 10px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);direction:ltr;">
+            </label>
+            <label style="display:flex;flex-direction:column;gap:4px;font-size:13px;">مفتاح API المحلي
+              <input id="faKey" type="password" autocomplete="off" placeholder="ضع مفتاحك الشخصي هنا أو اتركه فارغاً مع Ollama" style="padding:9px 10px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);direction:ltr;">
+            </label>
+          </div>
+          <label style="display:flex;flex-direction:column;gap:4px;font-size:13px;margin-bottom:10px;"><span style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><span>نص التجربة (Prompt)</span><button type="button" class="btn-soft" id="faVoicePromptBtn" title="إملاء صوتي بالعربية" style="padding:3px 9px;font-size:12px;">🎤 إملاء صوتي</button></span>
+            <textarea id="faPrompt" rows="2" style="padding:9px 11px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);resize:vertical;">اكتب قيد يومية مختصراً لعملية بيع نقدية بقيمة 1000 ريال مع ضريبة القيمة المضافة 15%.</textarea>
+          </label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;margin-bottom:10px;cursor:pointer;">
+            <input id="faDevRememberKey" type="checkbox" checked>
+            <span>حفظ المفتاح دائماً في هذا المتصفح (<code>localStorage</code>) عند التفعيل في الشركات الافتراضية</span>
+          </label>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+            <button type="button" class="btn-primary" id="faTestBtn">⚡ اختبار الاستدعاء الآن</button>
+            <button type="button" class="btn-soft" id="faGenFetchBtn">📋 توليد كود fetch (JS)</button>
+            <button type="button" class="btn-soft" id="faGenPythonBtn">🐍 توليد كود Python</button>
+            <button type="button" class="btn-soft" id="faGenCurlBtn">💻 توليد أمر curl</button>
+            <button type="button" class="btn-soft" id="faApplyVcBtn">🔗 تفعيل المفتاح في الشركات الافتراضية</button>
+            <button type="button" class="btn-soft" id="faCopyOutBtn">📄 نسخ الناتج</button>
+            <button type="button" class="btn-soft" id="faClearKeyBtn">🗑️ مسح المفتاح</button>
+          </div>
+          <pre id="faOutput" dir="auto" style="margin:0;padding:12px;border-radius:12px;background:#0b1220;color:#e2e8f0;min-height:110px;max-height:320px;overflow:auto;white-space:pre-wrap;font-size:12.5px;line-height:1.65;">اختر مزوّداً ثم اضغط «توليد كود» أو «اختبار الاستدعاء الآن».</pre>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;">
+          <div class="card" style="padding:14px 16px;">
+            <h4 style="margin:0 0 8px;">🖥️ تشغيل مفتوح المصدر محلياً (مجاني 100% بدون مفاتيح)</h4>
+            <ul style="margin:0;padding-inline-start:18px;font-size:13px;line-height:1.85;">
+              <li><b>Ollama:</b> <a href="https://ollama.com/" target="_blank" rel="noopener noreferrer">ollama.com</a> — تشغيل محلي على <code>http://localhost:11434</code></li>
+              <li><b>LM Studio:</b> <a href="https://lmstudio.ai/" target="_blank" rel="noopener noreferrer">lmstudio.ai</a> — واجهة مرئية سهلة وخادم محلي متوافق مع OpenAI</li>
+              <li><b>Jan:</b> <a href="https://jan.ai/" target="_blank" rel="noopener noreferrer">jan.ai</a> — بديل مفتوح المصدر يعمل دون إنترنت</li>
+              <li><b>KoboldCPP:</b> <a href="https://github.com/LostRuins/koboldcpp" target="_blank" rel="noopener noreferrer">github.com/LostRuins/koboldcpp</a> — خفيف وسريع للأجهزة المتوسطة</li>
+            </ul>
+          </div>
+          <div class="card" style="padding:14px 16px;border:1px solid rgba(239,68,68,.35);">
+            <h4 style="margin:0 0 8px;color:#f87171;">⚠️ تحذير أمني مهم حول «المفاتيح المجانية» على GitHub</h4>
+            <ul style="margin:0;padding-inline-start:18px;font-size:13px;line-height:1.85;">
+              <li>استخدم <b>المفاتيح الرسمية المجانية</b> من بوابات المزوّدين أعلاه فقط، وتجنّب إدخال مفاتيح أو بيانات محاسبية/شخصية في خوادم Proxy أو Relay مجهولة.</li>
+              <li>أدوات <i>Web-to-API</i> غير الرسمية قد تخالف شروط الخدمة وتعرّض حسابك للحظر المفاجئ أو تسريب البيانات.</li>
+              <li>لا تضع أي مفتاح حقيقي داخل ملفات الكود أو مستودع GitHub العام أبداً (لذلك تولّد الأزرار هنا <code>YOUR_API_KEY</code> كبديل آمن).</li>
+            </ul>
+          </div>
         </div>
       </div>
     </div>
