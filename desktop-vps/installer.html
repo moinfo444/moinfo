@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>معالج تثبيت moinfo Desktop — خطوة بخطوة</title>
+<style>
+  :root {
+    --bg: #0c0f17;
+    --win: #141925;
+    --side: #101420;
+    --card: #1b2233;
+    --border: #2c354c;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #7c5cff;
+    --accent-hover: #6c49f5;
+    --green: #22c55e;
+    --blue: #38bdf8;
+    --warn: #f59e0b;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at top right, #1d1638 0%, var(--bg) 55%);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    line-height: 1.55;
+  }
+  .wizard-window {
+    width: 100%;
+    max-width: 960px;
+    background: var(--win);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .55);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .titlebar {
+    background: #0d111b;
+    border-bottom: 1px solid var(--border);
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .titlebar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: .95rem;
+  }
+  .dots { display: flex; gap: 6px; }
+  .dot { width: 11px; height: 11px; border-radius: 50%; background: #334155; }
+  .dot.r { background: #ef4444; }
+  .dot.y { background: #f59e0b; }
+  .dot.g { background: #22c55e; }
+  .version-pill {
+    font-size: .75rem;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(124,92,255,.18);
+    border: 1px solid rgba(124,92,255,.45);
+    color: #d8ccff;
+  }
+  .wizard-body {
+    display: grid;
+    grid-template-columns: 245px 1fr;
+    min-height: 490px;
+  }
+  @media (max-width: 720px) {
+    .wizard-body { grid-template-columns: 1fr; }
+    .sidebar { border-left: none !important; border-bottom: 1px solid var(--border); }
+  }
+  .sidebar {
+    background: var(--side);
+    border-left: 1px solid var(--border);
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .step-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    color: var(--muted);
+    font-size: .88rem;
+    transition: background .15s, border-color .15s, color .15s;
+  }
+  .step-item.active {
+    background: rgba(124,92,255,.16);
+    border-color: rgba(124,92,255,.5);
+    color: #fff;
+    font-weight: 700;
+  }
+  .step-item.done { color: #86efac; }
+  .step-num {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #1e2638;
+    border: 1px solid var(--border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .8rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .step-item.active .step-num { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .step-item.done .step-num { background: #15803d; border-color: var(--green); color: #fff; }
+  .sidebar-note {
+    margin-top: auto;
+    font-size: .78rem;
+    color: var(--muted);
+    padding: 10px;
+    border-radius: 10px;
+    background: rgba(255,255,255,.03);
+    border: 1px solid rgba(255,255,255,.06);
+  }
+  .content {
+    padding: 24px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .step-pane { display: none; animation: fade .2s ease; }
+  .step-pane.active { display: block; }
+  @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  h2 { margin: 0 0 6px; font-size: 1.3rem; }
+  .lead { margin: 0 0 18px; color: var(--muted); font-size: .92rem; }
+  .choice-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .choice-card {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    cursor: pointer;
+    transition: border-color .15s, transform .15s, background .15s;
+  }
+  .choice-card:hover { transform: translateY(-2px); border-color: #4c5a7d; }
+  .choice-card.selected {
+    border-color: var(--accent);
+    background: #1f1b38;
+  }
+  .choice-card.selected[data-mode="free_local"] { border-color: var(--green); background: #14251d; }
+  .choice-card.selected[data-mode="cloud_vps"] { border-color: var(--blue); background: #122332; }
+  .choice-icon { font-size: 1.4rem; margin-bottom: 6px; }
+  .choice-title { font-weight: 700; font-size: .96rem; margin-bottom: 4px; }
+  .choice-desc { font-size: .82rem; color: var(--muted); }
+  .field { margin-bottom: 12px; }
+  label { display: block; font-size: .85rem; color: #cbd5e1; margin-bottom: 5px; font-weight: 600; }
+  input[type="text"], input[type="url"], select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: #0c101a;
+    color: var(--text);
+    font-size: .9rem;
+    font-family: inherit;
+  }
+  .check-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    margin-bottom: 10px;
+    cursor: pointer;
+    font-size: .88rem;
+  }
+  .check-row input { width: 17px; height: 17px; accent-color: var(--accent); }
+  .info-box {
+    background: rgba(56,189,248,.1);
+    border: 1px solid rgba(56,189,248,.35);
+    color: #bae6fd;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: .84rem;
+    margin-top: 8px;
+  }
+  .summary-list {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    margin-bottom: 14px;
+  }
+  .summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(255,255,255,.06);
+    font-size: .88rem;
+    gap: 10px;
+  }
+  .summary-row:last-child { border-bottom: none; }
+  .summary-row span:first-child { color: var(--muted); }
+  .summary-row strong { color: #fff; text-align: left; direction: ltr; }
+  .progress-wrap {
+    background: #0b0e16;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    height: 12px;
+    overflow: hidden;
+    margin: 12px 0 8px;
+  }
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--green));
+    transition: width .35s ease;
+  }
+  .dl-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 10px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: .9rem;
+    font-weight: 700;
+    font-family: inherit;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: background .15s, border-color .15s;
+  }
+  .btn:hover:not(:disabled) { border-color: #64748b; }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.primary:hover:not(:disabled) { background: var(--accent-hover); }
+  .btn.green { background: #15803d; border-color: var(--green); color: #fff; }
+  .footer-nav {
+    border-top: 1px solid var(--border);
+    padding: 14px 24px;
+    background: #0f131f;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .step-counter { font-size: .84rem; color: var(--muted); }
+  .toast { font-size: .85rem; color: #86efac; margin-top: 8px; min-height: 20px; }
+</style>
+</head>
+<body>
+<div class="wizard-window">
+  <div class="titlebar">
+    <div class="titlebar-left">
+      <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+      <span>معالج تثبيت moinfo Desktop — الشركات الافتراضية والذكاء المحلي</span>
+    </div>
+    <span class="version-pill">v2.9.24 Installer</span>
+  </div>
+
+  <div class="wizard-body">
+    <aside class="sidebar" id="sidebarSteps">
+      <div class="step-item active" data-step="0"><span class="step-num">1</span><span>مسار التشغيل</span></div>
+      <div class="step-item" data-step="1"><span class="step-num">2</span><span>الجهاز والنموذج</span></div>
+      <div class="step-item" data-step="2"><span class="step-num">3</span><span>الأمان و SSL / HTTPS</span></div>
+      <div class="step-item" data-step="3"><span class="step-num">4</span><span>ذاكرة الشركة</span></div>
+      <div class="step-item" data-step="4"><span class="step-num">5</span><span>التحميل والتنفيذ</span></div>
+      <div class="sidebar-note">
+        لا يطلب هذا المعالج أي مفتاح API سري، ولا يحفظ أي كلمات مرور داخل الملفات المحمّلة.
+      </div>
+    </aside>
+
+    <main class="content">
+      <!-- الخطوة 1 -->
+      <section class="step-pane active" data-step="0">
+        <h2>أهلاً بك! اختر طريقة تشغيل التطبيق</h2>
+        <p class="lead">اضغط على الخيار المناسب لك ثم اضغط «التالي» لإكمال التجهيز تلقائياً.</p>
+        <div class="choice-grid" id="modeGrid">
+          <div class="choice-card selected" data-mode="hybrid">
+            <div class="choice-icon">🔄</div>
+            <div class="choice-title">هجين (موصى به)</div>
+            <div class="choice-desc">يبدأ بالذكاء المحلي على جهازك، وإذا كان مغلقاً يتحول تلقائياً إلى Gemini / Groq.</div>
+          </div>
+          <div class="choice-card" data-mode="free_local">
+            <div class="choice-icon">🆓</div>
+            <div class="choice-title">مجاني بالكامل (محلي)</div>
+            <div class="choice-desc">يعمل 100% على جهازك بدون إنترنت عبر Ollama مع قائمة انتظار للمهام.</div>
+          </div>
+          <div class="choice-card" data-mode="cloud_vps">
+            <div class="choice-icon">☁️</div>
+            <div class="choice-title">خادم سحابي VPS 24/7</div>
+            <div class="choice-desc">يعمل طوال الوقت حتى عند إغلاق جهازك باستخدام Docker مع خيار SSL مجاني.</div>
+          </div>
+        </div>
+        <div class="info-box" id="modeHint">
+          تم اختيار <strong>الوضع الهجين</strong>: أفضل توازن بين الخصوصية المجانية وعدم توقف العمل.
+        </div>
+      </section>
+
+      <!-- الخطوة 2 -->
+      <section class="step-pane" data-step="1">
+        <h2>نظام التشغيل ومواصفات الجهاز</h2>
+        <p class="lead">سنختار لك النموذج الأنسب وحزمة التشغيل المتوافقة مع جهازك تلقائياً.</p>
+        <div class="field">
+          <label for="osSelect">نظام التشغيل</label>
+          <select id="osSelect">
+            <option value="windows">Windows 10 / 11 (ملف تشغيل تلقائي .bat + .ps1)</option>
+            <option value="macos">macOS (ملف تشغيل .sh)</option>
+            <option value="linux">Linux / Ubuntu Server (ملف تشغيل .sh)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="ramSelect">حجم الذاكرة العشوائية (RAM) في جهازك أو الخادم</label>
+          <select id="ramSelect">
+            <option value="8">8 GB (خفيف وسريع)</option>
+            <option value="16" selected>16 GB (متوازن ومناسب لمعظم الأجهزة)</option>
+            <option value="24">24 GB فأكثر (أداء عالٍ للبرمجة والمحاسبة)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="modelSelect">نموذج الذكاء الاصطناعي المحلي (يتم ترشيحه تلقائياً)</label>
+          <select id="modelSelect">
+            <option value="llama3.2:3b">llama3.2:3b — خفيف وسريع (~2 GB)</option>
+            <option value="qwen2.5:7b" selected>qwen2.5:7b — ممتاز للعربية والمهام اليومية (~4.7 GB)</option>
+            <option value="qwen2.5-coder:14b">qwen2.5-coder:14b — قوي جداً للبرمجة والأتمتة (~9 GB)</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- الخطوة 3 -->
+      <section class="step-pane" data-step="2">
+        <h2>إعدادات الأمان و SSL / HTTPS</h2>
+        <p class="lead">اضبط رابط الخادم وشهادة التشفير التلقائية (إن كنت تستخدم VPS) وخيار التحويل الاحتياطي.</p>
+        <label class="check-row" id="sslToggleRow">
+          <input type="checkbox" id="sslEnabled">
+          <span>تفعيل شهادة <strong>SSL / HTTPS</strong> مجانية تلقائية عبر Caddy (للخادم السحابي VPS)</span>
+        </label>
+        <div class="field" id="domainField" style="display:none">
+          <label for="domainInput">اسم النطاق المربوط بالخادم (Domain)</label>
+          <input type="text" id="domainInput" placeholder="مثال: ai.yourdomain.com">
+        </div>
+        <div class="field">
+          <label for="endpointPreview">رابط خادم الذكاء الاصطناعي الناتج</label>
+          <input type="url" id="endpointPreview" value="http://127.0.0.1:11434/v1">
+        </div>
+        <label class="check-row">
+          <input type="checkbox" id="fallbackEnabled" checked>
+          <span>تفعيل التبديل الاحتياطي التلقائي إلى Gemini / Groq عند خطأ 429 أو إغلاق الجهاز</span>
+        </label>
+        <div class="info-box">
+          تُحفظ مفاتيح Gemini/Groq في متصفحك فقط عبر صفحة <strong>إعداد API</strong> ولا تُدرج داخل أي ملف تحميل.
+        </div>
+      </section>
+
+      <!-- الخطوة 4 -->
+      <section class="step-pane" data-step="3">
+        <h2>تهيئة ذاكرة الشركة (Hermes)</h2>
+        <p class="lead">اختر الإعدادات الافتراضية التي سيتذكرها الموظفون الافتراضيون في كل جلسة.</p>
+        <div class="field">
+          <label for="companyPreset">قالب الذاكرة الافتراضي</label>
+          <select id="companyPreset">
+            <option value="sa" selected>السعودية (SAR — ضريبة القيمة المضافة 15%)</option>
+            <option value="gulf">الخليج العربي (AED/KWD/QAR — فحص ضريبي مرن)</option>
+            <option value="general">عام (USD — بدون ضريبة ثابتة)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="companyName">اسم شركتك الافتراضية (اختياري)</label>
+          <input type="text" id="companyName" placeholder="مثال: شركة النخبة الذكية">
+        </div>
+        <label class="check-row">
+          <input type="checkbox" id="requireApproval" checked>
+          <span>تفعيل قاعدة «اعتماد بشري» لأي مهارة جديدة (SKILL.md) قبل اعتمادها</span>
+        </label>
+        <label class="check-row">
+          <input type="checkbox" id="saveToBrowser" checked>
+          <span>حفظ هذه الإعدادات الآن في المتصفح (<code>localStorage</code>) لتعمل الشركات الافتراضية فوراً</span>
+        </label>
+      </section>
+
+      <!-- الخطوة 5 -->
+      <section class="step-pane" data-step="4">
+        <h2>جاهز! حمّل الحزمة وشغّل التطبيق</h2>
+        <p class="lead">راجع اختياراتك ثم اضغط «بدء التجهيز والتحميل» لإنشاء ملفات التثبيت المخصصة لك.</p>
+        <div class="summary-list" id="summaryBox"></div>
+
+        <button type="button" class="btn green" id="runInstallBtn" style="width:100%">🚀 بدء التجهيز وحفظ الإعدادات</button>
+        <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+        <div class="toast" id="installStatus">اضغط الزر أعلاه لتجهيز ملفات التثبيت المخصصة.</div>
+
+        <div class="dl-grid" id="downloadButtons" style="display:none">
+          <button type="button" class="btn primary" id="dlLauncherBtn">⬇️ تحميل مشغّل التثبيت التلقائي</button>
+          <button type="button" class="btn" id="dlComposeBtn">🐳 تحميل docker-compose.yml</button>
+          <button type="button" class="btn" id="dlCaddyBtn">🔒 تحميل Caddyfile (SSL)</button>
+          <button type="button" class="btn" id="dlConfigJsonBtn">🧠 تحميل ملف الذاكرة JSON</button>
+          <a class="btn green" id="openVcLink" href="../virtual-company/index.html" style="grid-column:1 / -1">🏢 فتح الشركات الافتراضية الآن</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="footer-nav">
+    <button type="button" class="btn" id="prevBtn" disabled>◀ السابق</button>
+    <span class="step-counter" id="stepCounter">الخطوة 1 من 5</span>
+    <button type="button" class="btn primary" id="nextBtn">التالي ▶</button>
+  </footer>
+</div>
+
+<script>
+(function () {
+  const TOTAL_STEPS = 5;
+  let currentStep = 0;
+
+  const state = {
+    mode: 'hybrid',
+    os: 'windows',
+    ram: '16',
+    model: 'qwen2.5:7b',
+    ssl: false,
+    domain: '',
+    endpoint: 'http://127.0.0.1:11434/v1',
+    fallback: true,
+    preset: 'sa',
+    companyName: 'شركتي الافتراضية',
+    requireApproval: true,
+    saveToBrowser: true
+  };
+
+  const modeLabels = {
+    hybrid: 'هجين (محلي ↔ سحابي)',
+    free_local: 'مجاني بالكامل (محلي + قائمة انتظار)',
+    cloud_vps: 'خادم سحابي VPS 24/7'
+  };
+
+  const osLabels = {
+    windows: 'Windows',
+    macos: 'macOS',
+    linux: 'Linux / Ubuntu VPS'
+  };
+
+  const presetMemory = {
+    sa: 'العملة الافتراضية ريال سعودي (SAR) وضريبة القيمة المضافة 15%.',
+    gulf: 'الالتزام باللوائح المالية الخليجية مع التحقق من نسبة الضريبة لكل فاتورة.',
+    general: 'العملة الافتراضية دولار أمريكي (USD) مع تصدير CSV آمن.'
+  };
+
+  function el(tag, attrs, text) {
+    const n = document.createElement(tag);
+    if (attrs) Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, v));
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+
+  function updateEndpointPreview() {
+    if (state.mode === 'cloud_vps' && state.ssl && state.domain.trim()) {
+      state.endpoint = 'https://' + state.domain.trim().replace(/^https?:\/\//, '').replace(/\/+$/, '') + '/ollama/v1';
+    } else if (state.mode === 'cloud_vps' && !state.ssl) {
+      state.endpoint = 'http://YOUR_SERVER_IP:11434/v1';
+    } else {
+      state.endpoint = 'http://127.0.0.1:11434/v1';
+    }
+    document.getElementById('endpointPreview').value = state.endpoint;
+  }
+
+  function renderSummary() {
+    const box = document.getElementById('summaryBox');
+    box.replaceChildren();
+    const rows = [
+      ['مسار التشغيل', modeLabels[state.mode]],
+      ['نظام التشغيل', osLabels[state.os]],
+      ['النموذج المحلي', state.model],
+      ['شهادة SSL / HTTPS', state.ssl ? ('مفعّلة (' + (state.domain || 'لم يُحدد نطاق') + ')') : 'غير مفعّلة'],
+      ['رابط الخادم', state.endpoint],
+      ['التبديل الاحتياطي', state.fallback ? 'مفعّل (Gemini / Groq)' : 'معطّل'],
+      ['الشركة الافتراضية', state.companyName || 'شركتي الافتراضية']
+    ];
+    rows.forEach(([k, v]) => {
+      const r = el('div', { class: 'summary-row' });
+      r.appendChild(el('span', {}, k));
+      r.appendChild(el('strong', {}, v));
+      box.appendChild(r);
+    });
+  }
+
+  function goToStep(step) {
+    currentStep = Math.max(0, Math.min(TOTAL_STEPS - 1, step));
+    document.querySelectorAll('.step-pane').forEach(p => {
+      p.classList.toggle('active', Number(p.dataset.step) === currentStep);
+    });
+    document.querySelectorAll('.step-item').forEach(item => {
+      const idx = Number(item.dataset.step);
+      item.classList.toggle('active', idx === currentStep);
+      item.classList.toggle('done', idx < currentStep);
+    });
+    document.getElementById('prevBtn').disabled = currentStep === 0;
+    document.getElementById('nextBtn').style.display = currentStep === TOTAL_STEPS - 1 ? 'none' : 'inline-flex';
+    document.getElementById('stepCounter').textContent = 'الخطوة ' + (currentStep + 1) + ' من ' + TOTAL_STEPS;
+    if (currentStep === 2) updateEndpointPreview();
+    if (currentStep === 4) renderSummary();
+  }
+
+  document.querySelectorAll('#modeGrid .choice-card').forEach(card => {
+    card.addEventListener('click', () => {
+      document.querySelectorAll('#modeGrid .choice-card').forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+      state.mode = card.dataset.mode;
+      const hint = document.getElementById('modeHint');
+      if (state.mode === 'free_local') {
+        hint.textContent = 'تم اختيار الوضع المجاني المحلي: يعمل 100% على جهازك عبر Ollama مع قائمة انتظار عند الإغلاق.';
+        document.getElementById('sslEnabled').checked = false;
+        state.ssl = false;
+      } else if (state.mode === 'cloud_vps') {
+        hint.textContent = 'تم اختيار الخادم السحابي VPS 24/7: يعمل طوال اليوم حتى لو كان جهازك مغلقاً، مع خيار SSL مجاني.';
+      } else {
+        hint.textContent = 'تم اختيار الوضع الهجين: يبدأ بالمحلي أولاً ويتحول تلقائياً للسحابة عند الحاجة.';
+      }
+      document.getElementById('domainField').style.display = state.ssl ? 'block' : 'none';
+    });
+  });
+
+  document.getElementById('osSelect').addEventListener('change', e => state.os = e.target.value);
+  document.getElementById('ramSelect').addEventListener('change', e => {
+    state.ram = e.target.value;
+    const rec = state.ram === '24' ? 'qwen2.5-coder:14b' : (state.ram === '8' ? 'llama3.2:3b' : 'qwen2.5:7b');
+    state.model = rec;
+    document.getElementById('modelSelect').value = rec;
+  });
+  document.getElementById('modelSelect').addEventListener('change', e => state.model = e.target.value);
+  document.getElementById('sslEnabled').addEventListener('change', e => {
+    state.ssl = e.target.checked;
+    document.getElementById('domainField').style.display = state.ssl ? 'block' : 'none';
+    updateEndpointPreview();
+  });
+  document.getElementById('domainInput').addEventListener('input', e => {
+    state.domain = e.target.value;
+    updateEndpointPreview();
+  });
+  document.getElementById('endpointPreview').addEventListener('input', e => state.endpoint = e.target.value.trim());
+  document.getElementById('fallbackEnabled').addEventListener('change', e => state.fallback = e.target.checked);
+  document.getElementById('companyPreset').addEventListener('change', e => state.preset = e.target.value);
+  document.getElementById('companyName').addEventListener('input', e => state.companyName = e.target.value.trim() || 'شركتي الافتراضية');
+  document.getElementById('requireApproval').addEventListener('change', e => state.requireApproval = e.target.checked);
+  document.getElementById('saveToBrowser').addEventListener('change', e => state.saveToBrowser = e.target.checked);
+
+  document.getElementById('prevBtn').addEventListener('click', () => goToStep(currentStep - 1));
+  document.getElementById('nextBtn').addEventListener('click', () => goToStep(currentStep + 1));
+
+  function downloadText(filename, content, mime) {
+    const blob = new Blob([content], { type: mime || 'text/plain;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+
+  function buildHermesJson() {
+    return {
+      mode: state.mode,
+      endpoint: state.endpoint,
+      model: state.model,
+      fallbackEnabled: state.fallback,
+      companyName: state.companyName,
+      requireSkillApproval: state.requireApproval,
+      memories: [
+        { id: 'mem_init_1', text: presetMemory[state.preset] },
+        { id: 'mem_init_2', text: 'لا يتم تصدير أي مفاتيح API مع النسخ الاحتياطية.' }
+      ],
+      skills: [
+        { id: 'sk_init_1', title: 'فحص الشذوذ المحاسبي', body: 'كشف تكرار الفواتير وفروقات الضريبة وعدم توازن المدين والدائن.', status: 'approved' }
+      ],
+      queue: []
+    };
+  }
+
+  function buildLauncherScript() {
+    if (state.mode === 'cloud_vps') {
+      const dom = state.domain.trim() || 'ai.yourdomain.com';
+      const cmd = state.ssl
+        ? 'MOINFO_DOMAIN="' + dom + '" docker compose --profile ssl up -d'
+        : 'docker compose up -d';
+      return {
+        name: 'moinfo-vps-ssl-setup.sh',
+        body: [
+          '#!/usr/bin/env bash',
+          'set -euo pipefail',
+          'echo "=== moinfo VPS Installer ==="',
+          'command -v docker >/dev/null 2>&1 || (curl -fsSL https://get.docker.com | sh)',
+          cmd,
+          'docker exec -it moinfo-ollama-local ollama pull ' + state.model,
+          state.ssl ? 'echo "Ready: https://' + dom + '"' : 'echo "Ready: http://SERVER_IP:8080/virtual-company/"'
+        ].join('\n')
+      };
+    }
+    if (state.os === 'windows') {
+      return {
+        name: 'moinfo-windows-setup.bat',
+        body: [
+          '@echo off',
+          'chcp 65001 >nul',
+          'echo === moinfo Desktop Installer (Windows) ===',
+          'where ollama >nul 2>nul || (echo Please install Ollama from https://ollama.com/download & start https://ollama.com/download & pause & exit /b 1)',
+          'set OLLAMA_ORIGINS=*',
+          'set OLLAMA_CONTEXT_LENGTH=64000',
+          'start "" ollama serve',
+          'timeout /t 2 /nobreak >nul',
+          'ollama pull ' + state.model,
+          'if exist "..\\virtual-company\\index.html" (start "" "..\\virtual-company\\index.html") else (start "" "virtual-company\\index.html")',
+          'echo Done! Local AI is ready at http://127.0.0.1:11434/v1',
+          'pause'
+        ].join('\r\n')
+      };
+    }
+    return {
+      name: 'moinfo-mac-linux-setup.sh',
+      body: [
+        '#!/usr/bin/env bash',
+        'set -euo pipefail',
+        'echo "=== moinfo Desktop Installer ==="',
+        'command -v ollama >/dev/null 2>&1 || { echo "Install Ollama from https://ollama.com/download"; exit 1; }',
+        'export OLLAMA_ORIGINS="*"',
+        'export OLLAMA_CONTEXT_LENGTH="64000"',
+        'nohup ollama serve >/tmp/moinfo-ollama.log 2>&1 &',
+        'sleep 2',
+        'ollama pull ' + state.model,
+        'echo "Ready! Open virtual-company/index.html in your browser."'
+      ].join('\n')
+    };
+  }
+
+  function buildComposeFile() {
+    return [
+      'services:',
+      '  moinfo-web:',
+      '    image: nginx:alpine',
+      '    container_name: moinfo-virtual-company',
+      '    ports: ["8080:80"]',
+      '    volumes: ["../:/usr/share/nginx/html:ro"]',
+      '    restart: unless-stopped',
+      '  ollama:',
+      '    image: ollama/ollama:latest',
+      '    container_name: moinfo-ollama-local',
+      '    ports: ["127.0.0.1:11434:11434"]',
+      '    environment:',
+      '      - OLLAMA_ORIGINS=*',
+      '      - OLLAMA_CONTEXT_LENGTH=64000',
+      '    volumes: ["ollama_data:/root/.ollama"]',
+      '    restart: unless-stopped',
+      '  caddy:',
+      '    image: caddy:2-alpine',
+      '    container_name: moinfo-caddy-ssl',
+      '    profiles: ["ssl"]',
+      '    ports: ["80:80", "443:443"]',
+      '    environment:',
+      '      - MOINFO_DOMAIN=${MOINFO_DOMAIN:-' + (state.domain.trim() || 'localhost') + '}',
+      '    volumes:',
+      '      - ./Caddyfile:/etc/caddy/Caddyfile:ro',
+      '      - caddy_data:/data',
+      '      - caddy_config:/config',
+      '    depends_on: [moinfo-web, ollama]',
+      '    restart: unless-stopped',
+      'volumes:',
+      '  ollama_data:',
+      '  caddy_data:',
+      '  caddy_config:'
+    ].join('\n');
+  }
+
+  function buildCaddyfile() {
+    const dom = state.domain.trim() || '{$MOINFO_DOMAIN:localhost}';
+    return [
+      dom + ' {',
+      '    encode gzip',
+      '    handle_path /ollama/* {',
+      '        reverse_proxy ollama:11434',
+      '    }',
+      '    handle {',
+      '        reverse_proxy moinfo-web:80',
+      '    }',
+      '}'
+    ].join('\n');
+  }
+
+  document.getElementById('runInstallBtn').addEventListener('click', () => {
+    const bar = document.getElementById('progressBar');
+    const stEl = document.getElementById('installStatus');
+    bar.style.width = '20%';
+    stEl.textContent = 'جارٍ تجهيز الإعدادات...';
+
+    setTimeout(() => {
+      if (state.saveToBrowser) {
+        try { localStorage.setItem('aicos_hermes_state_v1', JSON.stringify(buildHermesJson())); } catch {}
+      }
+      bar.style.width = '65%';
+      stEl.textContent = 'جارٍ إنشاء ملفات التثبيت المخصصة...';
+    }, 220);
+
+    setTimeout(() => {
+      bar.style.width = '100%';
+      stEl.textContent = 'اكتمل التجهيز بنجاح! يمكنك الآن تحميل ملفات التشغيل أو فتح الشركات الافتراضية مباشرة.';
+      document.getElementById('downloadButtons').style.display = 'grid';
+      document.getElementById('dlCaddyBtn').style.display = (state.mode === 'cloud_vps' || state.ssl) ? 'inline-flex' : 'none';
+      document.getElementById('dlComposeBtn').style.display = state.mode === 'cloud_vps' ? 'inline-flex' : 'none';
+    }, 520);
+  });
+
+  document.getElementById('dlLauncherBtn').addEventListener('click', () => {
+    const s = buildLauncherScript();
+    downloadText(s.name, s.body, 'text/plain;charset=utf-8');
+  });
+  document.getElementById('dlComposeBtn').addEventListener('click', () => {
+    downloadText('docker-compose.yml', buildComposeFile(), 'text/yaml;charset=utf-8');
+  });
+  document.getElementById('dlCaddyBtn').addEventListener('click', () => {
+    downloadText('Caddyfile', buildCaddyfile(), 'text/plain;charset=utf-8');
+  });
+  document.getElementById('dlConfigJsonBtn').addEventListener('click', () => {
+    downloadText('moinfo-hermes-memory.json', JSON.stringify(buildHermesJson(), null, 2), 'application/json;charset=utf-8');
+  });
+
+  goToStep(0);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+{
+ "version": 1,
+ "workspaces": {
+  "designTab": {
+   "id": "designTab",
+   "domain": "graphics",
+   "title": "التصميم والمونتاج والجرافيك والصور",
+   "eyebrow": "DESIGN • MONTAGE • 3D",
+   "subtitle": "بيئة مستقلة للمصممين والمونتيرين: منصات الصور والفيديو و3D فقط، 50 اختصاراً متخصصاً فريداً دون تعارض، ومهارات وبلاجنات الجرافيك والمونتاج.",
+   "placeholder": "مثال: صمّم بوستر عطر فاخر /productshot /print300 /luxury أو اكتب فكرة ريلز /reels /storyboard...",
+   "providerTypes": [
+    "image",
+    "video",
+    "3d",
+    "audio"
+   ],
+   "providerKeys": [
+    "magnific",
+    "krea",
+    "flux",
+    "ideogram",
+    "midjourney",
+    "imagen",
+    "veo",
+    "kling",
+    "runway",
+    "pika",
+    "luma",
+    "capcut",
+    "canva",
+    "elevenlabs",
+    "meshy",
+    "spline",
+    "tripo3d"
+   ],
+   "pluginCategories": [
+    "graphics",
+    "video",
+    "motion"
+   ],
+   "commandSource": "design",
+   "defaultProvider": "ideogram",
+   "quickCommands": [
+    "photoreal",
+    "productshot",
+    "print300",
+    "poster",
+    "logo",
+    "storyboard",
+    "reels",
+    "cutplan",
+    "motion",
+    "render3d",
+    "lighting",
+    "negative"
+   ],
+   "templates": [
+    {
+     "title": "بوستر منتج 300 DPI",
+     "task": "صمّم بوستر إعلاني لمنتج [اسم المنتج] مقاس 50×70 سم /poster /print300 /productshot"
+    },
+    {
+     "title": "سيناريو ريلز 30 ثانية",
+     "task": "اكتب سيناريو ريلز جذاب للترويج لـ [الخدمة/المنتج] مع خطة مونتاج /reels /storyboard /cutplan"
+    },
+    {
+     "title": "شعار وهوية بصرية",
+     "task": "صمّم فكرة شعار وهوية بصرية لمشروع [النشاط] /logo /palette /typography"
+    },
+    {
+     "title": "مشهد فيديو سينمائي",
+     "task": "ولّد وصف مشهد فيديو احترافي لـ [الموضوع] /cameramove /lighting /colorgrade /negative"
+    }
+   ]
+  },
+  "webdevTab": {
+   "id": "webdevTab",
+   "domain": "webdev",
+   "title": "عمل صفحات الإنترنت وتطوير الويب",
+   "eyebrow": "WEB PAGES & FRONTEND",
+   "subtitle": "بيئة مستقلة لتصميم وبناء صفحات الإنترنت: 50 اختصاراً فريداً للويب، منصات الويب، ومهارات التطوير.",
+   "placeholder": "مثال: أنشئ صفحة هبوط متجاوبة لمتجر عسل سعودي بالعربي RTL /steps /code /seo...",
+   "providerTypes": [
+    "text"
+   ],
+   "providerKeys": [
+    "opencode",
+    "v0",
+    "bolt",
+    "lovable",
+    "cursor",
+    "windsurf",
+    "claude",
+    "chatgpt",
+    "gemini",
+    "replit"
+   ],
+   "pluginCategories": [
+    "webdev"
+   ],
+   "commandSource": "webdev",
+   "defaultProvider": "claude",
+   "quickCommands": [
+    "web_hero",
+    "web_rtl",
+    "web_responsive",
+    "web_grid",
+    "web_html5",
+    "web_darkmode",
+    "web_form",
+    "web_seotags",
+    "web_xss",
+    "web_landing"
+   ],
+   "templates": [
+    {
+     "title": "صفحة هبوط لمتجر أو خدمة",
+     "task": "أنشئ صفحة هبوط عربية RTL متجاوبة لـ [المنتج/الخدمة] /web_landing /web_rtl /web_seotags"
+    },
+    {
+     "title": "تحويل تصميم إلى HTML/CSS",
+     "task": "حوّل هذا الوصف إلى كود HTML وCSS نظيف ومتجاوب للجوال /web_html5 /web_responsive /web_cssvars"
+    },
+    {
+     "title": "مراجعة وتحسين سرعة موقع",
+     "task": "افحص صفحة موقعي واقترح تحسينات الأداء وSEO وسهولة الاستخدام /web_perf /web_a11y /web_seotags"
+    },
+    {
+     "title": "صفحة روابط Link-in-Bio",
+     "task": "ابنِ صفحة روابط سريعة بهوية احترافية للجوال /web_links /web_darkmode /web_ghpages"
+    }
+   ]
+  },
+  "appsTab": {
+   "id": "appsTab",
+   "domain": "software",
+   "title": "إنتاج التطبيقات والبرمجة والأتمتة",
+   "eyebrow": "APPS • SOFTWARE • AUTOMATION",
+   "subtitle": "بيئة مستقلة لإنتاج التطبيقات والبرمجة والأتمتة: 50 اختصاراً فريداً للتطبيقات والأمان والاختبار.",
+   "placeholder": "مثال: صمّم معمارية تطبيق إدارة مبيعات بسيط مع قاعدة بيانات /steps /code /security...",
+   "providerTypes": [
+    "text",
+    "aws"
+   ],
+   "providerKeys": [
+    "claude",
+    "chatgpt",
+    "gemini",
+    "opencode",
+    "cursor",
+    "windsurf",
+    "replit",
+    "deepseek",
+    "qwen",
+    "amazonq",
+    "bedrock"
+   ],
+   "pluginCategories": [
+    "software",
+    "automation",
+    "data"
+   ],
+   "commandSource": "apps",
+   "defaultProvider": "claude",
+   "quickCommands": [
+    "app_mvp",
+    "app_arch",
+    "app_schema",
+    "app_api",
+    "app_clean",
+    "app_error",
+    "app_unittest",
+    "app_owasp",
+    "app_secrets",
+    "app_ci"
+   ],
+   "templates": [
+    {
+     "title": "تخطيط تطبيق جديد MVP",
+     "task": "خطّط نسخة MVP لتطبيق [فكرة التطبيق] تشمل المزايا الأساسية وقاعدة البيانات /app_mvp /app_arch /app_schema"
+    },
+    {
+     "title": "تشخيص وإصلاح خطأ برمجي",
+     "task": "ساعدني في إعادة إنتاج وإصلاح هذا الخطأ: [نص الخطأ] /app_repro /app_error /app_unittest"
+    },
+    {
+     "title": "مراجعة أمنية لتطبيق",
+     "task": "راجع هذا الكود أو التصميم من ناحية الأمان والخصوصية: [الكود] /app_owasp /app_secrets /app_privacy"
+    },
+    {
+     "title": "أتمتة وسير عمل n8n",
+     "task": "صمّم سير عمل n8n لتنفيذ [المهمة المتكررة] مع معالجة الأخطاء /app_n8n /app_webhook /app_log"
+    }
+   ]
+  },
+  "eduTab": {
+   "id": "eduTab",
+   "domain": "writing",
+   "title": "المعلمون والطلاب والتعليم",
+   "eyebrow": "TEACHERS & STUDENTS",
+   "subtitle": "بيئة مبسطة للمعلمين والطلاب: 50 اختصاراً فريداً للتدريس والاختبارات والمذاكرة دون تعارض.",
+   "placeholder": "مثال: اشرح درس الكسور للصف الخامس بمثال يومي /eli5 /quiz /flashcards...",
+   "providerTypes": [
+    "text"
+   ],
+   "providerKeys": [
+    "gemini",
+    "chatgpt",
+    "claude",
+    "perplexity",
+    "gamma"
+   ],
+   "pluginCategories": [
+    "writing",
+    "data"
+   ],
+   "commandSource": "edu",
+   "defaultProvider": "gemini",
+   "quickCommands": [
+    "edu_lesson",
+    "edu_outcomes",
+    "edu_mcq",
+    "edu_rubric",
+    "edu_sum",
+    "edu_cornell",
+    "edu_analogy",
+    "edu_compare",
+    "edu_pomodoro",
+    "edu_solve"
+   ],
+   "templates": [
+    {
+     "title": "خطة درس جاهزة",
+     "task": "أعدّ خطة درس لمادة [المادة] للصف [الصف] عن [الموضوع] /edu_lesson /edu_outcomes /edu_activity"
+    },
+    {
+     "title": "اختبار اختيار من متعدد",
+     "task": "أنشئ اختباراً عن [الموضوع] للصف [الصف] مع الإجابات النموذجية /edu_mcq /edu_answerkey"
+    },
+    {
+     "title": "شرح مبسط وتشبيه واقعي",
+     "task": "اشرح [المفهوم الصعب] لطالب في الصف [الصف] بأمثلة قريبة من حياته /edu_analogy /edu_glossary"
+    },
+    {
+     "title": "ملخص ومراجعة ليلة الامتحان",
+     "task": "لخّص النص التالي في ورقة مراجعة مركّزة للمذاكرة السريعة: [النص] /edu_sum /edu_cheat"
+    }
+   ]
+  }
+ }
+}

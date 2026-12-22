@@ -1,0 +1,390 @@
+{
+  "version": 2,
+  "providers": {
+    "gemini": {
+      "title": "Google Gemini (جمناي)",
+      "url": "https://gemini.google.com/app",
+      "type": "text",
+      "icon": "🟢"
+    },
+    "claude": {
+      "title": "Anthropic Claude (كلود)",
+      "url": "https://claude.ai/new",
+      "type": "text",
+      "icon": "🟣"
+    },
+    "chatgpt": {
+      "title": "ChatGPT / OpenAI",
+      "url": "https://chatgpt.com/",
+      "type": "text",
+      "icon": "🟩"
+    },
+    "deepseek": {
+      "title": "DeepSeek (ديب سيك)",
+      "url": "https://chat.deepseek.com/",
+      "type": "text",
+      "icon": "🔵"
+    },
+    "qwen": {
+      "title": "Alibaba Qwen (كوين)",
+      "url": "https://chat.qwen.ai/",
+      "type": "text",
+      "icon": "🟪"
+    },
+    "perplexity": {
+      "title": "Perplexity AI",
+      "url": "https://www.perplexity.ai/",
+      "type": "text",
+      "icon": "🔷"
+    },
+    "grok": {
+      "title": "Grok (xAI)",
+      "url": "https://grok.com/",
+      "type": "text",
+      "icon": "⚫"
+    },
+    "mistral": {
+      "title": "Mistral AI (Le Chat)",
+      "url": "https://chat.mistral.ai/",
+      "type": "text",
+      "icon": "🟠"
+    },
+    "copilot": {
+      "title": "Microsoft Copilot",
+      "url": "https://copilot.microsoft.com/",
+      "type": "text",
+      "icon": "🟦"
+    },
+    "metaai": {
+      "title": "Meta AI (Llama)",
+      "url": "https://www.meta.ai/",
+      "type": "text",
+      "icon": "🔹"
+    },
+    "kimi": {
+      "title": "Kimi (Moonshot)",
+      "url": "https://kimi.moonshot.cn/",
+      "type": "text",
+      "icon": "🌙"
+    },
+    "glm": {
+      "title": "Zhipu GLM (ChatGLM)",
+      "url": "https://chatglm.cn/",
+      "type": "text",
+      "icon": "🔸"
+    },
+    "together": {
+      "title": "Together AI",
+      "url": "https://api.together.xyz/playground",
+      "type": "text",
+      "icon": "🤝"
+    },
+    "openrouter": {
+      "title": "OpenRouter",
+      "url": "https://openrouter.ai/chat",
+      "type": "text",
+      "icon": "🔀"
+    },
+    "bedrock": {
+      "title": "Amazon Bedrock",
+      "url": "https://aws.amazon.com/bedrock/",
+      "type": "aws",
+      "icon": "📦"
+    },
+    "opencode": {
+      "title": "OpenCode (أوبن كود)",
+      "url": "https://opencode.ai",
+      "type": "text",
+      "icon": "💻"
+    },
+    "huggingchat": {
+      "title": "HuggingChat",
+      "url": "https://huggingface.co/chat/",
+      "type": "text",
+      "icon": "🤗"
+    },
+    "amazonq": {
+      "title": "Amazon Q (AWS)",
+      "url": "https://aws.amazon.com/q/",
+      "type": "aws",
+      "icon": "🟠"
+    },
+    "magnific": {
+      "title": "Magnific AI",
+      "url": "https://magnific.ai/",
+      "type": "image",
+      "icon": "✨"
+    },
+    "krea": {
+      "title": "KREA AI",
+      "url": "https://www.krea.ai/",
+      "type": "image",
+      "icon": "🎨"
+    },
+    "flux": {
+      "title": "Flux (Black Forest Labs)",
+      "url": "https://bfl.ai/flux",
+      "type": "image",
+      "icon": "🌀"
+    },
+    "imagen": {
+      "title": "Google Imagen 3",
+      "url": "https://imagen.google.com/",
+      "type": "image",
+      "icon": "🖼️"
+    },
+    "ideogram": {
+      "title": "Ideogram",
+      "url": "https://ideogram.ai/",
+      "type": "image",
+      "icon": "🔣"
+    },
+    "midjourney": {
+      "title": "Midjourney",
+      "url": "https://www.midjourney.com/",
+      "type": "image",
+      "icon": "🌌"
+    },
+    "stability": {
+      "title": "Stable Diffusion (Stability)",
+      "url": "https://platform.stability.ai/",
+      "type": "image",
+      "icon": "🎪"
+    },
+    "leonardo": {
+      "title": "Leonardo AI",
+      "url": "https://leonardo.ai/",
+      "type": "image",
+      "icon": "🦁"
+    },
+    "firefly": {
+      "title": "Adobe Firefly",
+      "url": "https://firefly.adobe.com/",
+      "type": "image",
+      "icon": "🔥"
+    },
+    "playground": {
+      "title": "Playground AI",
+      "url": "https://playground.com/",
+      "type": "image",
+      "icon": "🎠"
+    },
+    "nightcafe": {
+      "title": "NightCafe",
+      "url": "https://nightcafe.studio/",
+      "type": "image",
+      "icon": "🌃"
+    },
+    "seaart": {
+      "title": "SeaArt AI",
+      "url": "https://www.seaart.ai/",
+      "type": "image",
+      "icon": "🌊"
+    },
+    "tensor": {
+      "title": "Tensor.Art",
+      "url": "https://tensor.art/",
+      "type": "image",
+      "icon": "📐"
+    },
+    "civitai": {
+      "title": "Civitai",
+      "url": "https://civitai.com/",
+      "type": "image",
+      "icon": "🏛️"
+    },
+    "recraft": {
+      "title": "Recraft AI",
+      "url": "https://www.recraft.ai/",
+      "type": "image",
+      "icon": "✏️"
+    },
+    "clipdrop": {
+      "title": "Clipdrop (by Stability)",
+      "url": "https://clipdrop.co/",
+      "type": "image",
+      "icon": "📎"
+    },
+    "veo": {
+      "title": "Google Veo",
+      "url": "https://deepmind.google/technologies/veo/",
+      "type": "video",
+      "icon": "🎥"
+    },
+    "kling": {
+      "title": "Kling AI",
+      "url": "https://klingai.com/",
+      "type": "video",
+      "icon": "🎞️"
+    },
+    "runway": {
+      "title": "Runway Gen-3",
+      "url": "https://runwayml.com/",
+      "type": "video",
+      "icon": "🛫"
+    },
+    "pika": {
+      "title": "Pika",
+      "url": "https://pika.art/",
+      "type": "video",
+      "icon": "⚡"
+    },
+    "luma": {
+      "title": "Luma Dream Machine",
+      "url": "https://lumalabs.ai/dream-machine",
+      "type": "video",
+      "icon": "💭"
+    },
+    "haiper": {
+      "title": "Haiper AI",
+      "url": "https://haiper.ai/",
+      "type": "video",
+      "icon": "🚁"
+    },
+    "heygen": {
+      "title": "HeyGen",
+      "url": "https://www.heygen.com/",
+      "type": "video",
+      "icon": "👤"
+    },
+    "synthesia": {
+      "title": "Synthesia",
+      "url": "https://www.synthesia.io/",
+      "type": "video",
+      "icon": "🎭"
+    },
+    "minimax": {
+      "title": "MiniMax (Hailuo)",
+      "url": "https://hailuoai.video/",
+      "type": "video",
+      "icon": "🎬"
+    },
+    "elevenlabs": {
+      "title": "ElevenLabs",
+      "url": "https://elevenlabs.io/",
+      "type": "audio",
+      "icon": "🎙️"
+    },
+    "suno": {
+      "title": "Suno AI",
+      "url": "https://suno.com/",
+      "type": "audio",
+      "icon": "🎶"
+    },
+    "udio": {
+      "title": "Udio",
+      "url": "https://www.udio.com/",
+      "type": "audio",
+      "icon": "🎵"
+    },
+    "murf": {
+      "title": "Murf AI",
+      "url": "https://murf.ai/",
+      "type": "audio",
+      "icon": "🔊"
+    },
+    "playht": {
+      "title": "Play.ht",
+      "url": "https://play.ht/",
+      "type": "audio",
+      "icon": "▶️"
+    },
+    "aiva": {
+      "title": "AIVA",
+      "url": "https://www.aiva.ai/",
+      "type": "audio",
+      "icon": "🎼"
+    },
+    "meshy": {
+      "title": "Meshy AI",
+      "url": "https://www.meshy.ai/",
+      "type": "3d",
+      "icon": "🧊"
+    },
+    "tripo": {
+      "title": "Tripo3D",
+      "url": "https://www.tripo3d.ai/",
+      "type": "3d",
+      "icon": "🔺"
+    },
+    "rodin": {
+      "title": "Rodin by HyperHuman",
+      "url": "https://hyperhuman.deemos.com/",
+      "type": "3d",
+      "icon": "🗿"
+    },
+    "csm": {
+      "title": "CSM (Common Sense Machines)",
+      "url": "https://www.csm.ai/",
+      "type": "3d",
+      "icon": "🧠"
+    },
+    "lumaGenie": {
+      "title": "Luma Genie",
+      "url": "https://lumalabs.ai/",
+      "type": "3d",
+      "icon": "🪄"
+    },
+    "trellis": {
+      "title": "Trellis (Microsoft)",
+      "url": "https://trellis3d.github.io/",
+      "type": "3d",
+      "icon": "🌳"
+    },
+    "gamma": {
+      "title": "Gamma",
+      "url": "https://gamma.app/",
+      "type": "text",
+      "icon": "📊"
+    }
+  },
+  "free_api_hub": {
+    "updated_at": "2026-12-22",
+    "fallback_order": [
+      "gemini",
+      "groq"
+    ],
+    "beginner_providers": {
+      "gemini": {
+        "name": "Gemini (Google AI Studio)",
+        "keyField": "g",
+        "getKeyUrl": "https://aistudio.google.com/apikey",
+        "defaultModel": "gemini-2.5-flash",
+        "models": [
+          {
+            "value": "gemini-2.5-flash",
+            "label": "gemini-2.5-flash (موصى به — سريع ومتوازن)"
+          },
+          {
+            "value": "gemini-2.5-pro",
+            "label": "gemini-2.5-pro (أعلى دقة للتحليل)"
+          },
+          {
+            "value": "gemini-2.0-flash",
+            "label": "gemini-2.0-flash (بديل مستقر)"
+          }
+        ]
+      },
+      "groq": {
+        "name": "Groq Cloud (Llama / Qwen)",
+        "keyField": "q",
+        "getKeyUrl": "https://console.groq.com/keys",
+        "defaultModel": "llama-3.3-70b-versatile",
+        "models": [
+          {
+            "value": "llama-3.3-70b-versatile",
+            "label": "llama-3.3-70b-versatile (موصى به — قوي وسريع)"
+          },
+          {
+            "value": "llama-3.1-8b-instant",
+            "label": "llama-3.1-8b-instant (فائق السرعة)"
+          },
+          {
+            "value": "qwen-qwq-32b",
+            "label": "qwen-qwq-32b (ممتاز للمحاسبة والمنطق)"
+          }
+        ]
+      }
+    }
+  }
+}

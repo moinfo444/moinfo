@@ -1,0 +1,731 @@
+{
+ "version": 1,
+ "commands": [
+  {
+   "id": "mkt_audit",
+   "category": "seo",
+   "icon": "🔎",
+   "title": "فحص سيو تقني",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يكشف مشاكل الأرشفة والسرعة والوسوم في الموقع.",
+   "ar": "افحص عناصر السيو التقني (العناوين، الوصف، الروابط، السرعة، الأرشفة) ورتب أهم الإصلاحات حسب الأثر.",
+   "en": "Audit technical SEO (titles, meta, links, speed, indexing) and prioritize fixes by impact."
+  },
+  {
+   "id": "mkt_kw",
+   "category": "seo",
+   "icon": "🗝️",
+   "title": "بحث كلمات مفتاحية",
+   "platforms": [
+    "gemini",
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Gemini / ChatGPT",
+   "benefit": "يستخرج كلمات بحث ذات نية شراء عالية للسوق العربي.",
+   "ar": "اقترح 15 كلمة مفتاحية طويلة الذيل (Long-tail) مرتبطة بالسوق العربي وصنّفها حسب نية البحث (معلوماتية/شرائية).",
+   "en": "Suggest 15 long-tail keywords grouped by search intent (informational vs. transactional)."
+  },
+  {
+   "id": "mkt_meta",
+   "category": "seo",
+   "icon": "🏷️",
+   "title": "عنوان ووصف ميتا",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يكتب Meta Title وDescription جذابين لرفع نسبة النقر CTR.",
+   "ar": "اكتب 3 خيارات لعنوان ميتا (أقل من 60 حرفاً) ووصف ميتا (أقل من 155 حرفاً) لرفع نسبة النقر في جوجل.",
+   "en": "Write 3 meta title (<60 chars) and meta description (<155 chars) options to boost CTR."
+  },
+  {
+   "id": "mkt_cluster",
+   "category": "seo",
+   "icon": "🕸️",
+   "title": "عناقيد مواضيع",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يبني خطة مقالات مترابطة تتصدر نتائج البحث.",
+   "ar": "أنشئ خريطة عناقيد مواضيع (Topic Cluster): صفحة ركيزة رئيسية و8 مقالات فرعية مع روابط داخلية مقترحة.",
+   "en": "Build a topic cluster: 1 pillar page and 8 supporting articles with internal linking."
+  },
+  {
+   "id": "mkt_schema",
+   "category": "seo",
+   "icon": "🧩",
+   "title": "بيانات منظمة Schema",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يولّد كود JSON-LD للظهور الغني في جوجل.",
+   "ar": "ولّد كود JSON-LD صالح من نوع مناسب (Product / FAQ / LocalBusiness) لتحسين ظهور الصفحة في جوجل.",
+   "en": "Generate valid JSON-LD schema markup appropriate for the page to unlock rich results."
+  },
+  {
+   "id": "mkt_local",
+   "category": "seo",
+   "icon": "📍",
+   "title": "سيو محلي وخرائط",
+   "platforms": [
+    "gemini",
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Gemini / ChatGPT",
+   "benefit": "يحسّن ظهور نشاطك المحلي في Google Maps.",
+   "ar": "قدّم خطة لتحسين الملف التجاري على خرائط جوجل (الوصف، الفئات، المنشورات، جمع التقييمات) لجذب عملاء منطقتك.",
+   "en": "Create a local SEO plan for Google Business Profile to attract nearby customers."
+  },
+  {
+   "id": "mkt_backlink",
+   "category": "seo",
+   "icon": "🔗",
+   "title": "أفكار باك لينك",
+   "platforms": [
+    "gemini",
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Gemini / ChatGPT",
+   "benefit": "يقترح طرقاً شرعية لكسب روابط خلفية عالية الثقة.",
+   "ar": "اقترح 7 استراتيجيات شرعية وآمنة لبناء روابط خلفية (Backlinks) دون مخاطر معاقبة جوجل.",
+   "en": "Suggest 7 white-hat link-building strategies to grow domain authority safely."
+  },
+  {
+   "id": "mkt_faqseo",
+   "category": "seo",
+   "icon": "❓",
+   "title": "أسئلة شائعة SEO",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يصيغ أسئلة شائعة تستهدف مقتطفات جوجل المميزة.",
+   "ar": "اكتب 6 أسئلة شائعة يبحث عنها العملاء فعلياً مع إجابات مباشرة وموجزة تناسب Featured Snippets.",
+   "en": "Write 6 real customer FAQs with concise direct answers tailored for Featured Snippets."
+  },
+  {
+   "id": "mkt_onpage",
+   "category": "seo",
+   "icon": "📝",
+   "title": "تحسين صفحة داخلية",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يراجع بنية H1/H2 وتوزيع الكلمات داخل المقال.",
+   "ar": "راجع توزيع الكلمة المفتاحية وبنية العناوين H1/H2/H3 والروابط الداخلية داخل الصفحة واقترح تعديلات دقيقة.",
+   "en": "Optimize H1/H2/H3 hierarchy, keyword placement, and internal links for this page."
+  },
+  {
+   "id": "mkt_competitor",
+   "category": "seo",
+   "icon": "🕵️",
+   "title": "تحليل منافس",
+   "platforms": [
+    "gemini",
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Gemini / ChatGPT",
+   "benefit": "يرصد نقاط قوة المنافسين والفجوات التي يمكنك استغلالها.",
+   "ar": "حلّل نقاط القوة والضعف في استراتيجية المنافس واستخرج 5 فجوات سوقية يمكنك التفوق فيها فوراً.",
+   "en": "Analyze competitor strengths/weaknesses and extract 5 actionable market gaps."
+  },
+  {
+   "id": "mkt_aida",
+   "category": "copy",
+   "icon": "🧲",
+   "title": "معادلة AIDA الإعلانية",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يكتب إعلاناً وفق تسلسل انتباه ← اهتمام ← رغبة ← إجراء.",
+   "ar": "اكتب النص الإعلاني وفق معادلة AIDA مع عناوين قصيرة واضحة ونداء شراء مباشر في النهاية.",
+   "en": "Write ad copy using the AIDA framework (Attention, Interest, Desire, Action)."
+  },
+  {
+   "id": "mkt_pas",
+   "category": "copy",
+   "icon": "💥",
+   "title": "معادلة PAS الإقناعية",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يضرب على الألم ويضخمه ثم يقدم منتجك كحل فوري.",
+   "ar": "اكتب النص وفق معادلة PAS: حدّد المشكلة بوضوح، وضّح أثرها، ثم قدّم المنتج كالحل العملي المباشر.",
+   "en": "Write persuasive copy using PAS: Problem, Agitate, Solve."
+  },
+  {
+   "id": "mkt_bab",
+   "category": "copy",
+   "icon": "✨",
+   "title": "قبل / بعد / الجسر",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يرسم تحوّل العميل من حالته الحالية للنتيجة التي يريدها.",
+   "ar": "صغ الرسالة بأسلوب BAB: الوضع قبل المنتج، الوضع بعده، وكيف يشكّل منتجك الجسر بينهما.",
+   "en": "Craft copy using Before-After-Bridge showing the customer transformation."
+  },
+  {
+   "id": "mkt_fab",
+   "category": "copy",
+   "icon": "🏅",
+   "title": "المزايا والفوائد FAB",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يحوّل مواصفات المنتج الجافة إلى فوائد يشتريها العميل.",
+   "ar": "حوّل كل ميزة في المنتج إلى جدول من 3 أعمدة: الميزة (Feature)، الأفضلية (Advantage)، والفائدة الحقيقية للعميل (Benefit).",
+   "en": "Translate product specifications into a Feature-Advantage-Benefit table."
+  },
+  {
+   "id": "mkt_cta",
+   "category": "copy",
+   "icon": "👉",
+   "title": "نداءات شراء CTA",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يقترح أزرار وجمل إجراء عالية التحويل.",
+   "ar": "اكتب 7 خيارات لنداء شراء (CTA) قصير وواضح يركز على النتيجة لا على الأمر الجاف.",
+   "en": "Write 7 concise, benefit-driven CTA options focused on the outcome."
+  },
+  {
+   "id": "mkt_headlines",
+   "category": "copy",
+   "icon": "📰",
+   "title": "عناوين إعلانية",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "ينتج 10 عناوين متباينة لاختبار A/B.",
+   "ar": "اكتب 10 عناوين إعلانية قصيرة ومتنوعة (فضول، رقم، فائدة، اعتراض) مناسبة لاختبار A/B.",
+   "en": "Generate 10 diverse ad headlines (curiosity, numbers, benefit, objection) for A/B testing."
+  },
+  {
+   "id": "mkt_story",
+   "category": "copy",
+   "icon": "📖",
+   "title": "بيع بالقصة",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يبني رابطاً عاطفياً يرفع التذكر والثقة.",
+   "ar": "صغ رسالة تسويقية على هيئة قصة قصيرة (تحدٍ، نقطة تحوّل، نتيجة) تقود طبيعياً إلى المنتج.",
+   "en": "Write a short brand/customer story (challenge, turning point, result) leading naturally to the product."
+  },
+  {
+   "id": "mkt_objection",
+   "category": "copy",
+   "icon": "🛡️",
+   "title": "معالجة الاعتراضات",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يرد على تردد العميل (السعر، الثقة، التوصيل).",
+   "ar": "اذكر أهم 5 اعتراضات تمنع العميل من الشراء (مثل السعر أو الجودة أو التوصيل) واكتب رداً مقنعاً لكل اعتراض.",
+   "en": "List the top 5 buyer objections and craft a reassuring, persuasive rebuttal for each."
+  },
+  {
+   "id": "mkt_guaranty",
+   "category": "copy",
+   "icon": "🤝",
+   "title": "ضمان يزيل المخاطرة",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يصيغ ضمان استرجاع أو تجربة يشجع المتردد.",
+   "ar": "اقترح 3 صياغات احترافية لضمان الثقة (مثل الاسترجاع أو المعاينة) تخفف تردد العميل دون الإضرار بالمتجر.",
+   "en": "Draft 3 ethical risk-reversal guarantee statements that increase buyer confidence."
+  },
+  {
+   "id": "mkt_socialproof",
+   "category": "copy",
+   "icon": "⭐",
+   "title": "دليل اجتماعي وتقييمات",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يحوّل آراء العملاء إلى نصوص بيعية مؤثرة.",
+   "ar": "نظّم شهادات العملاء وأرقام الثقة بأسلوب مقنع وقريب من الواقع دون مبالغة أو وعود غير موثقة.",
+   "en": "Format social proof and customer review snippets credibly without exaggerated claims."
+  },
+  {
+   "id": "mkt_salla",
+   "category": "ecom",
+   "icon": "🛍️",
+   "title": "وصف منتج سلة/زد",
+   "platforms": [
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "ChatGPT / Gemini",
+   "benefit": "وصف متكامل يناسب متاجر سلة وزد السعودية.",
+   "ar": "اكتب وصف منتج جذاباً لمتجر سلة/زد يتضمن: عنواناً بارزاً، جملة قيمة، 5 نقاط مزايا، مواصفات أساسية، وCTA.",
+   "en": "Write a Salla/Zid-ready product description: headline, value hook, 5 bullets, specs, and CTA."
+  },
+  {
+   "id": "mkt_noon",
+   "category": "ecom",
+   "icon": "📦",
+   "title": "عنوان نون/أمازون",
+   "platforms": [
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "ChatGPT / Gemini",
+   "benefit": "يعزز ظهور المنتج داخل محركات بحث المتاجر الكبرى.",
+   "ar": "اكتب عنواناً ووصفاً ونقاطاً مختصرة لمنتج على نون أو أمازون تبرز الكلمات البحثية والمواصفات الأهم.",
+   "en": "Optimize title, bullets, and description for Noon/Amazon marketplace search."
+  },
+  {
+   "id": "mkt_cart",
+   "category": "ecom",
+   "icon": "🛒",
+   "title": "استرجاع السلة المتروكة",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "سلسلة رسائل لطيفة لاستعادة المشترين المترددين.",
+   "ar": "اكتب سلسلة من 3 رسائل (تذكير لطيف، حل اعتراض، حافز بسيط) لاسترجاع السلات المتروكة عبر واتساب أو الإيميل.",
+   "en": "Write a 3-message abandoned cart recovery sequence (reminder, objection fix, gentle incentive)."
+  },
+  {
+   "id": "mkt_upsell",
+   "category": "ecom",
+   "icon": "➕",
+   "title": "بيع إضافي (Upsell)",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يرفع متوسط قيمة الطلب (AOV) باقتراحات ذكية.",
+   "ar": "اقترح 3 أفكار لـ Upsell أو Cross-sell أو باقة مجمّعة (Bundle) ترفع متوسط قيمة الطلب دون إزعاج العميل.",
+   "en": "Suggest 3 upsell, cross-sell, or bundle ideas to raise average order value naturally."
+  },
+  {
+   "id": "mkt_season",
+   "category": "ecom",
+   "icon": "🌙",
+   "title": "حملة موسمية/رمضان",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يخطط حملات المواسم السعودية (رمضان، اليوم الوطني، التأسيس).",
+   "ar": "ضع خطة حملة موسمية متكاملة لمدة 7 أيام تشمل فكرة العرض، جدول الرسائل، ومنشورات السوشيال ميديا.",
+   "en": "Plan a 7-day seasonal campaign with offer concept, messaging cadence, and social posts."
+  },
+  {
+   "id": "mkt_launch",
+   "category": "ecom",
+   "icon": "🚀",
+   "title": "إطلاق منتج جديد",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "جدول تشويق وإطلاق ومتابعة لبيع الدفعة الأولى.",
+   "ar": "ابنِ خطة إطلاق منتج من 3 مراحل: تشويق قبل الإطلاق، يوم الإطلاق، وما بعد الإطلاق مع محتوى مقترح لكل مرحلة.",
+   "en": "Create a 3-phase product launch plan: pre-launch teaser, launch day, and post-launch follow-up."
+  },
+  {
+   "id": "mkt_pricing",
+   "category": "ecom",
+   "icon": "💰",
+   "title": "استراتيجية تسعير",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يقترح باقات ونقطة سعر تنافسية ومربحة.",
+   "ar": "اقترح 3 باقات تسعير (أساسية، الأكثر طلباً، فاخرة) مع توضيح منطق القيمة والفرق بين كل باقة.",
+   "en": "Design 3 pricing tiers (basic, popular, premium) explaining clear value differentiation."
+  },
+  {
+   "id": "mkt_bundle",
+   "category": "ecom",
+   "icon": "🎁",
+   "title": "باقة مجمّعة",
+   "platforms": [
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "ChatGPT / Gemini",
+   "benefit": "يدمج منتجات مرتبطة لتصريف المخزون ورفع الربح.",
+   "ar": "صمّم فكرة باقة مجمّعة (Bundle) جذابة تشمل اسماً تسويقياً، محتوياتها، نسبة التوفير، وجملة الإقناع.",
+   "en": "Design an attractive product bundle with name, items, savings angle, and pitch line."
+  },
+  {
+   "id": "mkt_loyalty",
+   "category": "ecom",
+   "icon": "🔁",
+   "title": "برنامج ولاء عملاء",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يحفّز العميل على الشراء المتكرر والإحالة.",
+   "ar": "اقترح آلية بسيطة لبرنامج ولاء عملاء ومكافآت إحالة تناسب متجراً متوسط الحجم.",
+   "en": "Propose a simple customer loyalty and referral program suited for a growing store."
+  },
+  {
+   "id": "mkt_sms",
+   "category": "ecom",
+   "icon": "📲",
+   "title": "رسالة SMS قصيرة",
+   "platforms": [
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "ChatGPT / Gemini",
+   "benefit": "رسالة ترويجية لا تتجاوز 140 حرفاً بعائد واضح.",
+   "ar": "اكتب 3 رسائل SMS ترويجية قصيرة جداً (أقل من 140 حرفاً) تتضمن العرض ورابط الشراء وإمكانية إلغاء الاشتراك.",
+   "en": "Write 3 crisp promotional SMS messages (<140 chars) with offer, link placeholder, and opt-out."
+  },
+  {
+   "id": "mkt_calendar",
+   "category": "social",
+   "icon": "🗓️",
+   "title": "تقويم محتوى شهري",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "ينظم 30 فكرة محتوى متوازنة بين التعليم والبيع والثقة.",
+   "ar": "ابنِ تقويم محتوى لمدة 30 يوماً في جدول (اليوم، المنصة، الفكرة، الهدف: توعية/تفاعل/بيع، صيغة المنشور).",
+   "en": "Create a 30-day content calendar table (day, platform, idea, goal, format)."
+  },
+  {
+   "id": "mkt_snap",
+   "category": "social",
+   "icon": "👻",
+   "title": "إعلان سناب شات",
+   "platforms": [
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "ChatGPT / Gemini",
+   "benefit": "مخصص لأسلوب سناب السريع باللهجة السعودية.",
+   "ar": "اكتب سيناريو إعلان سناب شات عمودي مدته 10 ثوانٍ بأسلوب عفوي قريب من الجمهور السعودي مع خطاف سريع.",
+   "en": "Write a casual 10-second vertical Snapchat ad script suited for Saudi audiences."
+  },
+  {
+   "id": "mkt_tiktok",
+   "category": "social",
+   "icon": "🎵",
+   "title": "فكرة تيك توك رائجة",
+   "platforms": [
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "ChatGPT / Gemini",
+   "benefit": "يصنع سكريبت قصير قابل للمشاركة والتفاعل.",
+   "ar": "اقترح 3 أفكار تيك توك سريعة تبدأ بخطاف بصري أول ثانيتين وتشجع التعليق أو الحفظ أو الشراء.",
+   "en": "Suggest 3 TikTok content ideas with a 2-second visual hook driving saves and comments."
+  },
+  {
+   "id": "mkt_xthread",
+   "category": "social",
+   "icon": "🧵",
+   "title": "ثريد لمنصة X",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يحوّل الموضوع إلى سلسلة تغريدات مرتبة ومقروءة.",
+   "ar": "حوّل الفكرة إلى ثريد لمنصة X من 7 تغريدات قصيرة: تغريدة خطاف، 5 تغريدات قيمة، وتغريدة ختام مع CTA.",
+   "en": "Turn the idea into a crisp 7-tweet X thread: hook, 5 value tweets, and closing CTA."
+  },
+  {
+   "id": "mkt_linkedin",
+   "category": "social",
+   "icon": "💼",
+   "title": "منشور لينكدإن",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "منشور مهني يبني الثقة والخبرة دون تكلّف.",
+   "ar": "اكتب منشور لينكدإن مهنياً (فكرة واحدة قوية، قصة أو درس عملي، وخاتمة بسؤال نقاشي).",
+   "en": "Write an insightful LinkedIn post with one core lesson and a closing discussion question."
+  },
+  {
+   "id": "mkt_igcarousel",
+   "category": "social",
+   "icon": "🖼️",
+   "title": "كاروسيل إنستغرام",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يقسّم المعلومة على 7 شرائح قابلة للحفظ.",
+   "ar": "صمّم نص كاروسيل إنستغرام من 7 شرائح (غلاف خاطف، 5 شرائح قيمة مختصرة، وشريحة ختام لحفظ المنشور).",
+   "en": "Outline a 7-slide Instagram carousel: hook cover, 5 concise value slides, and save/CTA slide."
+  },
+  {
+   "id": "mkt_ugc",
+   "category": "social",
+   "icon": "🎥",
+   "title": "سكريبت UGC واقعي",
+   "platforms": [
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "ChatGPT / Gemini",
+   "benefit": "إعلان يبدو كتجربة عميل حقيقية لا إعلان شركة.",
+   "ar": "اكتب سكريبت فيديو UGC عفوي مدته 25 ثانية يشرح تجربة عميل حقيقية مع المنتج دون لغة إعلانية مصطنعة.",
+   "en": "Write an authentic 25s UGC script feeling like a real customer review."
+  },
+  {
+   "id": "mkt_dm",
+   "category": "social",
+   "icon": "📩",
+   "title": "رد رسائل خاصة DM",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "ردود سريعة تحوّل الاستفسار إلى طلب شراء.",
+   "ar": "اكتب 3 قوالب ردود ودّية للرسائل الخاصة (السعر، طريقة الطلب، مدة التوصيل) تقود لإتمام البيع بسلاسة.",
+   "en": "Draft 3 friendly DM reply templates (price, ordering, shipping) guiding toward checkout."
+  },
+  {
+   "id": "mkt_bio",
+   "category": "social",
+   "icon": "🪪",
+   "title": "بايو حساب احترافي",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يوضح من أنت ولمن وكيف يتواصل معك العميل.",
+   "ar": "اكتب 3 خيارات لبايو حساب تجاري (أقل من 150 حرفاً) توضّح القيمة والجمهور ونداء الإجراء.",
+   "en": "Write 3 concise business bio options (<150 chars) covering value, audience, and CTA."
+  },
+  {
+   "id": "mkt_comment",
+   "category": "social",
+   "icon": "💬",
+   "title": "تحويل التعليقات لمبيعات",
+   "platforms": [
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "ChatGPT / Gemini",
+   "benefit": "ردود تفاعلية ترفع وصول المنشور وتوجه للطلب.",
+   "ar": "اكتب 5 ردود قصيرة ومختلفة على تعليقات المهتمين بالسعر أو التفاصيل تحفّز الحوار وتوجّههم للخاص.",
+   "en": "Write 5 natural replies to price/detail comments that boost engagement and drive DMs."
+  },
+  {
+   "id": "mkt_emailseq",
+   "category": "email",
+   "icon": "📧",
+   "title": "سلسلة إيميلات ترحيب",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يرحب بالمشترك الجديد ويبني الثقة قبل العرض.",
+   "ar": "اكتب سلسلة من 3 رسائل بريد إلكتروني ترحيبية (الترحيب، القيمة والتعريف، أول عرض لطيف).",
+   "en": "Draft a 3-email welcome sequence (welcome, value/story, soft first offer)."
+  },
+  {
+   "id": "mkt_subject",
+   "category": "email",
+   "icon": "✉️",
+   "title": "عناوين بريد مفتوحة",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يرفع نسبة فتح الإيميل دون كلمات سبام.",
+   "ar": "اقترح 8 عناوين بريد إلكتروني قصيرة وجذابة خالية من كلمات السبام مع نص معاينة (Preheader) لكل منها.",
+   "en": "Suggest 8 spam-free email subject lines paired with concise preheader text."
+  },
+  {
+   "id": "mkt_newsletter",
+   "category": "email",
+   "icon": "🗞️",
+   "title": "نشرة بريدية أسبوعية",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يصيغ نشرة مفيدة ينتظرها المشتركون أسبوعياً.",
+   "ar": "هيكِل نشرة بريدية أسبوعية: فكرة رئيسية، 3 روابط أو نصائح سريعة، وتذكير خفيف بالمنتج أو الخدمة.",
+   "en": "Structure a weekly newsletter: 1 main insight, 3 quick tips, and 1 soft CTA."
+  },
+  {
+   "id": "mkt_funnel",
+   "category": "strategy",
+   "icon": "🔻",
+   "title": "قمع تسويقي Funnel",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يرسم رحلة العميل من الوعي حتى الشراء المتكرر.",
+   "ar": "صمّم قمعاً تسويقياً (Funnel) من 4 مراحل: جذب، تفاعل، تحويل، ولاء، مع قناة ومؤشر قياس لكل مرحلة.",
+   "en": "Map a 4-stage marketing funnel (awareness, consideration, conversion, retention) with KPIs."
+  },
+  {
+   "id": "mkt_abtest",
+   "category": "strategy",
+   "icon": "🧪",
+   "title": "خطة اختبار A/B",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يحدد ما نختبره وكيف نقيس الفائز بدقة.",
+   "ar": "صمّم خطة اختبار A/B منظمة: الفرضية، المتغير الواحد فقط، مؤشر النجاح، ومدة الاختبار المقترحة.",
+   "en": "Design a clean A/B test plan: hypothesis, single variable, primary KPI, and duration."
+  },
+  {
+   "id": "mkt_kpi",
+   "category": "strategy",
+   "icon": "📊",
+   "title": "مؤشرات الأداء KPIs",
+   "platforms": [
+    "gemini",
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Gemini / Claude",
+   "benefit": "يختصر أهم الأرقام لقياس نجاح الحملة فعلياً.",
+   "ar": "حدّد أهم 6 مؤشرات أداء (KPIs) لهذه الحملة مع شرح معنى كل مؤشر ومتى يُعد الأداء جيداً أو ضعيفاً.",
+   "en": "Select the top 6 campaign KPIs with definitions and what signals healthy vs. weak performance."
+  },
+  {
+   "id": "mkt_budget",
+   "category": "strategy",
+   "icon": "💵",
+   "title": "توزيع ميزانية إعلانات",
+   "platforms": [
+    "gemini",
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Gemini / ChatGPT",
+   "benefit": "يقسم الميزانية بذكاء بين الاختبار والتوسّع.",
+   "ar": "اقترح توزيع ميزانية إعلانية بنسبة (اختبار / توسيع / إعادة استهداف) مع شروط إيقاف أو زيادة الحملة.",
+   "en": "Recommend an ad budget split (testing, scaling, retargeting) with pause/scale rules."
+  },
+  {
+   "id": "mkt_retarget",
+   "category": "strategy",
+   "icon": "🎯",
+   "title": "حملة إعادة استهداف",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يستهدف من زار الصفحة أو تفاعل ولم يشترِ.",
+   "ar": "ضع خطة إعادة استهداف من 3 شرائح (مشاهد فيديو، زائر منتج، سلة متروكة) مع الرسالة المناسبة لكل شريحة.",
+   "en": "Create a retargeting plan for 3 warm segments (video viewers, page visitors, cart abandoners)."
+  },
+  {
+   "id": "mkt_brandvoice",
+   "category": "strategy",
+   "icon": "🗣️",
+   "title": "نبرة صوت العلامة",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يوحد أسلوب الكتابة عبر كل القنوات والفريق.",
+   "ar": "حدّد دليل نبرة صوت العلامة (Tone of Voice): 4 صفات، أمثلة لعبارات نستخدمها، وعبارات نتجنبها.",
+   "en": "Define a brand Tone of Voice guide: 4 traits, phrases we use, and phrases we avoid."
+  },
+  {
+   "id": "mkt_positioning",
+   "category": "strategy",
+   "icon": "💎",
+   "title": "تموضع السوق",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يوضح لماذا يختارك العميل أنت دون المنافسين.",
+   "ar": "صغ بيان تموضع تسويقي واضحاً يحدد الفئة المستهدفة، المشكلة، الفرق الحقيقي، والوعد الأساسي للعلامة.",
+   "en": "Craft a crisp positioning statement naming audience, category, differentiator, and core promise."
+  }
+ ]
+}

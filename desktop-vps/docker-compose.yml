@@ -1,0 +1,46 @@
+services:
+  moinfo-web:
+    image: nginx:alpine
+    container_name: moinfo-virtual-company
+    ports:
+      - "8080:80"
+    volumes:
+      - ../:/usr/share/nginx/html:ro
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: moinfo-ollama-local
+    ports:
+      - "127.0.0.1:11434:11434"
+    environment:
+      - OLLAMA_ORIGINS=*
+      - OLLAMA_CONTEXT_LENGTH=64000
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: unless-stopped
+
+  # اختياري: فعّله للحصول على شهادة SSL/HTTPS مجانية تلقائية عبر:
+  # MOINFO_DOMAIN=ai.example.com docker compose --profile ssl up -d
+  caddy:
+    image: caddy:2-alpine
+    container_name: moinfo-caddy-ssl
+    profiles: ["ssl"]
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      - MOINFO_DOMAIN=${MOINFO_DOMAIN:-localhost}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - moinfo-web
+      - ollama
+    restart: unless-stopped
+
+volumes:
+  ollama_data:
+  caddy_data:
+  caddy_config:

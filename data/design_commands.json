@@ -1,0 +1,718 @@
+{
+ "version": 1,
+ "commands": [
+  {
+   "id": "photoreal",
+   "category": "image",
+   "icon": "📸",
+   "title": "واقعية فوتوغرافية",
+   "platforms": [
+    "gemini",
+    "chatgpt"
+   ],
+   "platform_label": "Imagen / Flux / Midjourney",
+   "benefit": "يحوّل الوصف إلى صورة واقعية بتفاصيل عدسة وإضاءة طبيعية.",
+   "ar": "ولّد صورة واقعية فوتوغرافية بتفاصيل دقيقة، ملمس طبيعي، عمق ميدان حقيقي، وخالية من المظهر البلاستيكي أو المبالغ فيه.",
+   "en": "Generate a photorealistic image with natural textures, authentic depth of field, and realistic lighting without plastic artifacts."
+  },
+  {
+   "id": "productshot",
+   "category": "image",
+   "icon": "🧴",
+   "title": "تصوير منتج تجاري",
+   "platforms": [
+    "gemini",
+    "chatgpt"
+   ],
+   "platform_label": "Flux / KREA / Magnific",
+   "benefit": "يجهز خلفية إعلانية احترافية لمنتجات المتاجر الإلكترونية.",
+   "ar": "صوّر المنتج بأسلوب إعلان تجاري فاخر، خلفية نظيفة ومتناسقة مع لون المنتج، انعكاسات ناعمة، وإضاءة استوديو تُبرز التفاصيل.",
+   "en": "Shoot the product in luxury commercial studio style with a clean matching backdrop, soft reflections, and crisp detail lighting."
+  },
+  {
+   "id": "portrait",
+   "category": "image",
+   "icon": "🧑",
+   "title": "بورتريه احترافي",
+   "platforms": [
+    "gemini",
+    "chatgpt"
+   ],
+   "platform_label": "Midjourney / Imagen / Flux",
+   "benefit": "يضبط ملامح الوجه وزاوية الكاميرا وإضاءة البورتريه.",
+   "ar": "التقط بورتريه احترافياً بعدسة 85mm، عزل خلفية ناعم (Bokeh)، إضاءة طبيعية ناعمة على الوجه، وملامح متناسقة وواقعية.",
+   "en": "Capture a professional portrait with an 85mm lens, soft bokeh background, flattering natural key light, and authentic facial details."
+  },
+  {
+   "id": "flatlay",
+   "category": "image",
+   "icon": "🖼️",
+   "title": "تصوير علوي (Flat Lay)",
+   "platforms": [
+    "gemini",
+    "chatgpt"
+   ],
+   "platform_label": "Imagen / Ideogram / Flux",
+   "benefit": "مناسب لعرض منتجات الأكل، القهوة، الإكسسوارات والقرطاسية.",
+   "ar": "صمّم لقطة علوية متناسقة (Flat Lay) بزاوية 90 درجة، ترتيب هندسي للعناصر مع مساحة فارغة مناسبة لإضافة النص الإعلاني.",
+   "en": "Compose a clean top-down 90-degree flat lay with balanced spacing and negative space reserved for ad text."
+  },
+  {
+   "id": "mockup",
+   "category": "image",
+   "icon": "📦",
+   "title": "موك أب واقعي",
+   "platforms": [
+    "gemini",
+    "chatgpt"
+   ],
+   "platform_label": "Flux / KREA / Canva AI",
+   "benefit": "يعرض التصميم أو الشعار على عبوة، تي شيرت، كوب أو شاشة.",
+   "ar": "اعرض التصميم داخل موك أب واقعي عالي الدقة مع احترام انحناءات السطح والظلال الطبيعية والانعكاسات الواقعية.",
+   "en": "Place the design on a realistic high-resolution mockup respecting surface curves, shadows, and natural reflections."
+  },
+  {
+   "id": "upscale",
+   "category": "image",
+   "icon": "🔎",
+   "title": "رفع الدقة والوضوح",
+   "platforms": [
+    "gemini",
+    "chatgpt"
+   ],
+   "platform_label": "Magnific / KREA",
+   "benefit": "يحسّن دقة الصورة وتفاصيلها دون تغيير ملامحها الأصلية.",
+   "ar": "ارفع دقة الصورة وحدّة التفاصيل مع الحفاظ التام على التكوين الأصلي والألوان، وإزالة التشويش والحواف المكسّرة.",
+   "en": "Upscale and sharpen fine details while strictly preserving the original composition and colors, removing noise and artifacts."
+  },
+  {
+   "id": "rmbg",
+   "category": "image",
+   "icon": "✂️",
+   "title": "عزل الخلفية",
+   "platforms": [
+    "gemini",
+    "chatgpt"
+   ],
+   "platform_label": "Rembg / Canva AI / KREA",
+   "benefit": "يعزل العنصر الرئيسي بحواف نظيفة للدمج أو المتاجر.",
+   "ar": "اعزل العنصر الرئيسي عن الخلفية بحواف دقيقة ونظيفة (بما فيها الشعر أو الحواف الشفافة) على خلفية بيضاء نقية أو شفافة.",
+   "en": "Isolate the main subject with crisp clean edges (including fine details) on a pure white or transparent background."
+  },
+  {
+   "id": "inpaint",
+   "category": "image",
+   "icon": "🩹",
+   "title": "تعديل جزء محدد",
+   "platforms": [
+    "gemini",
+    "chatgpt"
+   ],
+   "platform_label": "Gemini / Flux / Photoshop",
+   "benefit": "يستبدل عنصراً داخل الصورة مع الحفاظ على باقي المشهد.",
+   "ar": "عدّل الجزء المحدد فقط داخل الصورة دون تغيير بقية العناصر أو زاوية الكاميرا أو الإضاءة العامة للمشهد.",
+   "en": "Edit only the specified region while keeping all other objects, camera angle, and overall lighting unchanged."
+  },
+  {
+   "id": "ar169",
+   "category": "image",
+   "icon": "📐",
+   "title": "مقاس أفقي 16:9",
+   "platforms": [
+    "gemini",
+    "chatgpt"
+   ],
+   "platform_label": "Imagen / Midjourney / Veo",
+   "benefit": "يجهز التكوين لليوتيوب، العروض التقديمية، والبنرات العريضة.",
+   "ar": "اضبط تكوين المشهد ليناسب المقاس الأفقي العريض 16:9 مع توزيع مريح للعناصر بعيداً عن الأطراف.",
+   "en": "Compose for widescreen 16:9 aspect ratio with balanced framing and safe margins."
+  },
+  {
+   "id": "ar916",
+   "category": "image",
+   "icon": "📱",
+   "title": "مقاس عمودي 9:16",
+   "platforms": [
+    "gemini",
+    "chatgpt"
+   ],
+   "platform_label": "Imagen / Kling / Runway",
+   "benefit": "مخصص لريلز، تيك توك، سناب شات، وستوري إنستغرام.",
+   "ar": "اضبط تكوين المشهد للمقاس العمودي 9:16 مع ترك مساحة آمنة أعلى وأسفل الإطار للنصوص وأزرار المنصة.",
+   "en": "Compose for vertical 9:16 aspect ratio leaving safe zones at top and bottom for platform UI and captions."
+  },
+  {
+   "id": "print300",
+   "category": "print",
+   "icon": "🖨️",
+   "title": "طباعة 300 DPI",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "Adobe / Canva / Flux",
+   "benefit": "يضبط مواصفات التصميم للطباعة التجارية بدون فقدان جودة.",
+   "ar": "صمّم بمواصفات طباعة تجارية احترافية: دقة 300 DPI، نظام ألوان CMYK، مع هوامش قص (Bleed) 3 ملم ومنطقة أمان للنصوص.",
+   "en": "Design for commercial print: 300 DPI resolution, CMYK color mode, 3mm bleed, and clear text safe margins."
+  },
+  {
+   "id": "poster",
+   "category": "print",
+   "icon": "📰",
+   "title": "بوستر إعلاني",
+   "platforms": [
+    "gemini",
+    "chatgpt"
+   ],
+   "platform_label": "Ideogram / Canva AI / Imagen",
+   "benefit": "يرتب العنوان والرسالة البصرية وCTA في بوستر متوازن.",
+   "ar": "صمّم بوستراً إعلانياً جذاباً بهرمية بصرية واضحة: عنوان بارز، عنصر بصري محوري، تفاصيل مختصرة، ونداء واضح للتواصل.",
+   "en": "Design an eye-catching ad poster with clear visual hierarchy: bold headline, hero visual, brief details, and clear CTA."
+  },
+  {
+   "id": "flyer",
+   "category": "print",
+   "icon": "📄",
+   "title": "فلاير / بروشور",
+   "platforms": [
+    "chatgpt",
+    "claude",
+    "gemini"
+   ],
+   "platform_label": "Canva AI / Ideogram",
+   "benefit": "ينظم عرض الخدمات والأسعار داخل فلاير واضح وسهل القراءة.",
+   "ar": "نظّم تصميم فلاير احترافي يقسم المساحة بين العنوان، المزايا، السعر أو العرض، وبيانات التواصل مع مساحات بيضاء مريحة.",
+   "en": "Layout a professional flyer balancing headline, benefits, offer, and contact details with generous whitespace."
+  },
+  {
+   "id": "rollup",
+   "category": "print",
+   "icon": "🪧",
+   "title": "رول أب معارض",
+   "platforms": [
+    "chatgpt",
+    "claude",
+    "gemini"
+   ],
+   "platform_label": "Canva AI / Ideogram",
+   "benefit": "يصمم رول أب عمودي 85×200 سم يُقرأ من مسافة بعيدة.",
+   "ar": "صمّم رول أب مقاس 85×200 سم يكون الشعار والعنوان الرئيسي في الثلث العلوي لسهولة القراءة من مسافة بعيدة.",
+   "en": "Design an 85x200cm roll-up banner placing the logo and core headline in the upper third for distance legibility."
+  },
+  {
+   "id": "packaging",
+   "category": "print",
+   "icon": "🛍️",
+   "title": "تصميم عبوة وتغليف",
+   "platforms": [
+    "gemini",
+    "chatgpt"
+   ],
+   "platform_label": "Midjourney / Flux / Ideogram",
+   "benefit": "يعرض أفكار تغليف احترافية للمنتجات الغذائية والتجميلية.",
+   "ar": "صمّم غلاف منتج عصرياً مع إبراز اسم العلامة، النكهة أو الفئة، ومكان واضح لباركود وبيانات المنتج.",
+   "en": "Design modern product packaging highlighting brand name, variant/category, and clean label hierarchy."
+  },
+  {
+   "id": "bizcard",
+   "category": "print",
+   "icon": "💳",
+   "title": "بطاقة عمل (Business Card)",
+   "platforms": [
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "Canva AI / Ideogram",
+   "benefit": "بطاقة أنيقة وجهين بالمقاس القياسي 9×5 سم.",
+   "ar": "صمّم بطاقة عمل بوجهين (9×5 سم): الوجه الأول للشعار والهوية، والثاني للاسم والمسمى ووسائل التواصل وQR كود.",
+   "en": "Design a double-sided 9x5cm business card: logo/brand on front, clean contact details and QR code on back."
+  },
+  {
+   "id": "menu",
+   "category": "print",
+   "icon": "☕",
+   "title": "قائمة طعام (منيو)",
+   "platforms": [
+    "chatgpt",
+    "claude",
+    "gemini"
+   ],
+   "platform_label": "Canva AI / Ideogram",
+   "benefit": "ينظم أقسام وأسعار الكافيهات والمطاعم لرفع المبيعات.",
+   "ar": "صمّم منيو منظماً سهل القراءة، يقسم الأصناف إلى فئات واضحة مع إبراز الأصناف الأكثر مبيعاً بوضوح.",
+   "en": "Design a scannable menu organized by category, visually highlighting bestselling items."
+  },
+  {
+   "id": "arabictext",
+   "category": "print",
+   "icon": "🔠",
+   "title": "تخطيط نص عربي نظيف",
+   "platforms": [
+    "gemini",
+    "chatgpt"
+   ],
+   "platform_label": "Ideogram / Canva AI",
+   "benefit": "يقلل أخطاء الخطوط العربية بترك مساحة مخصصة للكتابة.",
+   "ar": "اترك مساحة نظيفة ومناسبة لكتابة النص العربي لاحقاً، أو استخدم خطاً عربياً هندسياً واضحاً بدون تشويه الحروف.",
+   "en": "Leave clean negative space for crisp Arabic typography overlay to prevent distorted glyphs."
+  },
+  {
+   "id": "logo",
+   "category": "brand",
+   "icon": "◈",
+   "title": "شعار احترافي",
+   "platforms": [
+    "gemini",
+    "chatgpt"
+   ],
+   "platform_label": "Ideogram / Midjourney / Flux",
+   "benefit": "يبني شعاراً بسيطاً وقابلاً للتصغير والطباعة أحادية اللون.",
+   "ar": "صمّم شعاراً بسيطاً ومميزاً (Minimalist) بأشكال هندسية متوازنة، يسهل تمييزه بحجم صغير ويعمل بالأبيض والأسود والألوان.",
+   "en": "Design a minimalist, memorable geometric logo that stays legible at small sizes and works in monochrome and color."
+  },
+  {
+   "id": "palette",
+   "category": "brand",
+   "icon": "🎨",
+   "title": "لوحة ألوان متناسقة",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يقترح 5 ألوان بأكواد HEX متوازنة ونفسية للعلامة.",
+   "ar": "اقترح لوحة ألوان احترافية من 5 ألوان مع أكواد HEX (أساسي، ثانوي، تمييز، خلفية، نص) ووضّح دلالة كل لون وتباين القراءة.",
+   "en": "Propose a harmonious 5-color palette with HEX codes (primary, secondary, accent, background, text) and contrast guidance."
+  },
+  {
+   "id": "typography",
+   "category": "brand",
+   "icon": "🔤",
+   "title": "اختيار الخطوط",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يرشح ثنائي خطوط عربية/إنجليزية متناسق مع هوية المشروع.",
+   "ar": "اقترح ثنائي خطوط متناسقاً (عناوين + نصوص) يدعم العربية بشكل ممتاز مع أحجام وأوزان واضحة.",
+   "en": "Recommend a cohesive font pairing (heading + body) with strong Arabic support, sizes, and weights."
+  },
+  {
+   "id": "brandbook",
+   "category": "brand",
+   "icon": "📘",
+   "title": "دليل هوية بصرية",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يجهز قواعد استخدام الشعار والألوان والخطوط والصور.",
+   "ar": "ضع ملخص دليل هوية بصرية يشمل: فكرة الشعار، الألوان، الخطوط، أسلوب الصور، وما يُمنع فعله في الهوية.",
+   "en": "Outline a concise brand style guide covering logo usage, palette, typography, imagery style, and do's/don'ts."
+  },
+  {
+   "id": "svgicon",
+   "category": "brand",
+   "icon": "🔷",
+   "title": "أيقونة فيكتور (SVG)",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT / Ideogram",
+   "benefit": "يصمم أيقونات نظيفة بخط موحد لواجهات التطبيقات والمطبوعات.",
+   "ar": "صمّم أيقونة فيكتور نظيفة (SVG) بسمك خط موحد وحواف متناسقة، بدون تدرجات معقدة أو تفاصيل دقيقة تتلاشى عند التصغير.",
+   "en": "Design a clean vector SVG icon with uniform stroke weight and consistent geometry, free of cluttered details."
+  },
+  {
+   "id": "minimal",
+   "category": "brand",
+   "icon": "◻️",
+   "title": "أسلوب مينيمال بسيط",
+   "platforms": [
+    "gemini",
+    "chatgpt"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يقلل العناصر الزائدة لإبراز الفخامة والوضوح البصري.",
+   "ar": "طبّق أسلوب المينيمال (Minimalist): عناصر قليلة ومختارة بعناية، مساحات فارغة واسعة، وتوازن بصري هادئ وفخم.",
+   "en": "Apply a minimalist aesthetic: sparse intentional elements, generous whitespace, and calm balanced hierarchy."
+  },
+  {
+   "id": "luxury",
+   "category": "brand",
+   "icon": "👑",
+   "title": "طابع فاخر (Luxury)",
+   "platforms": [
+    "gemini",
+    "chatgpt"
+   ],
+   "platform_label": "Midjourney / Imagen / Flux",
+   "benefit": "مناسب للعطور، المجوهرات، الساعات والعقارات الراقية.",
+   "ar": "استخدم طابعاً فاخراً: ألوان داكنة أو ذهبية مطفأة، خامات راقية (رخام، مخمل، زجاج)، إضاءة درامية ناعمة وتكوين هادئ.",
+   "en": "Use a luxury editorial mood: refined muted tones, premium textures (marble, velvet, glass), and soft dramatic lighting."
+  },
+  {
+   "id": "storyboard",
+   "category": "video",
+   "icon": "🎞️",
+   "title": "لوحة مشاهد (Storyboard)",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل (الأقوى: Claude)",
+   "benefit": "يقسم الفيديو إلى لقطات واضحة قبل التصوير أو التوليد.",
+   "ar": "أنشئ Storyboard منظماً في جدول: رقم المشهد، المدة بالثواني، الوصف البصري، حركة الكاميرا، النص/التعليق الصوتي، والمؤثر الصوتي.",
+   "en": "Create a storyboard table: scene #, duration (sec), visual description, camera movement, VO/text, and SFX."
+  },
+  {
+   "id": "reels",
+   "category": "video",
+   "icon": "🎬",
+   "title": "سيناريو ريلز / تيك توك",
+   "platforms": [
+    "chatgpt",
+    "claude",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "فيديو قصير 15–45 ثانية بخطاف سريع ونداء إجراء واضح.",
+   "ar": "اكتب سيناريو فيديو عمودي قصير (30 ثانية): خطاف في أول ثانيتين، قيمة سريعة، إيقاع تقطيع نشط، وخاتمة CTA واضحة.",
+   "en": "Write a punchy 30s vertical video script: 2-second hook, fast visual cuts, core value, and clear CTA."
+  },
+  {
+   "id": "cutplan",
+   "category": "video",
+   "icon": "✂️",
+   "title": "خطة مونتاج وتقطيع",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يرتب مواضع القص وB-roll والانتقالات لرفع مدة المشاهدة.",
+   "ar": "ضع خطة مونتاج دقيقة تتضمن: مواضع القص السريع (Jump Cuts)، لقطات B-roll المقترحة، الانتقالات، وأوقات إبراز النصوص.",
+   "en": "Build an editing cut plan detailing jump cuts, suggested B-roll inserts, transitions, and on-screen text timings."
+  },
+  {
+   "id": "broll",
+   "category": "video",
+   "icon": "🎥",
+   "title": "أفكار لقطات B-roll",
+   "platforms": [
+    "gemini",
+    "chatgpt"
+   ],
+   "platform_label": "Veo / Kling / Runway",
+   "benefit": "يقترح لقطات داعمة تكسر الملل وتعزز القصة البصرية.",
+   "ar": "اقترح قائمة لقطات B-roll إبداعية تدعم كل جملة في التعليق الصوتي، مع وصف زاوية التصوير وحركة الكاميرا.",
+   "en": "Suggest creative B-roll shots supporting each voiceover line, specifying angle and camera motion."
+  },
+  {
+   "id": "cameramove",
+   "category": "video",
+   "icon": "📹",
+   "title": "حركة كاميرا سينمائية",
+   "platforms": [
+    "gemini",
+    "chatgpt"
+   ],
+   "platform_label": "Veo / Kling / Runway / Luma",
+   "benefit": "يتحكم في حركة الكاميرا لتوليد فيديو سلس بدون اهتزاز.",
+   "ar": "حدد حركة كاميرا سينمائية واضحة وناعمة (مثل: Slow Dolly-In أو Drone Orbit أو Pan Left) دون اهتزاز أو قطع مفاجئ.",
+   "en": "Specify smooth cinematic camera motion (e.g., slow dolly-in, drone orbit, gentle pan) with zero jitter."
+  },
+  {
+   "id": "slowmo",
+   "category": "video",
+   "icon": "🐢",
+   "title": "تصوير بطيء (Slow Motion)",
+   "platforms": [
+    "gemini",
+    "chatgpt"
+   ],
+   "platform_label": "Veo / Kling / Runway",
+   "benefit": "يبرز تفاصيل الحركة والماء والدخان والمنتجات الفاخرة.",
+   "ar": "نفّذ المشهد بتصوير بطيء سلس (Slow Motion 120fps) لإبراز أدق تفاصيل الحركة والانسيابية والضوء.",
+   "en": "Render in smooth slow motion (120fps feel) emphasizing fluid motion details and specular highlights."
+  },
+  {
+   "id": "timelapse",
+   "category": "video",
+   "icon": "⏩",
+   "title": "تايم لابس (Timelapse)",
+   "platforms": [
+    "gemini",
+    "chatgpt"
+   ],
+   "platform_label": "Veo / Runway / Luma",
+   "benefit": "يعرض تغيّر المشهد أو بناء المشروع خلال ثوانٍ معدودة.",
+   "ar": "حوّل المشهد إلى تايم لابس متسارع وسلس يوضح مرور الوقت أو اكتمال البناء مع ثبات الكاميرا.",
+   "en": "Create a smooth locked-off timelapse compressing time progression seamlessly."
+  },
+  {
+   "id": "captions",
+   "category": "video",
+   "icon": "💬",
+   "title": "ترجمة وكابشن ديناميكي",
+   "platforms": [
+    "chatgpt",
+    "claude"
+   ],
+   "platform_label": "CapCut / Descript / ChatGPT",
+   "benefit": "يقسم النص لسطور قصيرة جذابة للعرض على الفيديو الصامت.",
+   "ar": "حوّل النص الصوتي إلى كابشن قصير وسريع القراءة (3–5 كلمات لكل لقطة) مع تحديد الكلمات المهمة لتلوينها أو تكبيرها.",
+   "en": "Break voiceover into snappy 3-5 word caption chunks marking key words to highlight for muted autoplay."
+  },
+  {
+   "id": "transition",
+   "category": "video",
+   "icon": "🔀",
+   "title": "انتقالات إبداعية",
+   "platforms": [
+    "claude",
+    "gemini",
+    "chatgpt"
+   ],
+   "platform_label": "Veo / Kling / CapCut",
+   "benefit": "يقترح انتقالات سلسة (Match Cut / Whip Pan) ترفع الاحترافية.",
+   "ar": "اقترح انتقالاً بصرياً ذكياً وسلساً يربط اللقطة الحالية باللقطة التالية (مثل Match Cut أو Mask Wipe) دون مبالغة.",
+   "en": "Design a clean seamless transition (match cut, whip pan, or mask wipe) connecting adjacent shots naturally."
+  },
+  {
+   "id": "motion",
+   "category": "motion",
+   "icon": "✨",
+   "title": "موشن جرافيك 2D",
+   "platforms": [
+    "claude",
+    "gemini",
+    "chatgpt"
+   ],
+   "platform_label": "Manim / Remotion / Veo",
+   "benefit": "يحوّل الفكرة إلى مشاهد موشن جرافيك منظمة بالألوان والأيقونات.",
+   "ar": "صمّم فكرة فيديو موشن جرافيك 2D بأشكال نظيفة، حركة سلسة (Ease In/Out)، وألوان هوية متناسقة مع توقيت كل مشهد.",
+   "en": "Design a 2D motion graphics sequence with clean shapes, smooth easing, consistent brand colors, and scene timings."
+  },
+  {
+   "id": "remotion",
+   "category": "motion",
+   "icon": "⚛️",
+   "title": "برمجة فيديو بـ Remotion",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يبني فيديو احترافياً بالكود (React) جاهزاً للأتمتة.",
+   "ar": "اكتب كود Remotion (React) لتوليد مشهد فيديو موشن جرافيك مع ضبط FPS والمدة وحركات spring وinterpolate.",
+   "en": "Write clean Remotion (React) code for a motion graphics scene using spring/interpolate animations and exact FPS/duration."
+  },
+  {
+   "id": "manim",
+   "category": "motion",
+   "icon": "📐",
+   "title": "رسوم تعليمية بـ Manim",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "ينشئ رسوماً متحركة تعليمية وهندسية عالية الدقة ببايثون.",
+   "ar": "اكتب كود Python باستخدام مكتبة Manim لرسم الفكرة وتحريكها بتسلسل بصري تعليمي واضح وأنيق.",
+   "en": "Write a Python Manim Scene class animating the concept clearly with smooth educational transitions."
+  },
+  {
+   "id": "kinetic",
+   "category": "motion",
+   "icon": "🔤",
+   "title": "تايبوجرافي متحرك",
+   "platforms": [
+    "claude",
+    "gemini",
+    "chatgpt"
+   ],
+   "platform_label": "Remotion / CapCut / After Effects",
+   "benefit": "يحرّك الكلمات الرئيسية بالتزامن مع إيقاع الصوت أو الموسيقى.",
+   "ar": "صمّم حركة نصوص (Kinetic Typography) تتزامن مع إيقاع التعليق الصوتي، مع إبراز الكلمات المفتاحية بالحجم والحركة.",
+   "en": "Choreograph kinetic typography synced to voiceover cadence, emphasizing key words via scale and motion."
+  },
+  {
+   "id": "logoreveal",
+   "category": "motion",
+   "icon": "🌟",
+   "title": "مقدمة كشف الشعار",
+   "platforms": [
+    "gemini",
+    "chatgpt"
+   ],
+   "platform_label": "Veo / Kling / Runway",
+   "benefit": "حركة دخول أنيقة للشعار مدتها 3–5 ثوانٍ في بداية أو نهاية الفيديو.",
+   "ar": "صمّم حركة كشف شعار احترافية (Logo Reveal) مدتها 4 ثوانٍ، دخول سلس للأشكال مع لمعة ضوئية خفيفة واستقرار واضح.",
+   "en": "Create a crisp 4-second logo reveal with smooth assembly motion, subtle light sweep, and a clean hold."
+  },
+  {
+   "id": "explainer",
+   "category": "motion",
+   "icon": "📺",
+   "title": "فيديو شرح (Explainer)",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يشرح خدمة أو منتجاً في 60 ثانية بتسلسل مشكلة ← حل ← CTA.",
+   "ar": "ابنِ نص وتصور فيديو Explainer مدته 60 ثانية يتبع تسلسل: المشكلة، الحل، كيف يعمل في 3 خطوات، ونداء الإجراء.",
+   "en": "Structure a 60s explainer video script + visuals: problem, solution, 3-step how-it-works, and CTA."
+  },
+  {
+   "id": "lowerthird",
+   "category": "motion",
+   "icon": "🏷️",
+   "title": "شريط تعريف (Lower Third)",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Remotion / After Effects",
+   "benefit": "يُظهر اسم المتحدث وصفته بشكل أنيق أسفل الشاشة.",
+   "ar": "صمّم شريط تعريف سفلي (Lower Third) بسيط وعصري يعرض اسم المتحدث والمسمى الوظيفي بدخول وخروج ناعمين.",
+   "en": "Design a clean modern lower-third graphic showing speaker name and title with smooth in/out animation."
+  },
+  {
+   "id": "lighting",
+   "category": "color",
+   "icon": "💡",
+   "title": "هندسة الإضاءة",
+   "platforms": [
+    "gemini",
+    "chatgpt"
+   ],
+   "platform_label": "Imagen / Midjourney / Veo",
+   "benefit": "يتحكم في الإضاءة (Rim/Softbox/Golden Hour) لإبراز الجودة.",
+   "ar": "اضبط إضاءة احترافية للمشهد: إضاءة رئيسية ناعمة (Softbox)، إضاءة خلفية لحواف العنصر (Rim Light)، وظلال متوازنة.",
+   "en": "Engineer studio-grade lighting: soft key light, subtle rim light separating the subject, and balanced natural shadows."
+  },
+  {
+   "id": "colorgrade",
+   "category": "color",
+   "icon": "🎚️",
+   "title": "تلوين سينمائي (Color Grade)",
+   "platforms": [
+    "gemini",
+    "chatgpt"
+   ],
+   "platform_label": "Runway / Veo / Imagen",
+   "benefit": "يوحّد مزاج الألوان (مثل Teal & Orange أو دافئ هادئ).",
+   "ar": "طبّق تدرجاً لونياً سينمائياً متناسقاً يحافظ على طبيعية لون البشرة والمنتج، مع عمق في الظلال ونعومة في الإضاءات العالية.",
+   "en": "Apply cohesive cinematic color grading preserving natural skin/product tones, rich shadows, and gentle highlights."
+  },
+  {
+   "id": "goldenhour",
+   "category": "color",
+   "icon": "🌅",
+   "title": "الساعة الذهبية",
+   "platforms": [
+    "gemini",
+    "chatgpt"
+   ],
+   "platform_label": "Imagen / Midjourney / Veo",
+   "benefit": "يمنح اللقطة دفئاً طبيعياً جذاباً للمنتجات والسياحة والعقار.",
+   "ar": "استخدم إضاءة الساعة الذهبية الطبيعية (قبل الغروب) بأشعة دافئة ناعمة وظلال طويلة هادئة.",
+   "en": "Light the scene with natural golden-hour sunlight, warm soft rays, and gentle elongated shadows."
+  },
+  {
+   "id": "cyberneon",
+   "category": "color",
+   "icon": "💜",
+   "title": "نيون تقني عصري",
+   "platforms": [
+    "gemini",
+    "chatgpt"
+   ],
+   "platform_label": "Midjourney / Flux / Runway",
+   "benefit": "مناسب لمحتوى التقنية، الألعاب، والبرمجيات الحديثة.",
+   "ar": "اعتمد طابعاً تقنياً عصرياً بإضاءة نيون متزنة (بنفسجي/تركوازي/أزرق) على أسطح داكنة دون تشتيت العنصر الرئيسي.",
+   "en": "Use a modern tech aesthetic with restrained neon accents (purple/teal/blue) against dark clean surfaces."
+  },
+  {
+   "id": "consistency",
+   "category": "color",
+   "icon": "🧩",
+   "title": "ثبات الشخصية والأسلوب",
+   "platforms": [
+    "gemini",
+    "chatgpt",
+    "claude"
+   ],
+   "platform_label": "Gemini / Midjourney / Kling",
+   "benefit": "يضمن بقاء نفس الشخصية والألوان عبر عدة صور أو مشاهد.",
+   "ar": "حافظ على ثبات تام لملامح الشخصية، الملابس، لوحة الألوان، والأسلوب الفني في جميع الصور والمشاهد التالية.",
+   "en": "Maintain strict consistency of character features, outfit, color palette, and art style across all scenes."
+  },
+  {
+   "id": "render3d",
+   "category": "3d",
+   "icon": "🧊",
+   "title": "رندر ثلاثي الأبعاد (3D)",
+   "platforms": [
+    "gemini",
+    "chatgpt"
+   ],
+   "platform_label": "Meshy / Spline / Imagen",
+   "benefit": "ينشئ مجسمات ناعمة بأسلوب Blender / Octane لصفحات الهبوط.",
+   "ar": "صمّم مشهداً ثلاثي الأبعاد (3D) ناعماً وعصرياً بخامات واقعية مطفأة وزجاجية وإضاءة استوديو بأسلوب Octane Render.",
+   "en": "Create a clean modern 3D render with tactile matte/glass materials and soft studio lighting (Octane Render feel)."
+  },
+  {
+   "id": "isometric",
+   "category": "3d",
+   "icon": "🏗️",
+   "title": "منظور أيزومتريك",
+   "platforms": [
+    "gemini",
+    "chatgpt"
+   ],
+   "platform_label": "Ideogram / Midjourney / Spline",
+   "benefit": "ممتاز لشرح الأنظمة، الخرائط، وتطبيقات الويب بصرياً.",
+   "ar": "ارسم المشهد بمنظور أيزومتريك (Isometric) دقيق ونظيف مع ألوان متناسقة وظلال ناعمة توضح الطبقات بوضوح.",
+   "en": "Illustrate in clean isometric perspective with harmonious colors and soft ambient shadows."
+  },
+  {
+   "id": "sfx",
+   "category": "3d",
+   "icon": "🔊",
+   "title": "مؤثرات وصوت المشهد",
+   "platforms": [
+    "gemini",
+    "chatgpt"
+   ],
+   "platform_label": "ElevenLabs / Suno / Veo",
+   "benefit": "يقترح مؤثرات صوتية وموسيقى خلفية تناسب إيقاع المونتاج.",
+   "ar": "اقترح تصميماً صوتياً للمشهد: الموسيقى الخلفية المناسبة (بدون حقوق/آمنة)، المؤثرات الصوتية (Whoosh/Click)، ونبرة التعليق الصوتي.",
+   "en": "Specify audio design: suitable background music mood, crisp SFX cues (whoosh/riser/click), and voiceover pacing."
+  },
+  {
+   "id": "negative",
+   "category": "3d",
+   "icon": "🚫",
+   "title": "قائمة المنع (Negative Prompt)",
+   "platforms": [
+    "gemini",
+    "chatgpt"
+   ],
+   "platform_label": "Flux / Midjourney / Kling",
+   "benefit": "يمنع التشوهات، النصوص العشوائية، الأصابع الزائدة والعلامات المائية.",
+   "ar": "تجنّب تماماً: التشوهات البصرية، الأصابع الزائدة، النصوص العشوائية غير المفهومة، العلامات المائية، الضبابية، والإضاءة المحروقة.",
+   "en": "Negative constraints: avoid distortion, extra fingers, garbled text, watermarks, blur, low resolution, and blown highlights."
+  }
+ ]
+}

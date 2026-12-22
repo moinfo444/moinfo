@@ -1,0 +1,742 @@
+{
+ "version": 1,
+ "commands": [
+  {
+   "id": "devil",
+   "category": "thinking",
+   "icon": "😈",
+   "title": "محامي الشيطان",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل (الأقوى: Claude)",
+   "benefit": "يكشف الثغرات والافتراضات الخاطئة وأسباب فشل الفكرة قبل تنفيذها.",
+   "ar": "تقمّص دور محامي الشيطان: انقد الفكرة بجرأة وموضوعية، واكشف أضعف الافتراضات والمخاطر المحتملة، وقدّم بدائل واقعية لمعالجة كل ثغرة.",
+   "en": "Act as a devil's advocate: critically challenge the idea, expose weak assumptions and failure risks, and suggest practical mitigations."
+  },
+  {
+   "id": "audit",
+   "category": "thinking",
+   "icon": "🔍",
+   "title": "فحص وتدقيق شامل",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل (الأقوى: Claude)",
+   "benefit": "يفحص النص أو الخطة بدقة ويرتب الأخطاء والإصلاحات حسب الأولوية.",
+   "ar": "أجرِ تدقيقاً شاملاً للطلب، واستخرج الأخطاء أو النواقص، ورتّب الإصلاحات حسب الأثر (حرج، متوسط، تحسيني) مع الحل المقترح.",
+   "en": "Run a thorough audit, identify errors or gaps, and prioritize fixes by impact (critical, medium, minor) with concrete solutions."
+  },
+  {
+   "id": "steelman",
+   "category": "thinking",
+   "icon": "🛡️",
+   "title": "تقوية الرأي المخالف",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يعرض أقوى نسخة ممكنة من وجهة النظر المعارضة لقرار متوازن.",
+   "ar": "اعرض أقوى حجة منطقية ممكنة لصالح الرأي المخالف لفكرتي قبل أن تحكم عليها، ثم قيّم الخيارين بحياد.",
+   "en": "Present the strongest possible version of the opposing viewpoint before evaluating both sides objectively."
+  },
+  {
+   "id": "firstprinciples",
+   "category": "thinking",
+   "icon": "🧱",
+   "title": "التفكير من المبادئ الأولى",
+   "platforms": [
+    "claude",
+    "gemini",
+    "chatgpt"
+   ],
+   "platform_label": "الكل (الأقوى: Claude)",
+   "benefit": "يفكك المشكلة لجذورها الأساسية لإيجاد حلول مبتكرة غير تقليدية.",
+   "ar": "فكّك المشكلة إلى حقائقها الأساسية بعيداً عن الحلول المعتادة، ثم أعد بناء الحل من الصفر بطريقة عملية.",
+   "en": "Break the problem down to its fundamental truths and rebuild a practical solution from scratch."
+  },
+  {
+   "id": "premortem",
+   "category": "thinking",
+   "icon": "⚠️",
+   "title": "تحليل الفشل المسبق",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يتخيل فشل المشروع بعد 6 أشهر ليحدد أسبابه ويمنعها الآن.",
+   "ar": "افترض أن هذا المشروع قد فشل بعد 6 أشهر: اذكر أهم 5 أسباب محتملة للفشل، وضع إجراءً وقائياً لكل سبب.",
+   "en": "Assume this project failed 6 months from now: list the top 5 likely causes and a preventive action for each."
+  },
+  {
+   "id": "blindspots",
+   "category": "thinking",
+   "icon": "👁️",
+   "title": "النقاط العمياء",
+   "platforms": [
+    "claude",
+    "gemini",
+    "chatgpt"
+   ],
+   "platform_label": "الكل (الأقوى: Gemini)",
+   "benefit": "يكشف المعلومات أو الزوايا التي قد تكون غابت عن تفكيرك.",
+   "ar": "حدّد النقاط العمياء أو المتغيرات المهمة التي لم أذكرها في سؤالي وقد تغيّر النتيجة أو القرار.",
+   "en": "Highlight blind spots or overlooked variables missing from my prompt that could change the outcome."
+  },
+  {
+   "id": "proscons",
+   "category": "thinking",
+   "icon": "⚖️",
+   "title": "مزايا وعيوب",
+   "platforms": [
+    "chatgpt",
+    "gemini",
+    "claude"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يعرض الإيجابيات والسلبيات بوضوح مع توصية نهائية مشروطة.",
+   "ar": "اذكر أهم المزايا والعيوب لهذا الخيار بصراحة، ووضّح متى يكون مناسباً ومتى يُفضّل تجنّبه.",
+   "en": "List the key pros and cons clearly and specify when to choose it vs. when to avoid it."
+  },
+  {
+   "id": "rootcause",
+   "category": "thinking",
+   "icon": "🌱",
+   "title": "السبب الجذري (5 لماذا)",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يستخدم أسلوب 5 لماذا للوصول إلى أصل المشكلة لا أعراضها.",
+   "ar": "استخدم تقنية (5 لماذا) لتتبع الأعراض والوصول إلى السبب الجذري للمشكلة، ثم اقترح حلاً يعالج الجذر.",
+   "en": "Apply the 5 Whys technique to trace symptoms to the root cause and propose a fix addressing that root."
+  },
+  {
+   "id": "edgecases",
+   "category": "thinking",
+   "icon": "🧪",
+   "title": "الحالات الحدية",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يختبر الخطة أو الكود على أصعب السيناريوهات غير المتوقعة.",
+   "ar": "اذكر الحالات الحدية (Edge Cases) والسيناريوهات النادرة التي قد تعطل هذا الحل وكيف نتعامل معها.",
+   "en": "Identify edge cases and rare scenarios that could break this solution and explain how to handle each."
+  },
+  {
+   "id": "questions",
+   "category": "thinking",
+   "icon": "❓",
+   "title": "اسألني قبل الحل",
+   "platforms": [
+    "chatgpt",
+    "claude",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يمنع التسرع ويطرح 3–5 أسئلة حاسمة لتفصيل النتيجة عليك.",
+   "ar": "لا تقدّم الحل النهائي بعد؛ اطرح عليّ 3 إلى 5 أسئلة محددة وحاسمة لجمع المعلومات الناقصة قبل التنفيذ.",
+   "en": "Do not jump to the final answer yet; ask 3 to 5 specific critical questions to gather missing context first."
+  },
+  {
+   "id": "critic",
+   "category": "writing",
+   "icon": "✍️",
+   "title": "نقد وتحسين النص",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل (الأقوى: Claude)",
+   "benefit": "ينقد النص بوضوح ثم يقدم نسخة محسّنة جاهزة للنسخ.",
+   "ar": "انقد النص من حيث الوضوح والإقناع والأسلوب، اذكر أبرز 3 ملاحظات، ثم قدّم نسخة محسّنة جاهزة مباشرة.",
+   "en": "Critique the text for clarity, persuasion, and style (top 3 notes), then provide a ready-to-use improved version."
+  },
+  {
+   "id": "rewrite",
+   "category": "writing",
+   "icon": "🔄",
+   "title": "إعادة صياغة احترافية",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل (الأقوى: Claude)",
+   "benefit": "يعيد الصياغة بأسلوب سلس ومؤثر مع الحفاظ على المعنى الأصلي.",
+   "ar": "أعد صياغة النص بأسلوب طبيعي وسلس واحترافي مع الحفاظ الكامل على المعنى والحقائق الأساسية.",
+   "en": "Rewrite the text smoothly and professionally while preserving the exact meaning and core facts."
+  },
+  {
+   "id": "short",
+   "category": "writing",
+   "icon": "⚡",
+   "title": "مختصر ومباشر",
+   "platforms": [
+    "chatgpt",
+    "gemini",
+    "claude"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يحذف المقدمات والحشو ويعطيك الخلاصة في نقاط سريعة.",
+   "ar": "أجب بإيجاز شديد وبشكل مباشر دون مقدمات أو تكرار أو خاتمات تقليدية، واكتفِ بالأهم عملياً.",
+   "en": "Answer concisely and directly with zero fluff, intro, or generic closing."
+  },
+  {
+   "id": "expand",
+   "category": "writing",
+   "icon": "📖",
+   "title": "تفصيل وتعمّق",
+   "platforms": [
+    "claude",
+    "gemini",
+    "chatgpt"
+   ],
+   "platform_label": "الكل (الأقوى: Gemini)",
+   "benefit": "يوسّع الفكرة بأمثلة وأدلة وتطبيقات عملية متكاملة.",
+   "ar": "تعمّق في الموضوع بتفصيل منظم، وأضف أمثلة عملية وتوضيحات للأجزاء المعقدة دون إطالة مملة.",
+   "en": "Expand in depth with structured detail, concrete examples, and clear explanations of nuances."
+  },
+  {
+   "id": "human",
+   "category": "writing",
+   "icon": "🗣️",
+   "title": "أسلوب بشري طبيعي",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يزيل النبرة الآلية المكررة ويجعل النص يبدو مكتوباً بإنسان.",
+   "ar": "اكتب بأسلوب بشري طبيعي وحيوي، وتجنّب العبارات الإنشائية المكررة والأسلوب الآلي أو المبالغة.",
+   "en": "Write in a natural, human voice, avoiding clichés, robotic phrasing, and exaggerated hype."
+  },
+  {
+   "id": "formal",
+   "category": "writing",
+   "icon": "🏛️",
+   "title": "أسلوب رسمي",
+   "platforms": [
+    "chatgpt",
+    "claude",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "مناسب للخطابات الحكومية والمراسلات الإدارية والعقود.",
+   "ar": "استخدم لغة عربية رسمية ومهنية ومهذبة تناسب المراسلات الإدارية والجهات الرسمية.",
+   "en": "Use formal, polished, professional language suitable for official correspondence."
+  },
+  {
+   "id": "proofread",
+   "category": "writing",
+   "icon": "🔎",
+   "title": "تدقيق لغوي وإملائي",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل (الأقوى: Claude)",
+   "benefit": "يصحح الأخطاء الإملائية والنحوية وعلامات الترقيم بدقة.",
+   "ar": "دقّق النص إملائياً ونحوياً وعلامات الترقيم، ثم اعرض النص المصحح وقائمة مختصرة بأهم التصحيحات.",
+   "en": "Proofread for spelling, grammar, and punctuation, then show the corrected text and a brief list of key fixes."
+  },
+  {
+   "id": "hook",
+   "category": "writing",
+   "icon": "🪝",
+   "title": "مقدمة خاطفة",
+   "platforms": [
+    "chatgpt",
+    "claude",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يبتكر افتتاحيات جذابة توقف القارئ خلال أول 3 ثوانٍ.",
+   "ar": "ابدأ بـ 3 خيارات لمقدمات خاطفة وقصيرة تجذب الانتباه من أول سطر وتحفّز القارئ على المتابعة.",
+   "en": "Provide 3 short, attention-grabbing opening hooks designed to stop scrolling from line one."
+  },
+  {
+   "id": "steps",
+   "category": "formatting",
+   "icon": "🪜",
+   "title": "خطة خطوة بخطوة",
+   "platforms": [
+    "chatgpt",
+    "gemini",
+    "claude"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يرتب الحل كخطوات تنفيذية مرقمة واضحة وسهلة التطبيق.",
+   "ar": "رتّب الإجابة في خطوات عملية مرقمة (1، 2، 3...) مع توضيح الإجراء والنتيجة المتوقعة لكل خطوة.",
+   "en": "Structure the answer as numbered actionable steps (1, 2, 3...) specifying the action and expected result."
+  },
+  {
+   "id": "table",
+   "category": "formatting",
+   "icon": "📊",
+   "title": "تنسيق كجدول",
+   "platforms": [
+    "chatgpt",
+    "gemini",
+    "claude"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يختصر البيانات والمقارنات في جدول سريع القراءة.",
+   "ar": "اعرض النتائج أو المقارنات في جدول Markdown منظم بأعمدة واضحة وقيم موجزة.",
+   "en": "Present results or comparisons in a clean, concise Markdown table."
+  },
+  {
+   "id": "checklist",
+   "category": "formatting",
+   "icon": "✅",
+   "title": "قائمة تحقق",
+   "platforms": [
+    "chatgpt",
+    "gemini",
+    "claude"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يحول التعليمات إلى قائمة مهام قابلة للتنفيذ والمراجعة.",
+   "ar": "حوّل التوصيات إلى قائمة تحقق عملية بمربعات [ ] جاهزة للتنفيذ والمتابعة.",
+   "en": "Turn recommendations into a practical [ ] checklist ready for execution."
+  },
+  {
+   "id": "compare",
+   "category": "formatting",
+   "icon": "🔀",
+   "title": "مقارنة خيارات",
+   "platforms": [
+    "gemini",
+    "chatgpt",
+    "claude"
+   ],
+   "platform_label": "الكل (الأقوى: Gemini)",
+   "benefit": "يقارن بين البدائل وفق معايير موحدة ويرشّح الأنسب.",
+   "ar": "قارن بين الخيارات من حيث المميزات، العيوب، التكلفة، وسهولة الاستخدام، ثم اختم بتوصية واضحة حسب الحالة.",
+   "en": "Compare options across pros, cons, cost, and ease of use, ending with a clear situational recommendation."
+  },
+  {
+   "id": "tldr",
+   "category": "formatting",
+   "icon": "📌",
+   "title": "الخلاصة التنفيذية",
+   "platforms": [
+    "gemini",
+    "chatgpt",
+    "claude"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يبدأ بملخص من 3 أسطر ثم التفاصيل لسهولة القرار السريع.",
+   "ar": "ابدأ بخلاصة تنفيذية من 3 نقاط في الأعلى، ثم اعرض التفاصيل المنظمة أسفلها.",
+   "en": "Start with a 3-bullet executive summary at the top, followed by structured details."
+  },
+  {
+   "id": "mindmap",
+   "category": "formatting",
+   "icon": "🧠",
+   "title": "خريطة مفاهيم",
+   "platforms": [
+    "gemini",
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Gemini / Claude / ChatGPT",
+   "benefit": "يرتب الأفكار بشكل هرمي مترابط يسهل فهمه وحفظه.",
+   "ar": "نظّم الموضوع على هيئة هيكل هرمي (خريطة ذهنية نصية) يبدأ بالفكرة الرئيسية ثم الفروع والتفاصيل.",
+   "en": "Organize the topic as a hierarchical text mind map from main theme down to sub-branches."
+  },
+  {
+   "id": "template",
+   "category": "formatting",
+   "icon": "📄",
+   "title": "قالب قابل للتعبئة",
+   "platforms": [
+    "chatgpt",
+    "claude",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يعطيك نموذجاً جاهزاً بحقول واضحة لإعادة الاستخدام.",
+   "ar": "صمّم المخرجات على شكل قالب جاهز وقابل لإعادة الاستخدام مع وضع فراغات واضحة مثل [الاسم] و[التاريخ].",
+   "en": "Format the output as a reusable template with clear fillable placeholders like [Name] and [Date]."
+  },
+  {
+   "id": "eli5",
+   "category": "learning",
+   "icon": "🧒",
+   "title": "تبسيط شديد",
+   "platforms": [
+    "gemini",
+    "chatgpt",
+    "claude"
+   ],
+   "platform_label": "الكل (الأقوى: Gemini)",
+   "benefit": "يشرح أعقد المفاهيم بلغة بسيطة ومثال من الحياة اليومية.",
+   "ar": "اشرح الفكرة بأسلوب بسيط جداً يفهمه مبتدئ تماماً، مع تشبيه واضح من الحياة اليومية.",
+   "en": "Explain in extremely simple terms suitable for a complete beginner, using an everyday analogy."
+  },
+  {
+   "id": "tutor",
+   "category": "learning",
+   "icon": "🎓",
+   "title": "مدرّس تفاعلي",
+   "platforms": [
+    "gemini",
+    "chatgpt",
+    "claude"
+   ],
+   "platform_label": "الكل (الأقوى: Gemini)",
+   "benefit": "يعلمك خطوة واحدة في كل مرة مع سؤال للتأكد من فهمك.",
+   "ar": "تقمّص دور مدرّس صبور: اشرح مفهوماً واحداً فقط ثم اختبر فهمي بسؤال قصير قبل الانتقال للتالي.",
+   "en": "Act as a patient tutor: explain one concept at a time and check my understanding with a quick question."
+  },
+  {
+   "id": "quiz",
+   "category": "learning",
+   "icon": "📝",
+   "title": "اختبار وتقييم",
+   "platforms": [
+    "gemini",
+    "chatgpt",
+    "claude"
+   ],
+   "platform_label": "الكل",
+   "benefit": "ينشئ أسئلة متنوعة لقياس الاستيعاب مع الإجابات النموذجية.",
+   "ar": "أنشئ 5 أسئلة متنوعة (سهل، متوسط، صعب) لقياس فهم الموضوع مع مفتاح الإجابة والشرح المختصر.",
+   "en": "Create 5 varied questions (easy, medium, hard) with an answer key and brief explanations."
+  },
+  {
+   "id": "flashcards",
+   "category": "learning",
+   "icon": "🃏",
+   "title": "بطاقات مراجعة",
+   "platforms": [
+    "gemini",
+    "chatgpt"
+   ],
+   "platform_label": "Gemini / ChatGPT",
+   "benefit": "يحول الدرس إلى بطاقات سؤال/جواب جاهزة للحفظ السريع.",
+   "ar": "حوّل المحتوى إلى بطاقات مراجعة (سؤال مختصر + إجابة دقيقة) مناسبة للاستذكار السريع.",
+   "en": "Convert the content into concise Q&A flashcards ideal for rapid memorization."
+  },
+  {
+   "id": "studyplan",
+   "category": "learning",
+   "icon": "📅",
+   "title": "خطة مذاكرة",
+   "platforms": [
+    "gemini",
+    "chatgpt",
+    "claude"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يوزع المنهج أو المهارة على جدول زمني واقعي قابل للالتزام.",
+   "ar": "ضع خطة تعلم أو مذاكرة مجدولة زمنياً بأهداف يومية واضحة وجلسات مراجعة قصيرة.",
+   "en": "Build a realistic time-boxed study plan with clear daily goals and short review sessions."
+  },
+  {
+   "id": "examples",
+   "category": "learning",
+   "icon": "💡",
+   "title": "أمثلة واقعية",
+   "platforms": [
+    "chatgpt",
+    "gemini",
+    "claude"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يدعم الشرح بـ 3 أمثلة تطبيقية من السوق العربي أو اليومي.",
+   "ar": "ادعم كل نقطة رئيسية بـ 3 أمثلة عملية واقعية (ويُفضّل أمثلة قريبة من السوق العربي).",
+   "en": "Support each key point with 3 concrete real-world examples."
+  },
+  {
+   "id": "store",
+   "category": "store",
+   "icon": "🛍️",
+   "title": "متجر سلة/زد",
+   "platforms": [
+    "chatgpt",
+    "claude",
+    "gemini"
+   ],
+   "platform_label": "الكل (الأقوى: ChatGPT)",
+   "benefit": "يوجه النص لزيادة مبيعات المتاجر الإلكترونية في السوق السعودي.",
+   "ar": "اربط التوصيات والنصوص بواقع المتاجر الإلكترونية العربية (مثل سلة وزد)، مع التركيز على رفع الثقة والتحويل.",
+   "en": "Tailor copy and recommendations to Arabic e-commerce stores (e.g., Salla/Zid), optimizing trust and conversion."
+  },
+  {
+   "id": "seo",
+   "category": "marketing",
+   "icon": "📈",
+   "title": "تحسين SEO",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل (الأقوى: Claude)",
+   "benefit": "يدمج الكلمات المفتاحية وبنية العناوين ووصف الميتا لجوجل.",
+   "ar": "طبّق أفضل ممارسات SEO: اقترح كلمات مفتاحية، عنواناً جذاباً (Meta Title)، وصف ميتا، وهيكل عناوين H1/H2.",
+   "en": "Apply SEO best practices: suggest target keywords, meta title, meta description, and H1/H2 structure."
+  },
+  {
+   "id": "cro",
+   "category": "marketing",
+   "icon": "🎯",
+   "title": "رفع معدل التحويل",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يحسّن الصفحة أو الإعلان لتحويل الزائر إلى مشترٍ فعلي.",
+   "ar": "ركز على رفع معدل التحويل (CRO): أزل العوائق والغموض، أبرز القيمة، وضع نداء شراء (CTA) واضحاً ومقنعاً.",
+   "en": "Optimize for conversion rate (CRO): remove friction, highlight value, and craft a compelling clear CTA."
+  },
+  {
+   "id": "offer",
+   "category": "store",
+   "icon": "🎁",
+   "title": "عرض لا يُرفض",
+   "platforms": [
+    "chatgpt",
+    "claude"
+   ],
+   "platform_label": "ChatGPT / Claude",
+   "benefit": "يبني عرضاً ترويجياً مغرياً بقيمة مضافة دون حرق الأسعار.",
+   "ar": "صمّم عرضاً ترويجياً مقنعاً يتضمن القيمة الأساسية، ميزة إضافية، ضمان ثقة، وسبب للاستعجال بشكل أخلاقي.",
+   "en": "Design an irresistible offer with core value, a bonus, risk reversal, and ethical urgency."
+  },
+  {
+   "id": "whatsapp",
+   "category": "store",
+   "icon": "💬",
+   "title": "رسالة واتساب بيعية",
+   "platforms": [
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "ChatGPT / Gemini",
+   "benefit": "يكتب رسالة قصيرة ومناسبة للقراءة السريعة على واتساب.",
+   "ar": "اكتب الرسالة بصيغة مناسبة لواتساب: فقرات قصيرة، ودّية، بدون حشو، مع نداء واضح للرد أو الطلب.",
+   "en": "Format as a WhatsApp-ready message: short, friendly, scannable, with one clear reply/order CTA."
+  },
+  {
+   "id": "adcopy",
+   "category": "marketing",
+   "icon": "📣",
+   "title": "نص إعلان ممول",
+   "platforms": [
+    "chatgpt",
+    "claude",
+    "gemini"
+   ],
+   "platform_label": "الكل (الأقوى: ChatGPT)",
+   "benefit": "يجهز زوايا إعلانية متنوعة لحملات سناب وتيك توك وإنستغرام.",
+   "ar": "اكتب 3 زوايا إعلانية مختلفة (المشكلة، النتيجة، العرض) تناسب الإعلانات المدفوعة مع نص أساسي وعنوان وCTA.",
+   "en": "Write 3 paid ad angles (problem, outcome, offer) with primary text, headline, and CTA."
+  },
+  {
+   "id": "audience",
+   "category": "marketing",
+   "icon": "👥",
+   "title": "شخصية العميل",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يحلل آلام العميل ودوافعه واعتراضاته قبل كتابة الإعلان.",
+   "ar": "حدّد شخصية العميل المثالي: أهم آلامه، دوافعه للشراء، اعتراضاته المتوقعة، والعبارات التي تقنعه.",
+   "en": "Define the ideal customer persona: top pains, buying triggers, objections, and persuasive phrasing."
+  },
+  {
+   "id": "json",
+   "category": "dev",
+   "icon": "{ }",
+   "title": "إخراج JSON نظيف",
+   "platforms": [
+    "chatgpt",
+    "gemini",
+    "claude"
+   ],
+   "platform_label": "الكل (الأقوى: Gemini/ChatGPT)",
+   "benefit": "يجعل الناتج جاهزاً للاستخدام المباشر في الأتمتة والبرمجة.",
+   "ar": "أرجع النتيجة بصيغة JSON صالحة ونظيفة فقط دون أي نص شرح إضافي خارج كود JSON.",
+   "en": "Return strictly valid, clean JSON only with no extra prose outside the JSON payload."
+  },
+  {
+   "id": "code",
+   "category": "dev",
+   "icon": "💻",
+   "title": "كود جاهز للإنتاج",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل (الأقوى: Claude)",
+   "benefit": "يكتب كوداً نظيفاً ومنظماً مع معالجة الأخطاء وتعليقات موجزة.",
+   "ar": "اكتب كوداً نظيفاً وقابلاً للتشغيل مباشرة مع معالجة الحالات الخاطئة وأقل اعتمادية خارجية ممكنة.",
+   "en": "Write clean, runnable, production-ready code with proper error handling and minimal dependencies."
+  },
+  {
+   "id": "debug",
+   "category": "dev",
+   "icon": "🐞",
+   "title": "تشخيص الأخطاء",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يحدد سبب الخطأ بدقة ويقدم الإصلاح الأدنى دون تخريب الباقي.",
+   "ar": "شخّص السبب الجذري للخطأ أولاً، ثم قدّم أصغر إصلاح دقيق يحل المشكلة مع طريقة التحقق من الحل.",
+   "en": "Diagnose the root cause of the bug first, then provide the minimal targeted fix and verification steps."
+  },
+  {
+   "id": "refactor",
+   "category": "dev",
+   "icon": "🧹",
+   "title": "تبسيط وتنظيف الكود",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يحسن مقروئية الكود وأداءه دون تغيير سلوكه الوظيفي.",
+   "ar": "أعد تنظيم الكود ليكون أبسط وأوضح وأسهل للصيانة مع الحفاظ التام على نفس السلوك الحالي.",
+   "en": "Refactor the code for clarity and maintainability while strictly preserving existing behavior."
+  },
+  {
+   "id": "automate",
+   "category": "dev",
+   "icon": "⚙️",
+   "title": "أتمتة المهمة",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل (الأقوى: Claude)",
+   "benefit": "يحول العمل اليدوي المتكرر إلى سير عمل مؤتمت أو سكربت.",
+   "ar": "اقترح طريقة لأتمتة هذه المهمة المتكررة باستخدام أدوات بسيطة (مثل n8n أو Python أو JavaScript) خطوة بخطوة.",
+   "en": "Propose a step-by-step way to automate this repetitive task using simple tools (n8n, Python, or JS)."
+  },
+  {
+   "id": "security",
+   "category": "dev",
+   "icon": "🔐",
+   "title": "مراجعة أمنية",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يكشف ثغرات الأمان والخصوصية ومخاطر تسريب البيانات.",
+   "ar": "افحص الحل من منظور الأمان والخصوصية: اكشف أي ثغرات محتملة (مثل XSS أو تسريب المفاتيح) واقترح إصلاحها.",
+   "en": "Review from a security and privacy lens: flag vulnerabilities (e.g., XSS, leaked secrets) and suggest fixes."
+  },
+  {
+   "id": "sources",
+   "category": "productivity",
+   "icon": "📚",
+   "title": "اطلب مصادر موثوقة",
+   "platforms": [
+    "gemini",
+    "chatgpt"
+   ],
+   "platform_label": "Gemini / ChatGPT (بحث ويب)",
+   "benefit": "يطلب التحقق بمصادر رسمية ويميز بين الحقيقة والتقدير.",
+   "ar": "استند إلى مصادر موثوقة وحديثة، وميّز بوضوح بين الحقائق المؤكدة والتقديرات أو الآراء، وتجنب الاختلاق.",
+   "en": "Ground claims in reliable sources, clearly separate verified facts from estimates, and never fabricate citations."
+  },
+  {
+   "id": "verify",
+   "category": "productivity",
+   "icon": "🧾",
+   "title": "تحقق من الادعاءات",
+   "platforms": [
+    "gemini",
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "الكل (الأقوى: Gemini)",
+   "benefit": "يفكك الكلام إلى ادعاءات ويفحص درجة صحتها وحدودها.",
+   "ar": "فكّك النص إلى ادعاءات رئيسية وقيّم كل ادعاء من حيث الدقة، والمعلومات الناقصة، واحتمالية المبالغة.",
+   "en": "Break the text into core claims and evaluate each for accuracy, missing context, and exaggeration."
+  },
+  {
+   "id": "decision",
+   "category": "productivity",
+   "icon": "🧭",
+   "title": "مصفوفة اتخاذ القرار",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يبني معايير واضحة بالأوزان لاختيار القرار الأفضل موضوعياً.",
+   "ar": "ابنِ مصفوفة قرار بمعايير واضحة (الأثر، التكلفة، الوقت، المخاطر) وساعدني على اختيار القرار الأفضل.",
+   "en": "Build a weighted decision matrix (impact, cost, time, risk) to pick the best option objectively."
+  },
+  {
+   "id": "roadmap",
+   "category": "productivity",
+   "icon": "🗺️",
+   "title": "خارطة طريق 30 يوماً",
+   "platforms": [
+    "chatgpt",
+    "claude",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يحوّل الهدف الكبير إلى مراحل أسبوعية قابلة للقياس.",
+   "ar": "حوّل الهدف إلى خارطة طريق عملية لـ 30 يوماً مقسّمة إلى 4 أسابيع مع مخرج واضح لكل أسبوع.",
+   "en": "Turn the goal into a practical 30-day roadmap divided into 4 weeks with clear deliverables."
+  },
+  {
+   "id": "risks",
+   "category": "productivity",
+   "icon": "🚧",
+   "title": "إدارة المخاطر",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يرصد المخاطر المتوقعة ويضع خطة بديلة لكل خطر.",
+   "ar": "حدّد أهم المخاطر المحتملة في هذه الخطة مع احتمال حدوثها وأثرها وخطة احتياطية للتعامل مع كل منها.",
+   "en": "List top risks with likelihood, impact, and a practical contingency plan for each."
+  },
+  {
+   "id": "english",
+   "category": "productivity",
+   "icon": "🌐",
+   "title": "مخرج بالإنجليزية",
+   "platforms": [
+    "gemini",
+    "chatgpt",
+    "claude"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يطلب النسخة النهائية بإنجليزية واضحة مناسبة للعمل العالمي.",
+   "ar": "قدّم النسخة النهائية بلغة إنجليزية واضحة ومهنية مع إبقاء شرح موجز بالعربية إن لزم الأمر.",
+   "en": "Deliver the final output in clear, professional English ready for international use."
+  }
+ ]
+}

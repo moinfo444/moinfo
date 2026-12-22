@@ -1,0 +1,742 @@
+{
+ "version": 1,
+ "commands": [
+  {
+   "id": "edu_lesson",
+   "category": "teach",
+   "icon": "📋",
+   "title": "خطة درس متكاملة",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "خطة زمنية تشمل الأهداف والتهيئة والأنشطة والتقويم.",
+   "ar": "أعدّ خطة درس متكاملة تتضمن: الهدف السلوكي، التهيئة، شرح المفاهيم، النشاط، التقويم الختامي، والزمن لكل جزء.",
+   "en": "Create a structured lesson plan: objectives, warm-up, instruction, activity, assessment, and timing."
+  },
+  {
+   "id": "edu_outcomes",
+   "category": "teach",
+   "icon": "🎯",
+   "title": "نواتج تعلم بلوم",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يصيغ أهداف الدرس وفق مستويات بلوم المعرفية.",
+   "ar": "صغ 5 أهداف تعليمية قابلة للقياس موزعة على مستويات هرم بلوم (تذكّر، فهم، تطبيق، تحليل، إبداع).",
+   "en": "Write 5 measurable learning objectives mapped across Bloom's taxonomy."
+  },
+  {
+   "id": "edu_rubric",
+   "category": "teach",
+   "icon": "📊",
+   "title": "سلم تقدير Rubric",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "جدول تصحيح عادل وواضح للمشاريع والواجبات.",
+   "ar": "ابنِ سلم تقدير (Rubric) في جدول واضح بمعايير التقييم وأربع مستويات (ممتاز، جيد، مقبول، يحتاج تحسين).",
+   "en": "Build a grading rubric table with clear criteria across 4 performance levels."
+  },
+  {
+   "id": "edu_diff",
+   "category": "teach",
+   "icon": "🔀",
+   "title": "تعليم متمايز",
+   "platforms": [
+    "gemini",
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Gemini / Claude",
+   "benefit": "يجهز أنشطة تناسب الطالب المتميز والمتوسط والضعيف.",
+   "ar": "قدّم 3 نسخ للنشاط تراعي الفروق الفردية: مستوى داعم (مبسط)، مستوى أساسي، ومستوى إثرائي للمتميزين.",
+   "en": "Adapt the activity into 3 differentiated tiers: scaffolded, core, and enrichment."
+  },
+  {
+   "id": "edu_activity",
+   "category": "teach",
+   "icon": "🎲",
+   "title": "نشاط صفي تفاعلي",
+   "platforms": [
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "ChatGPT / Gemini",
+   "benefit": "يفعّل مشاركة الطلاب داخل الفصل دون ملل.",
+   "ar": "اقترح 3 أنشطة صفية تفاعلية عملية مدتها 10 دقائق بأدوات بسيطة متوفرة داخل الفصل.",
+   "en": "Suggest 3 engaging 10-minute classroom activities using simple everyday materials."
+  },
+  {
+   "id": "edu_icebreak",
+   "category": "teach",
+   "icon": "🤝",
+   "title": "كسر الجليد وبداية الحصة",
+   "platforms": [
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "ChatGPT / Gemini",
+   "benefit": "تهيئة جذابة تجذب انتباه الطلاب من أول دقيقتين.",
+   "ar": "اقترح 3 أفكار تهيئة مشوّقة أو أسئلة كسر جليد تناسب بداية الحصة وتربط الموضوع بحياة الطالب.",
+   "en": "Suggest 3 engaging warm-up prompts connecting the topic to students' daily lives."
+  },
+  {
+   "id": "edu_parentmsg",
+   "category": "teach",
+   "icon": "📩",
+   "title": "رسالة لولي الأمر",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "رسالة مهذبة وإيجابية لمتابعة مستوى أو سلوك الطالب.",
+   "ar": "اكتب رسالة مهذبة وبنّاءة لولي الأمر تبدأ بنقطة إيجابية ثم توضّح الملاحظة وخطة التعاون.",
+   "en": "Write a polite, constructive parent message starting with a positive note and a shared action plan."
+  },
+  {
+   "id": "edu_homework",
+   "category": "teach",
+   "icon": "🏠",
+   "title": "واجب منزلي هادف",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "واجب قصير يقيس الفهم ولا يرهق الطالب أو الأسرة.",
+   "ar": "صمّم واجباً منزلياً قصيراً وعملياً (10–15 دقيقة) يرسّخ الدرس دون حشو أو تكرار ممل.",
+   "en": "Design a purposeful 10–15 minute homework assignment reinforcing core understanding."
+  },
+  {
+   "id": "edu_slides",
+   "category": "teach",
+   "icon": "🖥️",
+   "title": "مخطط شرائح عرض",
+   "platforms": [
+    "gemini",
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Gemini / ChatGPT",
+   "benefit": "يوزع الدرس على شرائح واضحة قليلة الكلام.",
+   "ar": "قسّم الدرس إلى 8 شرائح عرض: عنوان كل شريحة، 3 نقاط مختصرة فقط، وفكرة صورة أو رسم مناسب.",
+   "en": "Outline an 8-slide lesson deck with title, 3 concise bullets, and a visual idea per slide."
+  },
+  {
+   "id": "edu_manage",
+   "category": "teach",
+   "icon": "🧑‍🏫",
+   "title": "إدارة سلوك الصف",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "استراتيجيات تربوية هادئة لمعالجة التشتت أو الفوضى.",
+   "ar": "اقترح خطوات تربوية عملية وهادئة للتعامل مع هذا الموقف الصفي مع الحفاظ على احترام الطالب.",
+   "en": "Suggest calm, constructive classroom management steps preserving student dignity."
+  },
+  {
+   "id": "edu_mcq",
+   "category": "exam",
+   "icon": "🔘",
+   "title": "أسئلة اختيار من متعدد",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "أسئلة ذكية بمشتتات منطقية ومفتاح إجابة.",
+   "ar": "اكتب 10 أسئلة اختيار من متعدد (4 خيارات) مع مشتتات منطقية، وحدّد الإجابة الصحيحة وسببها.",
+   "en": "Write 10 multiple-choice questions with plausible distractors, answer key, and brief rationale."
+  },
+  {
+   "id": "edu_truefalse",
+   "category": "exam",
+   "icon": "✔️",
+   "title": "أسئلة صح وخطأ مع التعليل",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يقيس الدقة والفهم العميق وليس التخمين فقط.",
+   "ar": "اكتب 8 عبارات صح/خطأ حول الدرس مع تصحيح العبارات الخاطئة وتعليل الإجابة.",
+   "en": "Write 8 true/false items with corrected statements and brief explanations."
+  },
+  {
+   "id": "edu_fill",
+   "category": "exam",
+   "icon": "✏️",
+   "title": "أكمل الفراغ",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يركز على المصطلحات والمفاهيم الأساسية في الدرس.",
+   "ar": "أنشئ 8 جمل «أكمل الفراغ» تستهدف أهم المصطلحات مع بنك كلمات اختياري ومفتاح الإجابة.",
+   "en": "Create 8 fill-in-the-blank items targeting key terms with an optional word bank and key."
+  },
+  {
+   "id": "edu_essay",
+   "category": "exam",
+   "icon": "📝",
+   "title": "أسئلة مقالية وتفكير ناقد",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "أسئلة مفتوحة تقيس التحليل والربط والتعبير.",
+   "ar": "اكتب 4 أسئلة مقالية تقيس التفكير الناقد والربط، وأرفق مع كل سؤال نقاط الإجابة النموذجية.",
+   "en": "Write 4 critical-thinking essay questions with model rubric points."
+  },
+  {
+   "id": "edu_bank",
+   "category": "exam",
+   "icon": "🏦",
+   "title": "بنك أسئلة متدرج",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يقسّم الأسئلة إلى سهل ومتوسط وصعب للمراجعة.",
+   "ar": "أنشئ بنك أسئلة من 12 سؤالاً موزعة بالتساوي (4 سهل، 4 متوسط، 4 صعب) مع الإجابات.",
+   "en": "Build a 12-question bank split evenly across easy, medium, and hard with answers."
+  },
+  {
+   "id": "edu_diagnose",
+   "category": "exam",
+   "icon": "🩺",
+   "title": "اختبار تشخيصي قبلي",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يعرف المعلم مستوى الطلاب قبل بدء الوحدة.",
+   "ar": "صمّم اختباراً تشخيصياً سريعاً (6 أسئلة قصيرة) لاكتشاف المعرفة السابقة والأخطاء الشائعة قبل الشرح.",
+   "en": "Design a quick 6-item diagnostic quiz revealing prior knowledge and common misconceptions."
+  },
+  {
+   "id": "edu_exit",
+   "category": "exam",
+   "icon": "🚪",
+   "title": "تذكرة خروج (Exit Ticket)",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "3 أسئلة سريعة في آخر 3 دقائق من الحصة.",
+   "ar": "اكتب تذكرة خروج من 3 أسئلة قصيرة تقيس ما فهمه الطالب وما لا يزال غير واضح له.",
+   "en": "Create a 3-question exit ticket checking today's takeaway and lingering questions."
+  },
+  {
+   "id": "edu_answerkey",
+   "category": "exam",
+   "icon": "🔑",
+   "title": "مفتاح تصحيح نموذجي",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يوفر إجابات واضحة مع توزيع الدرجات بدقة.",
+   "ar": "أنشئ مفتاح تصحيح واضحاً مع توزيع الدرجات على كل فقرة وجزء مقبول من الإجابة.",
+   "en": "Produce a clear answer key with partial-credit guidance and point distribution."
+  },
+  {
+   "id": "edu_explainerr",
+   "category": "exam",
+   "icon": "🔍",
+   "title": "تحليل الأخطاء الشائعة",
+   "platforms": [
+    "gemini",
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Gemini / Claude",
+   "benefit": "يكشف أين يخطئ الطلاب غالباً وكيف تعالج ذلك.",
+   "ar": "اذكر أهم 5 أخطاء شائعة يقع فيها الطلاب في هذا الموضوع مع طريقة بسيطة لتصحيح كل مفهوم خاطئ.",
+   "en": "List the top 5 student misconceptions on this topic and how to clarify each."
+  },
+  {
+   "id": "edu_match",
+   "category": "exam",
+   "icon": "🔗",
+   "title": "أسئلة مزاوجة (توصيل)",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "ممتعة لربط المصطلحات بتعريفاتها أو أمثلتها.",
+   "ar": "أنشئ تمرين توصيل من عمودين (8 عناصر) بين المصطلح والتعريف أو السبب والنتيجة مع مفتاح الإجابة.",
+   "en": "Create an 8-item matching exercise pairing terms with definitions plus an answer key."
+  },
+  {
+   "id": "edu_sum",
+   "category": "study",
+   "icon": "📌",
+   "title": "ملخص شامل ومرتب",
+   "platforms": [
+    "gemini",
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Gemini / Claude",
+   "benefit": "يختصر الدرس الطويل إلى نقاط واضحة قبل الاختبار.",
+   "ar": "لخّص النص في عناوين فرعية ونقاط مركّزة تحفظ جميع الحقائق الأساسية دون تفريط.",
+   "en": "Summarize the text into structured headings and crisp bullets retaining every core fact."
+  },
+  {
+   "id": "edu_cornell",
+   "category": "study",
+   "icon": "📓",
+   "title": "ملاحظات كورنيل",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يقسم الملاحظات لأسئلة ومفاهيم وملخص ختامي.",
+   "ar": "نظّم الدرس بطريقة كورنيل: عمود أسئلة/مفاهيم، عمود الشرح، وملخص من سطرين في الأسفل.",
+   "en": "Format notes using the Cornell method: cues/questions, main notes, and a bottom summary."
+  },
+  {
+   "id": "edu_mnemonic",
+   "category": "study",
+   "icon": "🧠",
+   "title": "حيل للحفظ والتذكر",
+   "platforms": [
+    "gemini",
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Gemini / ChatGPT",
+   "benefit": "يبتكر اختصارات وقصصاً قصيرة ترسّخ المعلومات.",
+   "ar": "ابتكر حيل تذكر أو اختصارات سهلة (Mnemonics) أو قصة قصيرة تساعد على حفظ هذه النقاط بسرعة.",
+   "en": "Create memorable mnemonics, acronyms, or a micro-story to memorize these points fast."
+  },
+  {
+   "id": "edu_analogy",
+   "category": "study",
+   "icon": "🍎",
+   "title": "تشبيه من الواقع",
+   "platforms": [
+    "gemini",
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Gemini / ChatGPT",
+   "benefit": "يشرح الفكرة المجردة بمثال مألوف من الحياة اليومية.",
+   "ar": "اشرح هذا المفهوم باستخدام تشبيهين مألوفين من الحياة اليومية يوضّحان الفكرة بدقة.",
+   "en": "Explain this concept using 2 vivid everyday analogies that preserve accuracy."
+  },
+  {
+   "id": "edu_compare",
+   "category": "study",
+   "icon": "⚖️",
+   "title": "مقارنة درسين في جدول",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يوضح الفروق والتشابهات لمنع اللبس في الاختبار.",
+   "ar": "قارن بين المفهومين في جدول منظم (أوجه التشابه، أوجه الاختلاف، مثال لكل منهما، ومتى نستخدم كلاً منهما).",
+   "en": "Compare both concepts in a table: similarities, differences, examples, and when each applies."
+  },
+  {
+   "id": "edu_timeline",
+   "category": "study",
+   "icon": "⏳",
+   "title": "خط زمني تاريخي",
+   "platforms": [
+    "gemini",
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Gemini / Claude",
+   "benefit": "يرتب الأحداث والتواريخ بتسلسل يسهل حفظه.",
+   "ar": "اعرض الأحداث على هيئة خط زمني متسلسل (التاريخ، الحدث، الأثر أو السبب) باختصار واضح.",
+   "en": "Organize events as a clean chronological timeline (date, event, key impact)."
+  },
+  {
+   "id": "edu_glossary",
+   "category": "study",
+   "icon": "📖",
+   "title": "قاموس مصطلحات",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يعرّف كل مصطلح صعب بجملة بسيطة ومثال.",
+   "ar": "استخرج أهم المصطلحات في النص وقدّم لكل مصطلح تعريفاً مبسطاً في سطر واحد ومثالاً.",
+   "en": "Extract key terms into a glossary with one-line plain definitions and examples."
+  },
+  {
+   "id": "edu_pomodoro",
+   "category": "study",
+   "icon": "🍅",
+   "title": "جدول مذاكرة بومودورو",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يقسّم المذاكرة إلى جلسات 25 دقيقة مع استراحات.",
+   "ar": "قسّم هذا المنهج إلى جلسات مذاكرة بأسلوب بومودورو (25 دقيقة تركيز + 5 راحة) مع مراجعة سريعة.",
+   "en": "Break this syllabus into focused 25/5 Pomodoro study blocks with short recap cues."
+  },
+  {
+   "id": "edu_cheat",
+   "category": "study",
+   "icon": "🗂️",
+   "title": "ورقة مراجعة صفحة واحدة",
+   "platforms": [
+    "gemini",
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Gemini / ChatGPT",
+   "benefit": "يجمع القوانين والأساسيات في ملخص سريع ليلة الامتحان.",
+   "ar": "اجمع أهم القوانين والمفاهيم والنقاط الحرجة في ملخص مكثف يشبه ورقة مراجعة ليلة الاختبار.",
+   "en": "Condense essential formulas, rules, and key pitfalls into a one-page review sheet."
+  },
+  {
+   "id": "edu_solve",
+   "category": "study",
+   "icon": "🧮",
+   "title": "حل مسألة مع الشرح",
+   "platforms": [
+    "gemini",
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Gemini / Claude",
+   "benefit": "لا يعطي الجواب فقط بل يشرح كل خطوة بوضوح.",
+   "ar": "حلّ المسألة خطوة بخطوة مع شرح سبب كل خطوة، ثم اختم بطريقة سريعة للتحقق من صحة الحل.",
+   "en": "Solve step by step explaining the reasoning at each stage, ending with a quick sanity check."
+  },
+  {
+   "id": "edu_essayhelp",
+   "category": "write",
+   "icon": "✍️",
+   "title": "هيكلة مقال أكاديمي",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يضع مقدمة وعرضاً وخاتمة متماسكة بأفكار متسلسلة.",
+   "ar": "ابنِ هيكل مقال متكامل: مقدمة وأطروحة، 3 محاور رئيسية بأفكارها الداعمة، وخاتمة تلخص النتيجة.",
+   "en": "Outline a coherent essay: intro/thesis, 3 body sections with support, and conclusion."
+  },
+  {
+   "id": "edu_cite",
+   "category": "write",
+   "icon": "📚",
+   "title": "توثيق مراجع APA",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "ينسق قائمة المراجع بأسلوب أكاديمي سليم.",
+   "ar": "نسّق بيانات المراجع التي أقدمها وفق أسلوب APA دون اختلاق أي مصادر أو تواريخ غير مذكورة.",
+   "en": "Format the provided references cleanly in APA style without inventing any sources."
+  },
+  {
+   "id": "edu_paraphrase",
+   "category": "write",
+   "icon": "🔄",
+   "title": "إعادة صياغة أكاديمية",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يمنع النسخ الحرفي مع الحفاظ على المعنى العلمي.",
+   "ar": "أعد صياغة الفقرة بأسلوب أكاديمي رصين ومختلف في التركيب مع الحفاظ التام على المعنى والمصطلحات.",
+   "en": "Paraphrase in clear academic style with fresh sentence structure while preserving meaning."
+  },
+  {
+   "id": "edu_researchq",
+   "category": "write",
+   "icon": "🔬",
+   "title": "صياغة سؤال البحث",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يضبط نطاق البحث العلمي ليكون واضحاً وقابلاً للقياس.",
+   "ar": "اقترح 5 أسئلة بحثية محددة وقابلة للقياس حول هذا الموضوع مع توضيح فرضية مبدئية لكل سؤال.",
+   "en": "Suggest 5 focused, testable research questions with a brief hypothesis for each."
+  },
+  {
+   "id": "edu_abstract",
+   "category": "write",
+   "icon": "📄",
+   "title": "ملخص بحث Abstract",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يختصر البحث في فقرة علمية احترافية متكاملة.",
+   "ar": "اكتب ملخصاً علمياً (Abstract) من فقرة واحدة تشمل: الهدف، المنهج، أهم النتائج، والخلاصة.",
+   "en": "Draft a concise academic abstract covering objective, method, key findings, and conclusion."
+  },
+  {
+   "id": "edu_cv",
+   "category": "write",
+   "icon": "🪪",
+   "title": "سيرة ذاتية لطالب/خريج",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "تبرز المهارات والمشاريع حتى دون خبرة طويلة.",
+   "ar": "نظّم سيرة ذاتية احترافية لخريج أو طالب تبرز المهارات، المشاريع الأكاديمية، الدورات، والتطوع.",
+   "en": "Structure a clean student/graduate CV highlighting skills, projects, courses, and volunteering."
+  },
+  {
+   "id": "edu_cover",
+   "category": "write",
+   "icon": "✉️",
+   "title": "خطاب تقديم أو تدريب",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "رسالة مهنية للتقديم على تدريب تعاوني أو منحة.",
+   "ar": "اكتب رسالة تقديم مهذبة ومختصرة لفرصة تدريب أو منحة تبرز الدافع والمهارات المناسبة.",
+   "en": "Draft a concise, persuasive application/internship cover letter matching the opportunity."
+  },
+  {
+   "id": "edu_oral",
+   "category": "write",
+   "icon": "🎤",
+   "title": "تدريب على الإلقاء",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "ينظم عرضاً شفهياً قصيراً مع أسئلة متوقعة.",
+   "ar": "جهّز نص تقديم شفهي واضح ومقسم بالوقت، مع توقع 3 أسئلة قد يطرحها الأستاذ أو اللجنة وإجاباتها.",
+   "en": "Prepare a timed oral presentation script plus 3 likely Q&A questions and concise answers."
+  },
+  {
+   "id": "edu_vocab",
+   "category": "lang",
+   "icon": "🗣️",
+   "title": "تعلم مفردات إنجليزية",
+   "platforms": [
+    "gemini",
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Gemini / ChatGPT",
+   "benefit": "يعلم الكلمة مع النطق والمثال والمرادف.",
+   "ar": "قدّم 10 كلمات إنجليزية أساسية لهذا الموضوع مع المعنى العربي، جملة مثال، ونطق مبسط.",
+   "en": "Teach 10 essential English vocabulary words with Arabic meaning, example sentence, and simple pronunciation."
+  },
+  {
+   "id": "edu_grammar",
+   "category": "lang",
+   "icon": "📐",
+   "title": "شرح قاعدة نحوية",
+   "platforms": [
+    "gemini",
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Gemini / ChatGPT",
+   "benefit": "يبسط القاعدة العربية أو الإنجليزية بأمثلة وتمارين.",
+   "ar": "اشرح هذه القاعدة النحوية بوضوح مع 3 أمثلة صحيحة، وخطأ شائع نقع فيه، و3 جمل للتدريب.",
+   "en": "Explain this grammar rule clearly with 3 correct examples, 1 common mistake, and 3 practice items."
+  },
+  {
+   "id": "edu_translate",
+   "category": "lang",
+   "icon": "🌐",
+   "title": "ترجمة تعليمية مع الشرح",
+   "platforms": [
+    "gemini",
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Gemini / Claude",
+   "benefit": "يترجم النص ويشرح المصطلحات الجديدة للدارس.",
+   "ar": "ترجم النص بدقة إلى عربية سلسة، ثم اعرض قائمة بالمصطلحات المهمة ومعانيها في سياق الدرس.",
+   "en": "Translate accurately into natural Arabic and list key terms explained in context."
+  },
+  {
+   "id": "edu_dialogue",
+   "category": "lang",
+   "icon": "💬",
+   "title": "حوار محادثة للتدريب",
+   "platforms": [
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "ChatGPT / Gemini",
+   "benefit": "يحاكي محادثة واقعية لتقوية اللغة.",
+   "ar": "أنشئ حواراً واقعياً قصيراً بين شخصين لممارسة اللغة في هذا الموقف مع ترجمة الكلمات الجديدة.",
+   "en": "Write a realistic short dialogue for language practice with glosses for new words."
+  },
+  {
+   "id": "edu_levelup",
+   "category": "lang",
+   "icon": "⬆️",
+   "title": "تبسيط أو رفع مستوى النص",
+   "platforms": [
+    "gemini",
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Gemini / Claude",
+   "benefit": "يكيف صعوبة النص لتناسب الصف أو عمر الطالب.",
+   "ar": "أعد كتابة النص ليناسب المرحلة العمرية/الدراسية المحددة مع الحفاظ على المعلومة الأساسية.",
+   "en": "Adapt text readability to the target grade level without losing core accuracy."
+  },
+  {
+   "id": "edu_project",
+   "category": "stem",
+   "icon": "🛠️",
+   "title": "أفكار مشاريع طلابية",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يقترح مشاريع عملية قابلة للتنفيذ بأدوات بسيطة.",
+   "ar": "اقترح 5 أفكار مشاريع طلابية إبداعية قابلة للتنفيذ بموارد بسيطة مع فكرة عرض كل مشروع.",
+   "en": "Suggest 5 creative, low-cost student project ideas with a quick presentation concept."
+  },
+  {
+   "id": "edu_lab",
+   "category": "stem",
+   "icon": "⚗️",
+   "title": "تقرير تجربة علمية",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "ينظم التجربة: هدف، أدوات، خطوات، ملاحظات، استنتاج.",
+   "ar": "رتّب تقرير التجربة العلمية في أقسام: الهدف، الفرضية، الأدوات، الخطوات، الملاحظات، والاستنتاج.",
+   "en": "Structure a lab report: objective, hypothesis, materials, procedure, observations, and conclusion."
+  },
+  {
+   "id": "edu_formula",
+   "category": "stem",
+   "icon": "🔢",
+   "title": "بطاقة قوانين ومعادلات",
+   "platforms": [
+    "gemini",
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Gemini / Claude",
+   "benefit": "يشرح معنى كل رمز ومتى نستخدم القانون.",
+   "ar": "اعرض القوانين الأساسية مع شرح معنى كل رمز، وحدة القياس، ومتى يُستخدم القانون مع مثال واحد.",
+   "en": "List key formulas explaining each symbol, unit, when to apply it, and one worked example."
+  },
+  {
+   "id": "edu_kid",
+   "category": "stem",
+   "icon": "🧒",
+   "title": "قصة تعليمية للأطفال",
+   "platforms": [
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "ChatGPT / Gemini",
+   "benefit": "توصل القيمة أو المعلومة بقصة قصيرة مشوّقة.",
+   "ar": "اكتب قصة تعليمية قصيرة ومشوقة للأطفال تدمج المعلومة بسلاسة وتنتهي بسؤال لطيف للنقاش.",
+   "en": "Write a short, engaging educational story for children ending with a gentle discussion question."
+  },
+  {
+   "id": "edu_debate",
+   "category": "stem",
+   "icon": "🎙️",
+   "title": "تنظيم مناظرة صفية",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يجهز حجج الفريق المؤيد والمعارض لرفع مهارة الإقناع.",
+   "ar": "جهّز خطة مناظرة تعليمية: موضوع واضح، 4 حجج للفريق المؤيد، 4 للمعارض، وقواعد الحوار.",
+   "en": "Outline a classroom debate with resolution, 4 pro arguments, 4 con arguments, and ground rules."
+  },
+  {
+   "id": "edu_planweek",
+   "category": "plan",
+   "icon": "📅",
+   "title": "خطة دراسة أسبوعية",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "توزع المواد على أيام الأسبوع بتوازن وراحة.",
+   "ar": "ضع جدول مذاكرة أسبوعياً واقعياً يوازن بين المواد الصعبة والسهلة مع أوقات راحة ومراجعة.",
+   "en": "Build a balanced weekly study schedule mixing tough and lighter subjects with breaks."
+  },
+  {
+   "id": "edu_examday",
+   "category": "plan",
+   "icon": "⏰",
+   "title": "خطة ليلة الاختبار",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "تمنع التوتر وترتب أهم الأولويات للمراجعة النهائية.",
+   "ar": "ضع خطة هادئة لآخر 24 ساعة قبل الاختبار تركز على النقاط الأهم، النوم الكافي، واستراتيجية حل الورقة.",
+   "en": "Create a calm 24-hour exam-eve plan focusing on high-yield review, rest, and test-taking pacing."
+  }
+ ]
+}

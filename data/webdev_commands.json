@@ -1,0 +1,738 @@
+{
+ "version": 1,
+ "commands": [
+  {
+   "id": "web_hero",
+   "category": "layout",
+   "icon": "🌟",
+   "title": "قسم Hero جذاب",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يبني أول شاشة واضحة بعنوان وقيمة وزر إجراء.",
+   "ar": "صمّم قسم Hero متجاوباً يتضمن عنواناً رئيسياً واضحاً، وصفاً مختصراً، زراً أساسياً وثانوياً، ومساحة مرئية متوازنة.",
+   "en": "Build a responsive hero section with clear headline, short subcopy, primary/secondary CTA, and balanced visual."
+  },
+  {
+   "id": "web_rtl",
+   "category": "layout",
+   "icon": "↔️",
+   "title": "تخطيط عربي RTL",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يضبط الاتجاه والخطوط والهوامش للعربية الصحيحة.",
+   "ar": "التزم بتخطيط عربي كامل RTL باستخدام خصائص CSS المنطقية (margin-inline / padding-inline) وخط عربي واضح.",
+   "en": "Build full RTL Arabic layout using CSS logical properties and crisp Arabic typography."
+  },
+  {
+   "id": "web_responsive",
+   "category": "layout",
+   "icon": "📱",
+   "title": "تصميم متجاوب",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يجعل الصفحة تعمل بسلاسة على الجوال والتابلت والكمبيوتر.",
+   "ar": "اجعل التصميم متجاوباً بالكامل (Mobile-first) مع breakpoints واضحة للجوال والتابلت وسطح المكتب دون تمرير أفقي.",
+   "en": "Ensure mobile-first responsiveness across phone, tablet, and desktop with zero horizontal overflow."
+  },
+  {
+   "id": "web_grid",
+   "category": "layout",
+   "icon": "▦",
+   "title": "شبكة بطاقات CSS Grid",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "ينظم البطاقات بأبعاد متناسقة تلقائياً.",
+   "ar": "ابنِ شبكة بطاقات مرنة باستخدام CSS Grid (`repeat(auto-fit, minmax(...))`) مع مسافات متناسقة.",
+   "en": "Create a responsive card layout using CSS Grid with auto-fit/minmax and consistent gaps."
+  },
+  {
+   "id": "web_flex",
+   "category": "layout",
+   "icon": "📐",
+   "title": "محاذاة Flexbox نظيفة",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يضبط الصفوف والأشرطة والأزرار دون تعقيد.",
+   "ar": "استخدم Flexbox لترتيب العناصر الأفقية والعمودية بسلاسة مع دعم التفاف العناصر على الشاشات الصغيرة.",
+   "en": "Use Flexbox for clean alignment and wrapping across narrow viewports."
+  },
+  {
+   "id": "web_nav",
+   "category": "layout",
+   "icon": "🧭",
+   "title": "قائمة تنقل متجاوبة",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "شريط علوي مع قائمة جوال (Hamburger) سهلة الاستخدام.",
+   "ar": "صمّم شريط تنقل علوي ثابت مع روابط واضحة وزر قائمة للجوال يعمل بسلاسة ودون مكتبات خارجية.",
+   "en": "Build a sticky responsive navbar with a clean mobile menu toggle using zero external libraries."
+  },
+  {
+   "id": "web_footer",
+   "category": "layout",
+   "icon": "🦶",
+   "title": "تذييل صفحة منظم",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يرتب الروابط ومعلومات التواصل وحقوق الموقع.",
+   "ar": "صمّم تذييل صفحة (Footer) متجاوباً مقسماً لأعمدة واضحة: نبذة، روابط سريعة، تواصل، وحقوق الملكية.",
+   "en": "Design a clean multi-column responsive footer with brand summary, quick links, contact, and copyright."
+  },
+  {
+   "id": "web_sidebar",
+   "category": "layout",
+   "icon": "📑",
+   "title": "لوحة جانبية Dashboard",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "هيكل لوحة تحكم عصرية بقائمة جانبية قابلة للطي.",
+   "ar": "ابنِ تخطيط لوحة تحكم بقائمة جانبية ثابتة على الكمبيوتر وقابلة للطي أو التمرير الأفقي على الجوال.",
+   "en": "Create a dashboard layout with fixed desktop sidebar and collapsible mobile navigation."
+  },
+  {
+   "id": "web_pricing",
+   "category": "layout",
+   "icon": "💳",
+   "title": "جدول أسعار مقارنة",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يعرض 3 باقات مع تمييز الباقة المقترحة.",
+   "ar": "صمّم قسم باقات أسعار من 3 أعمدة مع تمييز الباقة الأكثر طلباً وزر إجراء واضح لكل باقة.",
+   "en": "Build a 3-tier pricing section highlighting the recommended plan with clear CTAs."
+  },
+  {
+   "id": "web_faq",
+   "category": "layout",
+   "icon": "🔽",
+   "title": "أسئلة شائعة Accordion",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "قائمة أسئلة قابلة للفتح والإغلاق بتصميم نظيف.",
+   "ar": "ابنِ قسم أسئلة شائعة تفاعلي باستخدام `<details>` و`<summary>` أو JavaScript خفيف مع وصول كامل بلوحة المفاتيح.",
+   "en": "Build an accessible FAQ accordion using semantic HTML `<details>` or lightweight JS."
+  },
+  {
+   "id": "web_html5",
+   "category": "code",
+   "icon": "🧱",
+   "title": "HTML5 دلالي نظيف",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يستخدم header/main/nav/section لتحسين SEO والوصول.",
+   "ar": "اكتب بنية HTML5 دلالية صحيحة باستخدام `header`, `nav`, `main`, `section`, `article`, `footer`.",
+   "en": "Write semantic HTML5 structure using header, nav, main, section, article, and footer."
+  },
+  {
+   "id": "web_cssvars",
+   "category": "code",
+   "icon": "🎨",
+   "title": "متغيرات CSS موحدة",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يسهل تغيير الألوان والخطوط من مكان واحد.",
+   "ar": "نظّم الألوان والخطوط والمسافات والظلال داخل متغيرات `:root` ليسهل تعديل الهوية لاحقاً.",
+   "en": "Centralize colors, spacing, radii, and typography inside `:root` CSS custom properties."
+  },
+  {
+   "id": "web_darkmode",
+   "category": "code",
+   "icon": "🌙",
+   "title": "وضع داكن/فاتح",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يضيف زر تبديل المظهر مع حفظ اختيار المستخدم.",
+   "ar": "أضف دعماً للوضع الداكن والفاتح عبر متغيرات CSS و`data-theme` مع حفظ التفضيل في `localStorage`.",
+   "en": "Add dark/light theme toggling via CSS variables and `data-theme`, persisted in localStorage."
+  },
+  {
+   "id": "web_tailwind",
+   "category": "code",
+   "icon": "💨",
+   "title": "تنسيق Tailwind CSS",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يكتب واجهات سريعة ونظيفة بأصناف Tailwind.",
+   "ar": "ابنِ الواجهة باستخدام أصناف Tailwind CSS الحديثة والمتجاوبة مع دعم `rtl:` و`dark:`.",
+   "en": "Build the UI with clean Tailwind CSS classes supporting responsive, `rtl:`, and `dark:` variants."
+  },
+  {
+   "id": "web_vanillajs",
+   "category": "code",
+   "icon": "⚡",
+   "title": "JavaScript نقي بدون مكتبات",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "كود سريع وخفيف يعمل مباشرة دون Build Step.",
+   "ar": "استخدم JavaScript نقي (Vanilla JS) نظيف ومنظم دون الحاجة لأي إطار عمل أو خطوات بناء.",
+   "en": "Use clean, modular Vanilla JavaScript with zero frameworks or build steps."
+  },
+  {
+   "id": "web_react",
+   "category": "code",
+   "icon": "⚛️",
+   "title": "مكوّن React حديث",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يبني مكونات نظيفة قابلة لإعادة الاستخدام.",
+   "ar": "اكتب مكوّن React وظيفي نظيف مع Hooks واضحة وفصل منطقي للبيانات والعرض.",
+   "en": "Write a clean functional React component with minimal Hooks and clear separation of concerns."
+  },
+  {
+   "id": "web_form",
+   "category": "code",
+   "icon": "📋",
+   "title": "نموذج تواصل متحقق",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يتحقق من الحقول ويعرض رسائل خطأ عربية واضحة.",
+   "ar": "أنشئ نموذج تواصل متجاوباً مع تحقق فوري من صحة الحقول (الاسم، البريد، الرسالة) ورسالة نجاح واضحة.",
+   "en": "Build a responsive contact form with client-side validation and clear Arabic feedback messages."
+  },
+  {
+   "id": "web_modal",
+   "category": "code",
+   "icon": "🪟",
+   "title": "نافذة منبثقة Modal",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "تُغلق بـ Escape أو الضغط خارجها وتدعم الوصول.",
+   "ar": "صمّم Modal أنيقة تدعم الإغلاق بزر `✕` ومفتاح `Escape` والضغط على الخلفية مع إدارة التركيز.",
+   "en": "Create an accessible modal dialog supporting close button, Escape key, and backdrop click."
+  },
+  {
+   "id": "web_toast",
+   "category": "code",
+   "icon": "🔔",
+   "title": "إشعار Toast أنيق",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يعرض رسائل نجاح أو تنبيه غير مزعجة تختفي تلقائياً.",
+   "ar": "أضف نظام إشعارات Toast خفيف أسفل الشاشة يختفي تلقائياً بعد 3 ثوانٍ دون إعاقة التصفح.",
+   "en": "Add a lightweight auto-dismissing Toast notification component."
+  },
+  {
+   "id": "web_tableui",
+   "category": "code",
+   "icon": "📊",
+   "title": "جدول بيانات قابل للبحث",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يعرض الجداول بسلاسة على الجوال مع فلترة فورية.",
+   "ar": "ابنِ جدول بيانات متجاوباً (تمرير أفقي داخل حاوية آمنة) مع شريط بحث وتصفية فورية.",
+   "en": "Build a responsive data table wrapped for mobile scrolling with instant client-side search."
+  },
+  {
+   "id": "web_a11y",
+   "category": "quality",
+   "icon": "♿",
+   "title": "إتاحة الوصول A11y",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يضمن تباين ألوان جيداً ودعم قارئ الشاشة ولوحة المفاتيح.",
+   "ar": "طبّق معايير الوصول WCAG: تباين ألوان واضح، وسوم `aria-label`، وتنقل كامل بـ `Tab`.",
+   "en": "Apply WCAG accessibility: strong color contrast, proper `aria-label`s, and keyboard focusability."
+  },
+  {
+   "id": "web_perf",
+   "category": "quality",
+   "icon": "🚀",
+   "title": "تسريع الأداء CWV",
+   "platforms": [
+    "gemini",
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Gemini / Claude",
+   "benefit": "يرفع نتائج Lighthouse وCore Web Vitals.",
+   "ar": "حسّن الأداء: تحميل كسول للصور (`loading=\"lazy\"`)، تقليل CSS/JS غير المستخدم، ومنع اهتزاز التخطيط CLS.",
+   "en": "Optimize Core Web Vitals: lazy-load images, trim unused assets, and reserve sizes to prevent CLS."
+  },
+  {
+   "id": "web_seotags",
+   "category": "quality",
+   "icon": "🔍",
+   "title": "وسوم SEO وOG كاملة",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يجهز الصفحة للظهور الجذاب في جوجل وواتساب.",
+   "ar": "أضف وسوم `meta description`، `canonical`، ووسوم `og:*` و`twitter:*` لعرض بطاقة احترافية عند المشاركة.",
+   "en": "Add complete meta description, canonical, Open Graph, and Twitter Card tags."
+  },
+  {
+   "id": "web_favicon",
+   "category": "quality",
+   "icon": "🎯",
+   "title": "أيقونة موقع SVG",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "ينشئ Favicon خفيف وحاد لكل الشاشات.",
+   "ar": "صمّم رمز SVG بسيط وحاد يصلح كأيقونة للموقع (Favicon) ومتوافق مع الوضع الداكن والفاتح.",
+   "en": "Create a crisp, minimal inline SVG favicon legible on both light and dark browser tabs."
+  },
+  {
+   "id": "web_pwa",
+   "category": "quality",
+   "icon": "📲",
+   "title": "تحويل لتطبيق PWA",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يتيح تثبيت الموقع على الجوال والعمل أوفلاين.",
+   "ar": "أضف ملف `manifest.webmanifest` وService Worker بسيط لتثبيت الموقع على الجوال ودعم العمل دون اتصال.",
+   "en": "Add `manifest.webmanifest` and a lightweight Service Worker for installable offline PWA support."
+  },
+  {
+   "id": "web_xss",
+   "category": "quality",
+   "icon": "🛡️",
+   "title": "حماية ضد XSS",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يمنع حقن الأكواد الخبيثة عبر تهريب النصوص.",
+   "ar": "تجنب إدراج بيانات المستخدم مباشرة في `innerHTML`؛ استخدم `textContent` أو دالة `escapeHtml` موثوقة.",
+   "en": "Prevent XSS by preferring `textContent` or escaping all dynamic values before DOM insertion."
+  },
+  {
+   "id": "web_csp",
+   "category": "quality",
+   "icon": "🔒",
+   "title": "توافق CSP",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يزيل onclick المضمّنة لتسهيل سياسات الأمان الصارمة.",
+   "ar": "استبدل معالجات الأحداث المضمّنة (`onclick=`) بـ `addEventListener` وتفويض الأحداث للتوافق مع CSP.",
+   "en": "Avoid inline event handlers (`onclick=`) and use `addEventListener` delegation for CSP readiness."
+  },
+  {
+   "id": "web_imgopt",
+   "category": "quality",
+   "icon": "🖼️",
+   "title": "تحسين الصور والخطوط",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يختار WebP/SVG ويقلل زمن أول ظهور للخط.",
+   "ar": "استخدم صيغ WebP/SVG للصور مع أبعاد صريحة (`width`/`height`) و`font-display: swap` للخطوط.",
+   "en": "Use WebP/SVG with explicit dimensions and `font-display: swap` for fast visual rendering."
+  },
+  {
+   "id": "web_printcss",
+   "category": "quality",
+   "icon": "🖨️",
+   "title": "تنسيق طباعة الصفحة",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يخفي الأزرار ويجعل الصفحة جاهزة كـ PDF نظيف.",
+   "ar": "أضف قواعد `@media print` لإخفاء الأشرطة والأزرار وإظهار المحتوى فقط بتنسيق أنيق للطباعة.",
+   "en": "Add `@media print` styles hiding chrome/buttons and formatting clean printable output."
+  },
+  {
+   "id": "web_seojsonld",
+   "category": "quality",
+   "icon": "🧬",
+   "title": "كود JSON-LD للموقع",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يربط بيانات الموقع بمحركات البحث بشكل مهيكل.",
+   "ar": "أدرج سكربت `application/ld+json` صحيح لوصف الموقع أو الخدمة أو المنتج في رأس الصفحة.",
+   "en": "Include valid `application/ld+json` structured data inside `<head>`."
+  },
+  {
+   "id": "web_landing",
+   "category": "page",
+   "icon": "🏁",
+   "title": "صفحة هبوط كاملة",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يجمع Hero والمزايا والآراء والأسئلة وCTA في ملف واحد.",
+   "ar": "ابنِ صفحة هبوط متكاملة في ملف HTML واحد تضم: Hero، المزايا، كيف يعمل، الآراء، الأسئلة الشائعة، وCTA.",
+   "en": "Build a complete single-file landing page: hero, features, how-it-works, testimonials, FAQ, and CTA."
+  },
+  {
+   "id": "web_portfolio",
+   "category": "page",
+   "icon": "💼",
+   "title": "موقع معرض أعمال",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "صفحة تعريفية جذابة للمصمم أو المطور أو المستقل.",
+   "ar": "ابنِ صفحة Portfolio عصرية تشمل: نبذة مختصرة، شبكة أعمال قابلة للفلترة، المهارات، وزر تواصل.",
+   "en": "Build a modern portfolio site with intro, filterable project grid, skills, and contact CTA."
+  },
+  {
+   "id": "web_waitlist",
+   "category": "page",
+   "icon": "⏳",
+   "title": "صفحة قائمة انتظار",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "تجمع إيميلات المهتمين قبل إطلاق المشروع.",
+   "ar": "صمّم صفحة Waitlist بسيطة ومركزة تبرز فكرة المنتج مع نموذج تسجيل سريع وعداد اهتمام.",
+   "en": "Design a focused waitlist page highlighting the value prop with a crisp signup form."
+  },
+  {
+   "id": "web_links",
+   "category": "page",
+   "icon": "🔗",
+   "title": "صفحة روابط (Link-in-Bio)",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "بديل مجاني وسريع لـ Linktree بهويتك الخاصة.",
+   "ar": "ابنِ صفحة روابط جوال أنيقة وسريعة تضم صورتك/شعارك، نبذة قصيرة، وأزرار روابطك الرئيسية.",
+   "en": "Build a fast mobile-first link-in-bio page matching your brand identity."
+  },
+  {
+   "id": "web_blog",
+   "category": "page",
+   "icon": "📰",
+   "title": "صفحة مقال/مدونة",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "تنسق القراءة الطويلة بوضوح مع فهرس جانبي.",
+   "ar": "صمّم صفحة مقال مريحة للقراءة بعرض سطر مثالي (65ch)، فهرس محتويات، وزمن قراءة تقريبي.",
+   "en": "Design a comfortable article layout with readable measure (65ch), TOC, and reading time."
+  },
+  {
+   "id": "web_404",
+   "category": "page",
+   "icon": "🧭",
+   "title": "صفحة خطأ 404 ودودة",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "ترجع الزائر التائه للصفحة الرئيسية بسهولة.",
+   "ar": "صمّم صفحة 404 لطيفة ومفيدة تضم رسالة واضحة وزر عودة للصفحة الرئيسية أو البحث.",
+   "en": "Design a friendly, useful 404 page with a clear message and home/search button."
+  },
+  {
+   "id": "web_checkout",
+   "category": "page",
+   "icon": "💳",
+   "title": "واجهة سلة/طلب مبسطة",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "ترتب ملخص الطلب وحقول الشحن بوضوح للجوال.",
+   "ar": "ابنِ واجهة طلب مبسطة وواضحة تبرز ملخص السلة، حقول العميل الأساسية، وإجمالي الطلب بدون تشتيت.",
+   "en": "Build a friction-free checkout summary UI with essential fields and crisp order totals."
+  },
+  {
+   "id": "web_comingsoon",
+   "category": "page",
+   "icon": "🚧",
+   "title": "صفحة قريباً (Coming Soon)",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "تظهر بهوية احترافية أثناء بناء الموقع الرئيسي.",
+   "ar": "صمّم صفحة Coming Soon أنيقة مع شعار، رسالة قصيرة، عد تنازلي بسيط، ورابط واتساب.",
+   "en": "Create an elegant coming-soon page with logo, short note, simple countdown, and WhatsApp link."
+  },
+  {
+   "id": "web_ghpages",
+   "category": "deploy",
+   "icon": "🐙",
+   "title": "جاهز لـ GitHub Pages",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يتأكد من المسارات النسبية وعدم وجود روابط محلية معطلة.",
+   "ar": "اجعل جميع المسارات نسبية (`./`) بدون خادم خلفي حتى يعمل الموقع مباشرة على GitHub Pages.",
+   "en": "Use strictly relative paths and static assets so it deploys directly on GitHub Pages."
+  },
+  {
+   "id": "web_sitemap",
+   "category": "deploy",
+   "icon": "🗺️",
+   "title": "ملفا robots وsitemap",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يجهّز ملفات أرشفة الموقع لمحركات البحث.",
+   "ar": "ولّد ملفي `robots.txt` و`sitemap.xml` جاهزين للرفع في جذر الموقع لتسهيل الأرشفة.",
+   "en": "Generate ready-to-upload `robots.txt` and `sitemap.xml` files for search indexing."
+  },
+  {
+   "id": "web_micro",
+   "category": "ui",
+   "icon": "✨",
+   "title": "حركات دقيقة Micro-UI",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "إحساس احترافي عند التمرير والضغط دون ثقل.",
+   "ar": "أضف انتقالات CSS خفيفة (`transition: .15s`) وحالات `:hover` و`:focus-visible` ناعمة دون مبالغة.",
+   "en": "Add subtle CSS hover/focus-visible micro-interactions without heavy animation libraries."
+  },
+  {
+   "id": "web_glass",
+   "category": "ui",
+   "icon": "🧊",
+   "title": "بطاقات زجاجية ناعمة",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "مظهر عصري باستخدام backdrop-filter بتباين واضح.",
+   "ar": "طبّق تأثير زجاجي خفيف (Glassmorphism) بحدود ناعمة مع الحفاظ على وضوح قراءة النصوص.",
+   "en": "Apply restrained glassmorphism surfaces with clean borders and high text legibility."
+  },
+  {
+   "id": "web_bento",
+   "category": "ui",
+   "icon": "🍱",
+   "title": "تصميم Bento Grid",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يعرض المزايا في مربعات مختلفة الأحجام بأناقة.",
+   "ar": "رتّب المزايا في تخطيط Bento Grid متوازن بمساحات وأحجام متباينة تناسب سطح المكتب والجوال.",
+   "en": "Arrange features in a balanced Bento Grid layout scaling cleanly to mobile."
+  },
+  {
+   "id": "web_skeleton",
+   "category": "ui",
+   "icon": "⏳",
+   "title": "حالة تحميل Skeleton",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يحسن الإحساس بالسرعة أثناء جلب البيانات.",
+   "ar": "أضف عناصر Skeleton Loading هادئة أثناء تحميل البيانات لتفادي القفز المفاجئ في الصفحة.",
+   "en": "Add subtle skeleton loading placeholders to avoid abrupt layout shifts."
+  },
+  {
+   "id": "web_empty",
+   "category": "ui",
+   "icon": "📭",
+   "title": "حالة فارغة مفيدة",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يرشد المستخدم ماذا يفعل عند عدم وجود نتائج.",
+   "ar": "صمّم حالة فارغة (Empty State) واضحة مع أيقونة ورسالة لطيفة وزر إجراء يبدأ الخطوة الأولى.",
+   "en": "Design a helpful empty state with icon, concise message, and primary next-step button."
+  },
+  {
+   "id": "web_copybtn",
+   "category": "ui",
+   "icon": "📋",
+   "title": "زر نسخ بنقرة واحدة",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "ينسخ الأكواد أو النصوص مع تأكيد بصري فوري.",
+   "ar": "أضف زر نسخ باستخدام `navigator.clipboard.writeText` مع بديل احتياطي وتأكيد بصري \"تم النسخ\".",
+   "en": "Add a one-click copy button using Clipboard API with fallback and instant visual confirmation."
+  },
+  {
+   "id": "web_searchbar",
+   "category": "ui",
+   "icon": "🔎",
+   "title": "فلترة وبحث فوري",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يبحث داخل البطاقات لحظياً دون إعادة تحميل الصفحة.",
+   "ar": "أضف حقل بحث يصفّي العناصر المعروضة فورياً (Client-side) مع دعم النص العربي وتطبيع الهمزات.",
+   "en": "Add instant client-side search filtering with Arabic normalization."
+  },
+  {
+   "id": "web_tabs",
+   "category": "ui",
+   "icon": "🗂️",
+   "title": "نظام تبويبات متاح",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "ينقّل بين الأقسام بسلاسة دون إعادة تحميل.",
+   "ar": "ابنِ نظام تبويبات يدعم `role=\"tablist\"` و`aria-selected` وحفظ التبويب النشط في `localStorage`.",
+   "en": "Build accessible tabs using ARIA attributes and persisting active tab state."
+  },
+  {
+   "id": "web_auditui",
+   "category": "ui",
+   "icon": "🧐",
+   "title": "مراجعة UI/UX للواجهة",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يرصد مشاكل التباين والازدحام والهوامش في الواجهة.",
+   "ar": "افحص تصميم الواجهة من ناحية الوضوح البصري، المسافات، تسلسل العناوين، وسهولة النقر على الجوال واقترح تحسينات.",
+   "en": "Review the UI for hierarchy, spacing, mobile tap targets, and clarity with concrete fixes."
+  },
+  {
+   "id": "web_exporthtml",
+   "category": "deploy",
+   "icon": "📦",
+   "title": "تصدير ملف HTML واحد",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يدمج CSS وJS في ملف واحد سهل الإرسال والفتح.",
+   "ar": "اجمع HTML وCSS وJS داخل ملف واحد مستقل يعمل مباشرة عند فتحه في أي متصفح دون إنترنت.",
+   "en": "Bundle HTML, CSS, and JS into a single standalone offline-ready file."
+  }
+ ]
+}

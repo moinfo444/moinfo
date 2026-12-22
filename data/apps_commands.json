@@ -1,0 +1,719 @@
+{
+ "version": 1,
+ "commands": [
+  {
+   "id": "app_mvp",
+   "category": "arch",
+   "icon": "🚀",
+   "title": "تحديد نطاق MVP",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يمنع التوسع الزائد ويحدد أقل نسخة قابلة للإطلاق.",
+   "ar": "حدّد نطاق نسخة MVP: المزايا الأساسية الضرورية فقط (Must-have)، وما نؤجله للإصدار الثاني (Later).",
+   "en": "Define a strict MVP scope separating must-have launch features from v2 nice-to-haves."
+  },
+  {
+   "id": "app_arch",
+   "category": "arch",
+   "icon": "🏛️",
+   "title": "معمارية التطبيق",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يرسم الطبقات وتدفق البيانات بين الواجهة والخادم.",
+   "ar": "اقترح معمارية واضحة للتطبيق (الطبقات، المجلدات، تدفق البيانات، وأهم القرارات التقنية) مع سبب كل اختيار.",
+   "en": "Design a clear app architecture (layers, folder structure, data flow, and key trade-offs)."
+  },
+  {
+   "id": "app_prd",
+   "category": "arch",
+   "icon": "📄",
+   "title": "وثيقة متطلبات PRD",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "تحوّل فكرة التطبيق إلى مواصفات قابلة للتطوير.",
+   "ar": "اكتب وثيقة متطلبات منتج مختصرة (PRD): المشكلة، المستخدمون، القصص، المزايا، معايير النجاح، والقيود.",
+   "en": "Write a concise PRD covering problem, users, user stories, scope, metrics, and constraints."
+  },
+  {
+   "id": "app_stories",
+   "category": "arch",
+   "icon": "👤",
+   "title": "قصص المستخدم User Stories",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "تصيغ المزايا من منظور المستخدم النهائي مع شروط القبول.",
+   "ar": "حوّل المزايا إلى قصص مستخدم (كمستخدم أريد... حتى...) مع معايير قبول (Acceptance Criteria) واضحة لكل قصة.",
+   "en": "Write user stories with crisp, testable acceptance criteria for each feature."
+  },
+  {
+   "id": "app_schema",
+   "category": "arch",
+   "icon": "🗄️",
+   "title": "مخطط قاعدة البيانات",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يصمم الجداول والعلاقات والفهارس بكفاءة.",
+   "ar": "صمّم مخطط قاعدة البيانات (الجداول، الحقول، الأنواع، المفاتيح الأساسية والأجنبية، والفهارس المهمة).",
+   "en": "Design a normalized database schema listing tables, columns, types, keys, and indexes."
+  },
+  {
+   "id": "app_api",
+   "category": "arch",
+   "icon": "🔌",
+   "title": "تصميم واجهة REST API",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يوثق المسارات والطلبات والاستجابات وأكواد الأخطاء.",
+   "ar": "صمّم endpoints واضحاً لـ REST API (Method, Path, Body, Response, Status Codes) مع اتساق في التسمية.",
+   "en": "Design consistent REST API endpoints detailing methods, payloads, responses, and status codes."
+  },
+  {
+   "id": "app_stack",
+   "category": "arch",
+   "icon": "🧰",
+   "title": "اختيار التقنيات Stack",
+   "platforms": [
+    "gemini",
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Gemini / Claude",
+   "benefit": "يرشح أقل تقنيات تعقيداً وأسرعها للإنجاز.",
+   "ar": "رشّح أنسب Tech Stack لهذا المشروع مقارنةً ببديلين من حيث السرعة، التكلفة، وسهولة الصيانة.",
+   "en": "Recommend the simplest fitting tech stack vs. two alternatives across speed, cost, and maintenance."
+  },
+  {
+   "id": "app_folders",
+   "category": "arch",
+   "icon": "📁",
+   "title": "هيكلة المجلدات",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "ينظم ملفات المشروع بحيث يسهل تطويره مستقبلاً.",
+   "ar": "اقترح هيكل مجلدات وملفات نظيف ومنطقي للمشروع مع وظيفة مختصرة لكل مجلد.",
+   "en": "Propose a clean, scalable project folder structure with a one-line purpose per folder."
+  },
+  {
+   "id": "app_state",
+   "category": "arch",
+   "icon": "🔄",
+   "title": "إدارة الحالة State",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يمنع تضارب البيانات وتحديثات الواجهة العشوائية.",
+   "ar": "صمّم استراتيجية إدارة الحالة (State) واضحة مع مصدر حقيقة واحد وتجنب التكرار غير الضروري.",
+   "en": "Design clean state management with a single source of truth and minimal duplication."
+  },
+  {
+   "id": "app_offline",
+   "category": "arch",
+   "icon": "📶",
+   "title": "دعم العمل أوفلاين",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يخزن البيانات محلياً ويزامنها عند عودة الاتصال.",
+   "ar": "اقترح آلية العمل دون اتصال (Local Storage / IndexedDB / Service Worker) وكيفية المزامنة عند عودة الشبكة.",
+   "en": "Design offline-first persistence and clean conflict handling on reconnect."
+  },
+  {
+   "id": "app_clean",
+   "category": "coding",
+   "icon": "✨",
+   "title": "كود نظيف SOLID",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يقلل التكرار والتشابك ويسهّل القراءة والتعديل.",
+   "ar": "اكتب الكود بمبادئ Clean Code: دوال صغيرة مسؤولة عن مهمة واحدة، أسماء واضحة، وتقليل التداخل.",
+   "en": "Follow Clean Code principles: small single-purpose functions, clear naming, minimal nesting."
+  },
+  {
+   "id": "app_types",
+   "category": "coding",
+   "icon": "🔷",
+   "title": "دعم TypeScript صارم",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يمنع أخطاء الأنواع قبل تشغيل التطبيق.",
+   "ar": "أضف أنواع TypeScript دقيقة دون استخدام `any` غير المبرر، مع Interfaces واضحة للبيانات.",
+   "en": "Add strict TypeScript types and interfaces without unjustified `any`."
+  },
+  {
+   "id": "app_error",
+   "category": "coding",
+   "icon": "🧯",
+   "title": "معالجة الأخطاء",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يمنع انهيار التطبيق ويعرض رسائل واضحة للمستخدم.",
+   "ar": "أضف معالجة أخطاء شاملة (try/catch، تحقق مدخلات، ورسائل مفهومة للمستخدم وسجل واضح للمطور).",
+   "en": "Implement structured error handling with input validation and user-friendly fallback messages."
+  },
+  {
+   "id": "app_validate",
+   "category": "coding",
+   "icon": "✔️",
+   "title": "التحقق من المدخلات",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يتحقق من صحة البيانات قبل الحفظ أو الإرسال.",
+   "ar": "تحقق من جميع المدخلات (النوع، الطول، الصيغة، القيم الفارغة) في الواجهة والخادم قبل المعالجة.",
+   "en": "Validate all inputs (type, bounds, format, emptiness) before processing or storage."
+  },
+  {
+   "id": "app_async",
+   "category": "coding",
+   "icon": "⏱️",
+   "title": "إدارة Async/Await",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يمنع السباقات البرمجية والتجمّد عند الطلبات المتوازية.",
+   "ar": "تعامل مع العمليات غير المتزامنة بـ `async/await` مع مهلة زمنية (timeout) ومعالجة الفشل والطلبات المتوازية.",
+   "en": "Handle async flows cleanly with timeouts, cancellation/error guards, and parallel batching where safe."
+  },
+  {
+   "id": "app_perf",
+   "category": "coding",
+   "icon": "⚡",
+   "title": "تحسين الأداء",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يحدد الاختناقات ويسرّع الاستجابة وتقليل الذاكرة.",
+   "ar": "حلّل أداء هذا الجزء واقترح تحسينات ملموسة في التعقيد الزمني واستخدام الذاكرة دون تعقيد غير لازم.",
+   "en": "Profile/analyze bottlenecks and propose concrete time/memory optimizations without over-engineering."
+  },
+  {
+   "id": "app_cache",
+   "category": "coding",
+   "icon": "🧠",
+   "title": "استراتيجية كاش",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يقلل الطلبات المتكررة ويسرّع التطبيق ويخفض التكلفة.",
+   "ar": "اقترح استراتيجية تخزين مؤقت (Caching) مناسبة مع تحديد مدة الصلاحية (TTL) وآلية التحديث.",
+   "en": "Design a practical caching strategy specifying storage, TTL, and invalidation rules."
+  },
+  {
+   "id": "app_log",
+   "category": "coding",
+   "icon": "📋",
+   "title": "سجلات مراقبة Logging",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يسهل تتبع الأعطال في الإنتاج دون تسريب أسرار.",
+   "ar": "أضف نظام تسجيل منظم (Logs) للمسارات الحرجة مع الحرص التام على عدم تسجيل كلمات مرور أو مفاتيح.",
+   "en": "Add structured diagnostic logging on critical paths while strictly excluding secrets and PII."
+  },
+  {
+   "id": "app_i18n",
+   "category": "coding",
+   "icon": "🌍",
+   "title": "دعم لغتين AR/EN",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يفصل النصوص داخل ملفات ترجمة مع دعم RTL/LTR.",
+   "ar": "افصل النصوص القابلة للترجمة في قاموس `i18n` يدعم العربية (RTL) والإنجليزية (LTR) بسلاسة.",
+   "en": "Externalize UI strings into an i18n dictionary cleanly supporting both Arabic RTL and English LTR."
+  },
+  {
+   "id": "app_migration",
+   "category": "coding",
+   "icon": "🔃",
+   "title": "ترقية البيانات بأمان",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يحافظ على بيانات المستخدم عند تحديث الإصدار.",
+   "ar": "اكتب خطة أو كود ترحيل (Migration) آمن ينقل البيانات القديمة للبنية الجديدة دون فقدانها.",
+   "en": "Write a safe, reversible data migration preserving existing user data across schema updates."
+  },
+  {
+   "id": "app_unittest",
+   "category": "test",
+   "icon": "🧪",
+   "title": "اختبارات وحدة Unit Tests",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يكتب اختبارات سريعة تؤكد صحة الدوال الأساسية.",
+   "ar": "اكتب اختبارات وحدة شاملة تغطي الحالات الطبيعية والحدية وحالات الخطأ مع أسماء اختبارات واضحة.",
+   "en": "Write unit tests covering happy paths, edge cases, and failure modes."
+  },
+  {
+   "id": "app_e2e",
+   "category": "test",
+   "icon": "🤖",
+   "title": "سيناريو اختبار E2E",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يختبر رحلة المستخدم كاملة من الفتح حتى الحفظ.",
+   "ar": "اكتب قائمة وسيناريو اختبارات End-to-End تغطي أهم مسارات المستخدم الفعلية في التطبيق.",
+   "en": "Outline end-to-end test scenarios validating the core user journeys."
+  },
+  {
+   "id": "app_qa",
+   "category": "test",
+   "icon": "✅",
+   "title": "قائمة فحص قبل الإطلاق",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يضمن خلو النسخة من الأخطاء الواضحة قبل النشر.",
+   "ar": "أنشئ قائمة فحص QA قبل الإطلاق: الوظائف، الجوال، الأداء، الأمان، الرسائل، والنسخ الاحتياطي.",
+   "en": "Create a pre-launch QA checklist covering functionality, mobile, performance, security, and backups."
+  },
+  {
+   "id": "app_repro",
+   "category": "test",
+   "icon": "🔁",
+   "title": "إعادة إنتاج الخلل",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يحوّل بلاغ العطل إلى خطوات دقيقة لإصلاحه.",
+   "ar": "حوّل وصف المشكلة إلى خطوات دقيقة لإعادة إنتاجها (Repro Steps) والنتيجة المتوقعة مقابل الفعلية.",
+   "en": "Convert the bug report into minimal reproduction steps comparing expected vs. actual behavior."
+  },
+  {
+   "id": "app_mock",
+   "category": "test",
+   "icon": "🎭",
+   "title": "بيانات تجريبية Mock",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يولّد عينات واقعية لاختبار الواجهات والتطبيق.",
+   "ar": "ولّد بيانات تجريبية (Mock Data) واقعية ومتنوعة بصيغة JSON مناسبة لاختبار التطبيق.",
+   "en": "Generate realistic mock JSON data suitable for UI and integration testing."
+  },
+  {
+   "id": "app_ci",
+   "category": "test",
+   "icon": "⚙️",
+   "title": "مسار CI تلقائي",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يشغّل الاختبارات وفحص الكود تلقائياً عند كل Push.",
+   "ar": "اكتب ملف GitHub Actions CI يشغّل فحص الصياغة والاختبارات الآلية تلقائياً عند كل تحديث.",
+   "en": "Create a GitHub Actions workflow running syntax checks and automated tests on every push."
+  },
+  {
+   "id": "app_codereview",
+   "category": "test",
+   "icon": "🧐",
+   "title": "مراجعة كود (PR Review)",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يكتشف الأخطاء المنطقية والمشاكل قبل الدمج.",
+   "ar": "راجع الكود كمراجع أول (Senior Reviewer): أشر فقط للأخطاء الفعلية والمخاطر والتحسينات المهمة.",
+   "en": "Review this code like a senior engineer, highlighting real bugs, risks, and meaningful improvements."
+  },
+  {
+   "id": "app_bench",
+   "category": "test",
+   "icon": "📈",
+   "title": "قياس الأداء والسرعة",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يقارن سرعة طريقتين بأرقام واضحة لا بالتخمين.",
+   "ar": "اقترح طريقة قياس (Benchmark) عملية لمقارنة الأداء قبل التعديل وبعده.",
+   "en": "Propose a reproducible benchmark measuring performance before and after optimization."
+  },
+  {
+   "id": "app_auth",
+   "category": "sec",
+   "icon": "🔑",
+   "title": "مصادقة آمنة Auth",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يصمم تسجيل الدخول والجلسات والصلاحيات بأمان.",
+   "ar": "صمّم تدفق مصادقة وصلاحيات آمن (تشفير كلمات المرور، حماية الجلسات، ومنع الوصول غير المصرح).",
+   "en": "Design a secure authentication and authorization flow protecting sessions and resources."
+  },
+  {
+   "id": "app_secrets",
+   "category": "sec",
+   "icon": "🤫",
+   "title": "حماية الأسرار والمفاتيح",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يمنع وضع API Keys في كود الواجهة أو Git.",
+   "ar": "تحقق من عدم وجود أي مفاتيح API أو كلمات سر في الكود الأمامي أو المستودع، واستخدم متغيرات البيئة.",
+   "en": "Ensure zero API keys or secrets live in client code or git history; use environment variables."
+  },
+  {
+   "id": "app_owasp",
+   "category": "sec",
+   "icon": "🛡️",
+   "title": "فحص OWASP الأساسي",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يفحص الثغرات الأشهر (SQLi/XSS/CSRF/IDOR).",
+   "ar": "افحص الكود ضد أهم ثغرات OWASP: الحقن (SQL/XSS)، CSRF، التحكم بالوصول، وكشف البيانات الحساسة.",
+   "en": "Scan code against top OWASP risks: injection, XSS, CSRF, broken access control, and data leaks."
+  },
+  {
+   "id": "app_privacy",
+   "category": "sec",
+   "icon": "🔒",
+   "title": "تقليل البيانات والخصوصية",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يجمع فقط ما يحتاجه التطبيق ويحمي خصوصية المستخدم.",
+   "ar": "راجع التطبيق من زاوية الخصوصية: قلّل البيانات المجموعة، واحمِ بيانات المستخدم، واذكر ملاحظة شفافية.",
+   "en": "Review for privacy by design: minimize collected data and state transparent storage notes."
+  },
+  {
+   "id": "app_ratelimit",
+   "category": "sec",
+   "icon": "🚦",
+   "title": "حماية من الإساءة Rate Limit",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يمنع إغراق الـ API بالطلبات المتكررة أو الهجمات.",
+   "ar": "اقترح ضوابط Rate Limiting وحدوداً لحجم الطلبات لمنع إساءة الاستخدام وارتفاع الفاتورة.",
+   "en": "Propose rate-limiting and payload size caps to guard against abuse and surprise costs."
+  },
+  {
+   "id": "app_backup",
+   "category": "sec",
+   "icon": "💾",
+   "title": "خطة نسخ احتياطي",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يحمي بيانات المستخدمين من الضياع المفاجئ.",
+   "ar": "اقترح آلية تصدير واستيراد ونسخ احتياطي موثوقة مع خطوات واضحة لاستعادة البيانات.",
+   "en": "Design a reliable backup/export and restore strategy protecting user data."
+  },
+  {
+   "id": "app_prompteng",
+   "category": "ai",
+   "icon": "🧠",
+   "title": "هندسة برومت داخل التطبيق",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يحسّن system prompt لتقليل الهلوسة وتثبيت المخرج.",
+   "ar": "اكتب System Prompt محكماً للميزة الذكية داخل التطبيق يضبط الدور والحدود وصيغة المخرج المتوقعة.",
+   "en": "Craft a tight system prompt specifying role, guardrails, and exact output format."
+  },
+  {
+   "id": "app_rag",
+   "category": "ai",
+   "icon": "📚",
+   "title": "بناء RAG للبحث بالملفات",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يربط نموذج AI بملفات المستخدم بدقة وتوثيق.",
+   "ar": "اشرح خطة بناء نظام RAG بسيط: تقسيم المستندات، التضمين، الاسترجاع، وتوثيق المصدر في الرد.",
+   "en": "Outline a practical RAG pipeline: chunking, embeddings, retrieval, and source grounding."
+  },
+  {
+   "id": "app_mcp",
+   "category": "ai",
+   "icon": "🧩",
+   "title": "أداة MCP مخصصة",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يجهز خادم Model Context Protocol لربط الأدوات.",
+   "ar": "صمّم واجهة أداة MCP بسيطة (الأدوات، المعاملات، الصلاحيات، وأمثلة الاستخدام الآمن).",
+   "en": "Design a minimal MCP server tool specification with schemas and safe boundaries."
+  },
+  {
+   "id": "app_n8n",
+   "category": "ai",
+   "icon": "🔀",
+   "title": "سير عمل n8n",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يبني وصفة أتمتة واضحة بين التطبيق والخدمات.",
+   "ar": "صمّم سير عمل n8n خطوة بخطوة: Trigger، التحويل، الشرط، الإجراء، ومعالجة الأخطاء.",
+   "en": "Design an n8n workflow detailing trigger, transforms, branching, actions, and error handling."
+  },
+  {
+   "id": "app_webhook",
+   "category": "ai",
+   "icon": "📡",
+   "title": "ربط Webhook آمن",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يتحقق من التوقيع ويعالج التكرار بأمان.",
+   "ar": "اشرح كيفية استقبال Webhook بأمان مع التحقق من التوقيع (HMAC) ودعم عدم التكرار (Idempotency).",
+   "en": "Design a secure webhook handler with signature verification and idempotency."
+  },
+  {
+   "id": "app_costai",
+   "category": "ai",
+   "icon": "🧮",
+   "title": "تقدير تكلفة AI",
+   "platforms": [
+    "gemini",
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Gemini / Claude",
+   "benefit": "يحسب استهلاك التوكنز والتكلفة الشهرية المتوقعة.",
+   "ar": "قدّر تكلفة استدعاءات نموذج الذكاء بناءً على حجم الاستخدام اليومي، واقترح طرقاً لخفض التكلفة.",
+   "en": "Estimate AI token/API costs from expected usage and suggest cost-reduction levers."
+  },
+  {
+   "id": "app_readme",
+   "category": "docs",
+   "icon": "📘",
+   "title": "ملف README احترافي",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يشرح الفكرة والتشغيل والاختبار في دقيقة واحدة.",
+   "ar": "اكتب ملف `README.md` واضحاً ومختصراً يشمل: الفكرة، المزايا، خطوات التشغيل، الاختبار، وحدود الإصدار.",
+   "en": "Write a crisp `README.md` with overview, features, setup, testing, and known limits."
+  },
+  {
+   "id": "app_changelog",
+   "category": "docs",
+   "icon": "📝",
+   "title": "سجل تغييرات Changelog",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يوثق الإضافات والإصلاحات في كل إصدار.",
+   "ar": "صغ ملاحظات إصدار منظمة (`Added`, `Fixed`, `Changed`) سهلة القراءة للمستخدمين والمطورين.",
+   "en": "Format concise release notes grouped by Added, Fixed, and Changed."
+  },
+  {
+   "id": "app_release",
+   "category": "docs",
+   "icon": "🏷️",
+   "title": "خطة نشر وإصدار",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يرتب خطوات الإصدار والتراجع عند الطوارئ.",
+   "ar": "ضع خطة إطلاق الإصدار: الاختبار، الترقيم الدلالي (SemVer)، النشر، وخطة التراجع (Rollback) إن لزم.",
+   "en": "Create a release plan covering verification, SemVer tagging, rollout, and rollback."
+  },
+  {
+   "id": "app_cli",
+   "category": "docs",
+   "icon": "⌨️",
+   "title": "أداة سطر أوامر CLI",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يصمم أوامر CLI سهلة وواضحة برسائل مساعدة.",
+   "ar": "صمّم واجهة سطر أوامر (CLI) واضحة بالأعلام (`--help`, `--dry-run`) وأكواد خروج صحيحة.",
+   "en": "Design a clean CLI interface with clear flags (`--help`, `--dry-run`) and proper exit codes."
+  },
+  {
+   "id": "app_docker",
+   "category": "docs",
+   "icon": "🐳",
+   "title": "إعداد Docker مبسط",
+   "platforms": [
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Claude / ChatGPT",
+   "benefit": "يشغل التطبيق في بيئة متطابقة دون تعقيد.",
+   "ar": "اكتب `Dockerfile` خفيف وآمن (multi-stage عند الحاجة) لتشغيل التطبيق بمستخدم غير root.",
+   "en": "Write a minimal, secure `Dockerfile` running as a non-root user."
+  },
+  {
+   "id": "app_monetize",
+   "category": "biz",
+   "icon": "💰",
+   "title": "نموذج ربح للتطبيق",
+   "platforms": [
+    "gemini",
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Gemini / Claude",
+   "benefit": "يقترح باقات اشتراك أو ترخيص تناسب السوق العربي.",
+   "ar": "اقترح نموذج ربح واقعياً للتطبيق (مجاني + Pro أو اشتراك أو بيع مرة واحدة) مع قيمة كل باقة.",
+   "en": "Propose a realistic monetization model (freemium/subscription/one-time) with clear tier value."
+  },
+  {
+   "id": "app_storelist",
+   "category": "biz",
+   "icon": "🏪",
+   "title": "وصف متجر التطبيقات",
+   "platforms": [
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "ChatGPT / Gemini",
+   "benefit": "يجهز الاسم والوصف والكلمات لمتجر Play وApp Store.",
+   "ar": "اكتب وصفاً جذاباً ومختصراً لمتجر التطبيقات يبرز الفائدة من أول سطر مع 5 مزايا رئيسية.",
+   "en": "Draft concise App Store / Play Store listing copy leading with the core benefit and 5 highlights."
+  },
+  {
+   "id": "app_feedback",
+   "category": "biz",
+   "icon": "💬",
+   "title": "حلقة ملاحظات المستخدمين",
+   "platforms": [
+    "claude",
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "الكل",
+   "benefit": "يجمع البلاغات والاقتراحات من المستخدمين بسهولة.",
+   "ar": "اقترح طريقة بسيطة لجمع ملاحظات وبلاغات المستخدمين داخل التطبيق وترتيبها في أولويات.",
+   "en": "Design a lightweight in-app feedback loop to capture and prioritize user requests."
+  },
+  {
+   "id": "app_metrics",
+   "category": "biz",
+   "icon": "📊",
+   "title": "مقاييس نمو التطبيق",
+   "platforms": [
+    "gemini",
+    "claude",
+    "chatgpt"
+   ],
+   "platform_label": "Gemini / ChatGPT",
+   "benefit": "يتابع التفعيل والاحتفاظ والأعطال الأساسية.",
+   "ar": "حدّد أهم 5 مقاييس لصحة التطبيق (التفعيل، الاحتفاظ، معدل الأخطاء، السرعة، التحويل).",
+   "en": "Identify the top 5 product health metrics (activation, retention, crash rate, latency, conversion)."
+  },
+  {
+   "id": "app_naming",
+   "category": "biz",
+   "icon": "💡",
+   "title": "تسمية مشروع وميزات",
+   "platforms": [
+    "chatgpt",
+    "gemini"
+   ],
+   "platform_label": "ChatGPT / Gemini",
+   "benefit": "يقترح أسماء قصيرة سهلة النطق بالعربية والإنجليزية.",
+   "ar": "اقترح 8 أسماء مميزة وسهلة النطق بالعربية والإنجليزية مع وصف مختصر من 5 كلمات لكل اسم.",
+   "en": "Suggest 8 memorable, easy-to-pronounce names with a 5-word tagline each."
+  }
+ ]
+}
