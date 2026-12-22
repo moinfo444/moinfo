@@ -395,3 +395,15 @@ test('تحديث v2.9.26: ربط الدردشة ask() مباشرة بـ Ollama �
   assert.match(vc, /localEp\+'\/chat\/completions'/);
   assert.match(vc, /hs\.localModel\|\|hs\.model\|\|'qwen2\.5:7b'/);
 });
+
+test('تحديث v2.9.27: إصلاح عرض السيرة الذاتية (cvEmbeddedB64 + srcdoc) وزر الرجوع في معالج التثبيت', () => {
+  const inst = fs.readFileSync(path.join(root, 'desktop-vps/installer.html'), 'utf8');
+  assert.match(inst, /installerBackHomeBtn/);
+  assert.match(inst, /href="\.\.\/index\.html"/);
+  const idxHtml = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  assert.match(idxHtml, /setAttribute\('srcdoc'/);
+  const mCv = idxHtml.match(/<script type="text\/plain" id="cvEmbeddedB64">([\s\S]*?)<\/script>/);
+  assert.ok(mCv, 'cvEmbeddedB64 must exist');
+  const decodedCv = Buffer.from(mCv[1].trim(), 'base64').toString('utf8');
+  assert.match(decodedCv, /cvAtsMatchSection/);
+});
